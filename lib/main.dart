@@ -13,6 +13,7 @@ import 'package:journi/widgets/core/initial_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import './providers/locale_provider.dart';
 import './providers/theme_provider.dart';
+import './theme/app_theme.dart';
 import 'firebase_options.dart';
 import 'l10n/app_localizations.dart';
 
@@ -57,20 +58,8 @@ class JourniApp extends ConsumerWidget {
 
     return MaterialApp(
       title: 'Journi',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF5C6BC0),
-          brightness: Brightness.light,
-        ),
-        useMaterial3: true,
-      ),
-      darkTheme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF5C6BC0),
-          brightness: Brightness.dark,
-        ),
-        useMaterial3: true,
-      ),
+      theme: buildAppTheme(Brightness.light),
+      darkTheme: buildAppTheme(Brightness.dark),
       themeMode: themeMode,
       locale: locale,
       supportedLocales: const [
