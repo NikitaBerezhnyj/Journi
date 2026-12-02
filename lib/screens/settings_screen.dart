@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/app_localizations.dart';
 import '../providers/locale_provider.dart';
+import '../providers/reminder_provider.dart';
 import '../providers/theme_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/core/app_header.dart';
@@ -41,6 +42,9 @@ class SettingsScreen extends ConsumerWidget {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
         children: [
+          section(t.remindersLabel),
+          const _RemindersCard(),
+          const SizedBox(height: 24),
           section(t.themeLabel),
           Row(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -87,6 +91,61 @@ class SettingsScreen extends ConsumerWidget {
                 ],
               ],
             ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _RemindersCard extends ConsumerWidget {
+  const _RemindersCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = AppLocalizations.of(context)!;
+    final reminders = ref.watch(reminderProvider);
+    final notifier = ref.read(reminderProvider.notifier);
+
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        children: [
+          SwitchListTile(
+            contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+            title: Text(t.reminderDaily),
+            subtitle: Text(t.reminderDailyHint),
+            value: reminders.enabled,
+            onChanged: (on) async {
+              final ok = await notifier.setEnabled(on);
+              if (!ok && context.mounted) {
+                ScaffoldMessenger.of(
+                  context,
+                ).showSnackBar(SnackBar(content: Text(t.notificationsBlocked)));
+              }
+            },
+          ),
+          const Divider(height: 1, indent: 16, endIndent: 16),
+          ListTile(
+            contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+            enabled: reminders.enabled,
+            title: Text(t.reminderTime),
+            trailing: Text(
+              MaterialLocalizations.of(context).formatTimeOfDay(reminders.time),
+              style: Theme.of(context).textTheme.titleMedium?.copyWith(
+                color: reminders.enabled
+                    ? Theme.of(context).colorScheme.primary
+                    : null,
+                fontFeatures: const [FontFeature.tabularFigures()],
+              ),
+            ),
+            onTap: () async {
+              final picked = await showTimePicker(
+                context: context,
+                initialTime: reminders.time,
+              );
+              if (picked != null) await notifier.setTime(picked);
+            },
           ),
         ],
       ),

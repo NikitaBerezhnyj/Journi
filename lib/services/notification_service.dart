@@ -15,8 +15,11 @@ class NotificationService {
   static const _idFreezeWarning = 3;
   static const _idStreakLost = 4;
 
-  static const int _defaultEveningHour = 21;
-  static const int _defaultEveningMinute = 0;
+  static const enabledKey = 'reminders_enabled';
+  static const hourKey = 'reminder_hour';
+  static const minuteKey = 'reminder_minute';
+  static const defaultHour = 21;
+  static const defaultMinute = 0;
 
   static const _payload24h = 'reminder_24h';
   static const _payloadEvening = 'reminder_evening';
@@ -41,11 +44,7 @@ class NotificationService {
       onDidReceiveNotificationResponse: _onNotificationTapped,
     );
 
-    final granted = await _plugin
-        .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin
-        >()
-        ?.requestNotificationsPermission();
+    final granted = await requestPermission();
     if (granted != null) {
       AnalyticsService.logNotificationPermission(granted: granted);
     }
@@ -57,6 +56,27 @@ class NotificationService {
         AnalyticsService.logNotificationOpened(type: payload);
       }
     }
+  }
+
+  static Future<bool?> requestPermission() async => _plugin
+      .resolvePlatformSpecificImplementation<
+        AndroidFlutterLocalNotificationsPlugin
+      >()
+      ?.requestNotificationsPermission();
+
+  /// Applies the reminder switch and time from Settings to what is scheduled.
+  static Future<void> applySettings(SharedPreferences prefs) async {
+    if (!(prefs.getBool(enabledKey) ?? true)) {
+      await _plugin.cancelAll();
+      return;
+    }
+    final lastSavedMillis = prefs.getInt('last_entry_saved_at');
+    if (lastSavedMillis == null) return;
+    await rescheduleAfterEntry(
+      savedAt: DateTime.fromMillisecondsSinceEpoch(lastSavedMillis),
+      freezesAvailable: prefs.getInt('freeze_available') ?? 2,
+      prefs: prefs,
+    );
   }
 
   static void _onNotificationTapped(NotificationResponse response) {
@@ -71,7 +91,7 @@ class NotificationService {
     required int freezesAvailable,
     required SharedPreferences prefs,
   }) async {
-    final enabled = prefs.getBool('reminders_enabled') ?? true;
+    final enabled = prefs.getBool(enabledKey) ?? true;
 
     if (!enabled) return;
 
@@ -81,6 +101,8 @@ class NotificationService {
       savedAt: savedAt,
       locale: locale,
       freezesAvailable: freezesAvailable,
+      hour: prefs.getInt(hourKey) ?? defaultHour,
+      minute: prefs.getInt(minuteKey) ?? defaultMinute,
     );
   }
 
@@ -102,6 +124,8 @@ class NotificationService {
     required DateTime savedAt,
     required String locale,
     required int freezesAvailable,
+    required int hour,
+    required int minute,
   }) async {
     await _plugin.cancelAll();
     await _scheduleIfFuture(
@@ -117,11 +141,7 @@ class NotificationService {
       id: _idEvening,
       title: NotificationStrings.get('reminderEveningTitle', locale),
       body: NotificationStrings.get('reminderEveningBody', locale),
-      scheduledDate: _nextEvening(
-        savedAt,
-        _defaultEveningHour,
-        _defaultEveningMinute,
-      ),
+      scheduledDate: _nextEvening(savedAt, hour, minute),
       locale: locale,
       payload: _payloadEvening,
     );
@@ -134,8 +154,8 @@ class NotificationService {
         body: NotificationStrings.get('reminderFreezeWarningBody', locale),
         scheduledDate: _nextEvening(
           freezeWarningDay.subtract(const Duration(days: 1)),
-          _defaultEveningHour,
-          _defaultEveningMinute,
+          hour,
+          minute,
         ),
         locale: locale,
         payload: _payloadFreezeWarning,
