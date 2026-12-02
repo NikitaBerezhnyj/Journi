@@ -2,12 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/app_localizations.dart';
 import '../providers/locale_provider.dart';
+import '../providers/lock_provider.dart';
 import '../providers/reminder_provider.dart';
 import '../services/diary_service.dart';
 import '../services/export_service.dart';
 import '../providers/theme_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/core/app_header.dart';
+import 'pin_setup_screen.dart';
 
 const _languages = {
   'en': 'English',
@@ -46,6 +48,9 @@ class SettingsScreen extends ConsumerWidget {
         children: [
           section(t.remindersLabel),
           const _RemindersCard(),
+          const SizedBox(height: 24),
+          section(t.privacyLabel),
+          const _LockCard(),
           const SizedBox(height: 24),
           section(t.themeLabel),
           Row(
@@ -152,6 +157,79 @@ class _RemindersCard extends ConsumerWidget {
               if (picked != null) await notifier.setTime(picked);
             },
           ),
+        ],
+      ),
+    );
+  }
+}
+
+class _LockCard extends ConsumerStatefulWidget {
+  const _LockCard();
+
+  @override
+  ConsumerState<_LockCard> createState() => _LockCardState();
+}
+
+class _LockCardState extends ConsumerState<_LockCard> {
+  late final Future<bool> _hasBiometrics = ref
+      .read(lockProvider.notifier)
+      .lock
+      .canUseBiometrics();
+
+  Future<void> _choosePin() async {
+    final pin = await Navigator.push<String>(
+      context,
+      MaterialPageRoute(builder: (_) => const PinSetupScreen()),
+    );
+    if (pin != null) await ref.read(lockProvider.notifier).setPin(pin);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+    final lock = ref.watch(lockProvider);
+    final notifier = ref.read(lockProvider.notifier);
+    const padding = EdgeInsets.symmetric(horizontal: 20);
+    const divider = Divider(height: 1, indent: 16, endIndent: 16);
+
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: Column(
+        children: [
+          SwitchListTile(
+            contentPadding: padding,
+            title: Text(t.appLock),
+            subtitle: Text(t.appLockHint),
+            value: lock.enabled,
+            onChanged: (on) => on ? _choosePin() : notifier.disable(),
+          ),
+          if (lock.enabled) ...[
+            divider,
+            ListTile(
+              contentPadding: padding,
+              title: Text(t.changePin),
+              trailing: const Icon(Icons.chevron_right_rounded),
+              onTap: _choosePin,
+            ),
+            FutureBuilder<bool>(
+              future: _hasBiometrics,
+              builder: (context, snapshot) => snapshot.data != true
+                  ? const SizedBox.shrink()
+                  : Column(
+                      children: [
+                        divider,
+                        SwitchListTile(
+                          contentPadding: padding,
+                          secondary: const Icon(Icons.fingerprint_rounded),
+                          title: Text(t.unlockWithFingerprint),
+                          value: lock.biometric,
+                          onChanged: (on) =>
+                              notifier.setBiometric(on, t.lockBiometricReason),
+                        ),
+                      ],
+                    ),
+            ),
+          ],
         ],
       ),
     );

@@ -12,6 +12,8 @@ import 'package:journi/services/notification_service.dart';
 import 'package:journi/widgets/core/initial_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import './providers/locale_provider.dart';
+import './providers/lock_provider.dart';
+import './screens/lock_screen.dart';
 import './providers/theme_provider.dart';
 import './theme/app_theme.dart';
 import 'firebase_options.dart';
@@ -53,6 +55,7 @@ class JourniApp extends ConsumerWidget {
     final localeAsync = ref.watch(localeProvider);
     final themeAsync = ref.watch(themeProvider);
 
+    final locked = ref.watch(lockProvider.select((s) => s.locked));
     final locale = localeAsync.valueOrNull;
     final themeMode = themeAsync.valueOrNull ?? ThemeMode.system;
 
@@ -74,6 +77,14 @@ class JourniApp extends ConsumerWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
+      // The app stays mounted under the lock, so an open entry keeps its text;
+      // Offstage also hides it from screen readers.
+      builder: (context, child) => Stack(
+        children: [
+          Offstage(offstage: locked, child: child),
+          if (locked) const LockScreen(),
+        ],
+      ),
       home: const InitialScreen(),
     );
   }
