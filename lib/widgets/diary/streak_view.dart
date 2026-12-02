@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import '../../l10n/app_localizations.dart';
+import '../../types/streak_day.dart';
+import '../../utils/week_plan.dart';
 import '../../types/streak_state.dart';
-import '../../utils/diary_utils.dart';
 import 'day_view.dart';
+import 'day_marks.dart';
 
-class StreakView extends StatelessWidget {
+class StreakView extends StatefulWidget {
   final StreakState streakState;
   final DateTime today;
   final VoidCallback onFreezeTap;
@@ -19,113 +21,223 @@ class StreakView extends StatelessWidget {
   });
 
   @override
+  State<StreakView> createState() => _StreakViewState();
+}
+
+class _StreakViewState extends State<StreakView> {
+  bool _todayLanded = false;
+
+  bool _todayWritten(StreakState s) =>
+      s.last7Days.isNotEmpty && s.last7Days.last.hasDiary;
+
+  @override
+  void didUpdateWidget(StreakView old) {
+    super.didUpdateWidget(old);
+    if (!_todayWritten(old.streakState) && _todayWritten(widget.streakState)) {
+      _todayLanded = true;
+    }
+  }
+
+  String _status(AppLocalizations t, StreakState s) {
+    if (_todayWritten(s)) return t.statusDone;
+    return s.streakCount == 0 ? t.statusStart : t.statusKeep;
+  }
+
+  @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
+    final state = widget.streakState;
+    final week = planWeek(
+      today: widget.today,
+      last7Days: state.last7Days,
+      firstDayOfWeek: MaterialLocalizations.of(context).firstDayOfWeekIndex,
+    );
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 12, 16, 4),
-      child: Card(
-        elevation: 0,
-        color: cs.primaryContainer,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(20)),
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
+      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+      child: Column(
+        children: [
+          MergeSemantics(
+            child: Column(
+              children: [
+                // Already the largest text on screen; full 2x scaling would
+                // push the chart below the fold on small phones.
+                MediaQuery.withClampedTextScaling(
+                  maxScaleFactor: 1.3,
+                  child: Text(
+                    '${state.streakCount}',
+                    style: theme.textTheme.displayLarge,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  t.days_in_row(state.streakCount),
+                  style: theme.textTheme.titleMedium?.copyWith(
+                    color: cs.onSurface,
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            _status(t, state),
+            textAlign: TextAlign.center,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: cs.onSurfaceVariant,
+            ),
+          ),
+          const SizedBox(height: 20),
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.fromLTRB(8, 16, 8, 4),
+              child: Column(
                 children: [
-                  Icon(
-                    Icons.local_fire_department_rounded,
-                    color: cs.primary,
-                    size: 28,
+                  _WeekRow(
+                    days: week,
+                    today: widget.today,
+                    animateLanding: _todayLanded,
+                    onDayTap: widget.onDayTap,
                   ),
-                  const SizedBox(width: 10),
-                  Text(
-                    '${streakState.streakCount}',
-                    style: theme.textTheme.displaySmall?.copyWith(
-                      color: cs.onPrimaryContainer,
-                      fontWeight: FontWeight.w700,
-                      height: 1,
-                    ),
-                  ),
-                  const SizedBox(width: 8),
-                  Text(
-                    t.days_in_row(streakState.streakCount),
-                    style: theme.textTheme.bodyMedium?.copyWith(
-                      color: cs.onPrimaryContainer.withValues(alpha: 0.65),
-                    ),
-                  ),
-                  const Spacer(),
-
-                  _FreezeIndicator(
-                    streakState: streakState,
-                    onTap: onFreezeTap,
+                  const Divider(height: 24, indent: 12, endIndent: 12),
+                  _FreezeRow(
+                    freezesAvailable: state.freezesAvailable,
+                    onTap: widget.onFreezeTap,
                   ),
                 ],
               ),
-              const SizedBox(height: 16),
-              Row(
-                children: streakState.last7Days.map((day) {
-                  return Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 3),
-                      child: DayView(
-                        date: day.date,
-                        today: today,
-                        hasDiary: day.hasDiary,
-                        isFrozen: day.isFrozen,
-                        onPress: () {
-                          if (!canOpenDiary(
-                            date: day.date,
-                            today: today,
-                            hasDiary: day.hasDiary,
-                          )) {
-                            return;
-                          }
-                          onDayTap(day.date);
-                        },
-                        mode: DayViewMode.streak,
-                      ),
-                    ),
-                  );
-                }).toList(),
-              ),
-            ],
+            ),
           ),
-        ),
+        ],
       ),
     );
   }
 }
 
-class _FreezeIndicator extends StatelessWidget {
-  final StreakState streakState;
-  final VoidCallback onTap;
+// Consecutive covered days are joined by a band so the run reads as one line.
+class _WeekRow extends StatelessWidget {
+  final List<StreakDay> days;
+  final DateTime today;
+  final bool animateLanding;
+  final Function(DateTime) onDayTap;
 
-  const _FreezeIndicator({required this.streakState, required this.onTap});
+  const _WeekRow({
+    required this.days,
+    required this.today,
+    required this.animateLanding,
+    required this.onDayTap,
+  });
+
+  bool _covered(int i) =>
+      i >= 0 && i < days.length && (days[i].hasDiary || days[i].isFrozen);
 
   @override
   Widget build(BuildContext context) {
-    final cs = Theme.of(context).colorScheme;
-    return GestureDetector(
-      onTap: onTap,
-      child: Row(
-        children: List.generate(2, (i) {
-          final isActive = i < streakState.freezesAvailable;
-          return Padding(
-            padding: const EdgeInsets.only(left: 4),
-            child: Icon(
-              Icons.ac_unit_rounded,
-              size: 20,
-              color: isActive
-                  ? cs.primary
-                  : cs.onPrimaryContainer.withValues(alpha: 0.25),
+    final band = Theme.of(context).colorScheme.secondaryContainer;
+    Widget half(bool on) =>
+        Expanded(child: on ? ColoredBox(color: band) : const SizedBox());
+
+    return Row(
+      children: [
+        for (var i = 0; i < days.length; i++)
+          Expanded(
+            child: Stack(
+              children: [
+                Positioned(
+                  top: 6,
+                  height: 32,
+                  left: 0,
+                  right: 0,
+                  child: Row(
+                    crossAxisAlignment: CrossAxisAlignment.stretch,
+                    children: [
+                      half(_covered(i) && _covered(i - 1)),
+                      half(_covered(i) && _covered(i + 1)),
+                    ],
+                  ),
+                ),
+                DayView(
+                  date: days[i].date,
+                  today: today,
+                  hasDiary: days[i].hasDiary,
+                  isFrozen: days[i].isFrozen,
+                  mode: DayViewMode.streak,
+                  animateLanding: animateLanding,
+                  onPress: () => onDayTap(days[i].date),
+                ),
+              ],
             ),
-          );
-        }),
+          ),
+      ],
+    );
+  }
+}
+
+class _FreezeRow extends StatelessWidget {
+  final int freezesAvailable;
+  final VoidCallback onTap;
+
+  const _FreezeRow({required this.freezesAvailable, required this.onTap});
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final label = AppLocalizations.of(
+      context,
+    )!.freezeIndicatorLabel(freezesAvailable);
+
+    return Semantics(
+      button: true,
+      label: label,
+      excludeSemantics: true,
+      child: InkWell(
+        onTap: onTap,
+        borderRadius: BorderRadius.circular(24),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(
+            minHeight: kMinInteractiveDimension,
+          ),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            child: Wrap(
+              alignment: WrapAlignment.center,
+              crossAxisAlignment: WrapCrossAlignment.center,
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                Row(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    for (var i = 0; i < 2; i++)
+                      Icon(
+                        Icons.ac_unit_rounded,
+                        size: 22,
+                        color: i < freezesAvailable
+                            ? iceInk(context)
+                            : cs.outlineVariant,
+                      ),
+                  ],
+                ),
+                Text(
+                  label,
+                  textAlign: TextAlign.center,
+                  style: theme.textTheme.bodyMedium?.copyWith(
+                    color: cs.onSurfaceVariant,
+                  ),
+                ),
+                Icon(
+                  Icons.chevron_right_rounded,
+                  size: 20,
+                  color: cs.onSurfaceVariant,
+                ),
+              ],
+            ),
+          ),
+        ),
       ),
     );
   }
