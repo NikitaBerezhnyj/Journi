@@ -83,7 +83,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get saving => 'Guardando...';
 
   @override
-  String get saved => '¡Guardado!';
+  String get saved => 'Guardado';
 
   @override
   String get freezeTitle => 'Congelación de racha';
@@ -92,16 +92,19 @@ class AppLocalizationsEs extends AppLocalizations {
   String get freezeIntroTitle => 'Protege tu racha';
 
   @override
-  String get freezeIntroDescription => 'A veces surgen imprevistos. Tienes 2 congelaciones para proteger tu racha si fallas un día.';
+  String get freezeIntroDescription =>
+      'Tienes 2 congelaciones. Cada una cubre un día que no escribas, y tu racha sigue.';
 
   @override
-  String get freezeAutoRule => 'Si no puedes escribir, la congelación se activará sola.';
+  String get freezeAutoRule =>
+      'La congelación se activa sola. No tienes que hacer nada.';
 
   @override
-  String get freezeRestoreRule => 'Escribe 3 días seguidos para recuperar una congelación.';
+  String get freezeRestoreRule =>
+      'Escribe 3 días seguidos para recuperar una congelación.';
 
   @override
-  String get freezeAvailable => 'Protecciones listas';
+  String get freezeAvailable => 'Congelaciones restantes';
 
   @override
   String get freezeOutOf => 'de 2';
@@ -110,7 +113,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get freezeGotIt => 'Entendido';
 
   @override
-  String get freezeRestoreNextLabel => 'La siguiente se restaura en';
+  String get freezeRestoreNextLabel => 'La siguiente vuelve en';
 
   @override
   String freezeDays(num count) {
@@ -124,7 +127,8 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get freezeExplanation => 'Si te saltas un día, una congelación protege tu progreso.';
+  String get freezeExplanation =>
+      'Si te saltas un día, una congelación salva tu racha.';
 
   @override
   String freezeRestoreExplanation(num days) {
@@ -134,11 +138,12 @@ class AppLocalizationsEs extends AppLocalizations {
       other: 'días',
       one: 'día',
     );
-    return 'Escribe durante $days $_temp0 seguidos para recuperar una congelación.';
+    return 'Escribe $days $_temp0 seguidos para recuperar una congelación.';
   }
 
   @override
-  String get freezeBreakWarning => 'Si te quedas sin protecciones y fallas, tu racha se reiniciará.';
+  String get freezeBreakWarning =>
+      'Si te quedas sin congelaciones y fallas un día, tu racha vuelve a cero.';
 
   @override
   String get prompt_1 => '¿Cómo te fue hoy?';
@@ -186,7 +191,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get prompt_15 => '¿Qué estuviste posponiendo hoy?';
 
   @override
-  String get prompt_16 => '¿Qué fue lo más valioso hoy?';
+  String get prompt_16 => '¿Qué fue lo que más importó hoy?';
 
   @override
   String get prompt_17 => '¿Con quién fue agradable hablar?';
@@ -207,13 +212,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get prompt_22 => '¿Qué estás listo para dejar ir?';
 
   @override
-  String get prompt_23 => '¿Qué lección importante te dejó hoy?';
+  String get prompt_23 => '¿Qué te enseñó el día de hoy?';
 
   @override
   String get prompt_24 => '¿Qué te ha dado un momento de paz?';
 
   @override
-  String get prompt_25 => '¿Qué te motivó a seguir adelante?';
+  String get prompt_25 => '¿Qué te ayudó a seguir?';
 
   @override
   String get prompt_26 => '¿Qué has descubierto sobre ti hoy?';
@@ -229,4 +234,124 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get prompt_30 => '¿Qué lograste hacer a pesar de la pereza?';
+
+  @override
+  String get dayWritten => 'entrada escrita';
+
+  @override
+  String get dayFrozen => 'congelación usada';
+
+  @override
+  String get dayEmpty => 'sin entrada';
+
+  @override
+  String get dayToday => 'hoy';
+
+  @override
+  String freezeIndicatorLabel(int count) {
+    return 'Congelaciones restantes: $count de 2';
+  }
+
+  @override
+  String get loadDiaryError => 'No se pudo cargar tu diario.';
+
+  @override
+  String get loadEntryError => 'No se pudo abrir esta entrada.';
+
+  @override
+  String get retry => 'Reintentar';
+
+  @override
+  String get notSaved => 'No guardado';
+
+  @override
+  String get exitSaveError =>
+      'No se pudo guardar tu entrada. Pulsa atrás otra vez para salir sin guardar.';
+
+  @override
+  String get writeToday => 'Escribir hoy';
+
+  @override
+  String get continueToday => 'Seguir con la entrada de hoy';
+
+  @override
+  String get statusStart => 'Escribe hoy para empezar una nueva racha';
+
+  @override
+  String get statusKeep => 'Escribe hoy para mantener tu racha';
+
+  @override
+  String get statusDone => 'Listo por hoy. Hasta mañana';
+
+  @override
+  String get remindersLabel => 'Recordatorios';
+
+  @override
+  String get reminderDaily => 'Recordatorio diario';
+
+  @override
+  String get reminderDailyHint => 'Un aviso a esta hora si aún no has escrito';
+
+  @override
+  String get reminderTime => 'Hora';
+
+  @override
+  String get notificationsBlocked =>
+      'Las notificaciones de Journi están desactivadas. Actívalas en los ajustes del teléfono.';
+
+  @override
+  String get yourDiaryLabel => 'Tu diario';
+
+  @override
+  String get exportDiary => 'Exportar diario';
+
+  @override
+  String get exportDiaryHint =>
+      'Guardar todas las entradas en un archivo de texto';
+
+  @override
+  String get exportEmpty => 'Todavía no hay entradas para exportar';
+
+  @override
+  String get exportFailed => 'No se pudo exportar tu diario';
+
+  @override
+  String get privacyLabel => 'Privacidad';
+
+  @override
+  String get appLock => 'Bloqueo de la app';
+
+  @override
+  String get appLockHint => 'Pedir un PIN al abrir Journi';
+
+  @override
+  String get changePin => 'Cambiar PIN';
+
+  @override
+  String get unlockWithFingerprint => 'Desbloquear con huella';
+
+  @override
+  String get lockEnterPin => 'Introduce tu PIN';
+
+  @override
+  String get lockWrongPin => 'PIN incorrecto. Inténtalo de nuevo.';
+
+  @override
+  String get lockCreatePin => 'Crea un PIN de 4 dígitos';
+
+  @override
+  String get lockRepeatPin => 'Introdúcelo otra vez';
+
+  @override
+  String get lockPinMismatch => 'Los PIN no coinciden. Empieza de nuevo.';
+
+  @override
+  String get lockForgetWarning =>
+      'Un PIN olvidado no se puede restablecer, así que elige uno que recuerdes.';
+
+  @override
+  String get lockBiometricReason => 'Desbloquea Journi';
+
+  @override
+  String get useFingerprint => 'Usar huella';
 }

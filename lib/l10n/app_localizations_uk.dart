@@ -85,7 +85,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get saving => 'Зберігаю...';
 
   @override
-  String get saved => 'Збережено!';
+  String get saved => 'Збережено';
 
   @override
   String get freezeTitle => 'Заморозка серії';
@@ -94,16 +94,19 @@ class AppLocalizationsUk extends AppLocalizations {
   String get freezeIntroTitle => 'Захисти свою серію';
 
   @override
-  String get freezeIntroDescription => 'Іноді бувають форс-мажори. Твої 2 заморозки підстрахують серію, якщо ти пропустиш день.';
+  String get freezeIntroDescription =>
+      'У тебе є 2 заморозки. Кожна прикриває один пропущений день, і серія не зривається.';
 
   @override
-  String get freezeAutoRule => 'Якщо не вдасться зробити запис — заморозка спрацює сама.';
+  String get freezeAutoRule =>
+      'Заморозка вмикається сама, нічого робити не треба.';
 
   @override
-  String get freezeRestoreRule => 'Пиши 3 дні поспіль, щоб повернути одну заморозку назад.';
+  String get freezeRestoreRule =>
+      'Пиши 3 дні поспіль, і одна заморозка повернеться.';
 
   @override
-  String get freezeAvailable => 'Захисту залишилось';
+  String get freezeAvailable => 'Заморозок залишилось';
 
   @override
   String get freezeOutOf => 'із 2';
@@ -112,7 +115,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get freezeGotIt => 'Зрозуміло';
 
   @override
-  String get freezeRestoreNextLabel => 'Відновлення захисту за';
+  String get freezeRestoreNextLabel => 'Наступна заморозка повернеться через';
 
   @override
   String freezeDays(num count) {
@@ -128,7 +131,8 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get freezeExplanation => 'Якщо пропустиш день — заморозка збереже твою серію.';
+  String get freezeExplanation =>
+      'Якщо пропустиш день, заморозка збереже серію.';
 
   @override
   String freezeRestoreExplanation(num days) {
@@ -144,7 +148,8 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get freezeBreakWarning => 'Якщо захисту немає і день пропущено — серія згорить.';
+  String get freezeBreakWarning =>
+      'Якщо заморозок не лишилось і ти пропустиш день, серія почнеться з нуля.';
 
   @override
   String get prompt_1 => 'Як минув твій день?';
@@ -192,13 +197,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get prompt_15 => 'Що ти відкладав до останнього?';
 
   @override
-  String get prompt_16 => 'Що було найціннішим сьогодні?';
+  String get prompt_16 => 'Що сьогодні було найважливішим?';
 
   @override
   String get prompt_17 => 'З ким було приємно поспілкуватися?';
 
   @override
-  String get prompt_18 => 'Яка емоція була головною сьогодні?';
+  String get prompt_18 => 'Що ти сьогодні відчував найсильніше?';
 
   @override
   String get prompt_19 => 'Що зробило цей день особливим?';
@@ -213,13 +218,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get prompt_22 => 'Що з сьогоднішнього дня варто відпустити?';
 
   @override
-  String get prompt_23 => 'Який урок залишив цей день?';
+  String get prompt_23 => 'Чого тебе навчив цей день?';
 
   @override
-  String get prompt_24 => 'Що сьогодні подарувало спокій?';
+  String get prompt_24 => 'Що сьогодні дало трохи спокою?';
 
   @override
-  String get prompt_25 => 'Що надихало тебе рухатися далі?';
+  String get prompt_25 => 'Що допомогло тобі не зупинятися?';
 
   @override
   String get prompt_26 => 'Що ти сьогодні зрозумів про себе?';
@@ -231,8 +236,127 @@ class AppLocalizationsUk extends AppLocalizations {
   String get prompt_28 => 'Про що ти згадаєш через рік?';
 
   @override
-  String get prompt_29 => 'Через що ти сьогодні стресував?';
+  String get prompt_29 => 'Що тебе сьогодні найбільше напружило?';
 
   @override
   String get prompt_30 => 'Що ти зробив, хоча дуже лінувався?';
+
+  @override
+  String get dayWritten => 'запис є';
+
+  @override
+  String get dayFrozen => 'використано заморозку';
+
+  @override
+  String get dayEmpty => 'без запису';
+
+  @override
+  String get dayToday => 'сьогодні';
+
+  @override
+  String freezeIndicatorLabel(int count) {
+    return 'Заморозок залишилось: $count із 2';
+  }
+
+  @override
+  String get loadDiaryError => 'Не вдалося завантажити щоденник.';
+
+  @override
+  String get loadEntryError => 'Не вдалося відкрити запис.';
+
+  @override
+  String get retry => 'Спробувати ще';
+
+  @override
+  String get notSaved => 'Не збережено';
+
+  @override
+  String get exitSaveError =>
+      'Не вдалося зберегти запис. Натисни «Назад» ще раз, щоб вийти без збереження.';
+
+  @override
+  String get writeToday => 'Написати сьогодні';
+
+  @override
+  String get continueToday => 'Продовжити сьогоднішній запис';
+
+  @override
+  String get statusStart => 'Напиши сьогодні, щоб почати нову серію';
+
+  @override
+  String get statusKeep => 'Напиши сьогодні, щоб не перервати серію';
+
+  @override
+  String get statusDone => 'На сьогодні все. До завтра';
+
+  @override
+  String get remindersLabel => 'Нагадування';
+
+  @override
+  String get reminderDaily => 'Щоденне нагадування';
+
+  @override
+  String get reminderDailyHint => 'Нагадаю в цей час, якщо ти ще не писав';
+
+  @override
+  String get reminderTime => 'Час';
+
+  @override
+  String get notificationsBlocked =>
+      'Сповіщення для Journi вимкнені. Увімкни їх у налаштуваннях телефона.';
+
+  @override
+  String get yourDiaryLabel => 'Твій щоденник';
+
+  @override
+  String get exportDiary => 'Експортувати щоденник';
+
+  @override
+  String get exportDiaryHint => 'Зберегти всі записи в текстовий файл';
+
+  @override
+  String get exportEmpty => 'Поки немає записів для експорту';
+
+  @override
+  String get exportFailed => 'Не вдалося експортувати щоденник';
+
+  @override
+  String get privacyLabel => 'Приватність';
+
+  @override
+  String get appLock => 'Блокування застосунку';
+
+  @override
+  String get appLockHint => 'Питати PIN-код під час відкриття Journi';
+
+  @override
+  String get changePin => 'Змінити PIN-код';
+
+  @override
+  String get unlockWithFingerprint => 'Розблоковувати відбитком пальця';
+
+  @override
+  String get lockEnterPin => 'Введи PIN-код';
+
+  @override
+  String get lockWrongPin => 'Неправильний PIN-код. Спробуй ще раз.';
+
+  @override
+  String get lockCreatePin => 'Придумай PIN-код із 4 цифр';
+
+  @override
+  String get lockRepeatPin => 'Введи його ще раз';
+
+  @override
+  String get lockPinMismatch => 'PIN-коди не збігаються. Почни спочатку.';
+
+  @override
+  String get lockForgetWarning =>
+      'Забутий PIN-код не можна скинути, тож обери такий, який запам’ятаєш.';
+
+  @override
+  String get lockBiometricReason => 'Розблокуй Journi';
+
+  @override
+  String get useFingerprint => 'Використати відбиток пальця';
 }

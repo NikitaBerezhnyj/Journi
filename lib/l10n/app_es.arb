@@ -1,20 +1,17 @@
 {
     "@@locale": "es",
-
     "days_in_row": "{count, plural, one{día seguido} other{días seguidos}}",
     "@days_in_row": {
-      "placeholders": {
-        "count": {}
-      }
+        "placeholders": {
+            "count": {}
+        }
     },
-
     "settingsTitle": "Configuración",
     "languageLabel": "Idioma",
     "themeLabel": "Apariencia",
     "systemThemeLabel": "Sistema",
     "lightThemeLabel": "Claro",
     "darkThemeLabel": "Oscuro",
-
     "monday": "Lunes",
     "mondayShort": "Lun",
     "tuesday": "Martes",
@@ -29,30 +26,26 @@
     "saturdayShort": "Sáb",
     "sunday": "Domingo",
     "sundayShort": "Dom",
-
     "saving": "Guardando...",
-    "saved": "¡Guardado!",
-
+    "saved": "Guardado",
     "freezeTitle": "Congelación de racha",
     "freezeIntroTitle": "Protege tu racha",
-    "freezeIntroDescription": "A veces surgen imprevistos. Tienes 2 congelaciones para proteger tu racha si fallas un día.",
-    "freezeAutoRule": "Si no puedes escribir, la congelación se activará sola.",
+    "freezeIntroDescription": "Tienes 2 congelaciones. Cada una cubre un día que no escribas, y tu racha sigue.",
+    "freezeAutoRule": "La congelación se activa sola. No tienes que hacer nada.",
     "freezeRestoreRule": "Escribe 3 días seguidos para recuperar una congelación.",
-    "freezeAvailable": "Protecciones listas",
+    "freezeAvailable": "Congelaciones restantes",
     "freezeOutOf": "de 2",
     "freezeGotIt": "Entendido",
-    "freezeRestoreNextLabel": "La siguiente se restaura en",
-
+    "freezeRestoreNextLabel": "La siguiente vuelve en",
     "freezeDays": "{count, plural, one{{count} día} other{{count} días}}",
     "@freezeDays": {
-      "placeholders": {
-        "count": {}
-      }
+        "placeholders": {
+            "count": {}
+        }
     },
-    "freezeExplanation": "Si te saltas un día, una congelación protege tu progreso.",
-    "freezeRestoreExplanation": "Escribe durante {days} {days, plural, one{día} other{días}} seguidos para recuperar una congelación.",
-    "freezeBreakWarning": "Si te quedas sin protecciones y fallas, tu racha se reiniciará.",
-
+    "freezeExplanation": "Si te saltas un día, una congelación salva tu racha.",
+    "freezeRestoreExplanation": "Escribe {days} {days, plural, one{día} other{días}} seguidos para recuperar una congelación.",
+    "freezeBreakWarning": "Si te quedas sin congelaciones y fallas un día, tu racha vuelve a cero.",
     "prompt_1": "¿Cómo te fue hoy?",
     "prompt_2": "¿Qué te sacó una sonrisa?",
     "prompt_3": "¿Qué fue lo más duro de hoy?",
@@ -68,19 +61,57 @@
     "prompt_13": "¿Qué te dio un subidón de energía?",
     "prompt_14": "¿Qué pasito hacia adelante diste hoy?",
     "prompt_15": "¿Qué estuviste posponiendo hoy?",
-    "prompt_16": "¿Qué fue lo más valioso hoy?",
+    "prompt_16": "¿Qué fue lo que más importó hoy?",
     "prompt_17": "¿Con quién fue agradable hablar?",
     "prompt_18": "¿Qué emoción te acompañó más?",
     "prompt_19": "¿Qué hizo especial a este día?",
     "prompt_20": "¿Qué pensamiento te rondó la cabeza?",
     "prompt_21": "¿Qué detalle bonito hiciste por ti?",
     "prompt_22": "¿Qué estás listo para dejar ir?",
-    "prompt_23": "¿Qué lección importante te dejó hoy?",
+    "prompt_23": "¿Qué te enseñó el día de hoy?",
     "prompt_24": "¿Qué te ha dado un momento de paz?",
-    "prompt_25": "¿Qué te motivó a seguir adelante?",
+    "prompt_25": "¿Qué te ayudó a seguir?",
     "prompt_26": "¿Qué has descubierto sobre ti hoy?",
     "prompt_27": "¿Cuál fue el minuto más agradable?",
     "prompt_28": "¿Qué recordarás de hoy en un año?",
     "prompt_29": "¿Qué te causó más estrés hoy?",
-    "prompt_30": "¿Qué lograste hacer a pesar de la pereza?"
+    "prompt_30": "¿Qué lograste hacer a pesar de la pereza?",
+    "dayWritten": "entrada escrita",
+    "dayFrozen": "congelación usada",
+    "dayEmpty": "sin entrada",
+    "dayToday": "hoy",
+    "freezeIndicatorLabel": "Congelaciones restantes: {count} de 2",
+    "loadDiaryError": "No se pudo cargar tu diario.",
+    "loadEntryError": "No se pudo abrir esta entrada.",
+    "retry": "Reintentar",
+    "notSaved": "No guardado",
+    "exitSaveError": "No se pudo guardar tu entrada. Pulsa atrás otra vez para salir sin guardar.",
+    "writeToday": "Escribir hoy",
+    "continueToday": "Seguir con la entrada de hoy",
+    "statusStart": "Escribe hoy para empezar una nueva racha",
+    "statusKeep": "Escribe hoy para mantener tu racha",
+    "statusDone": "Listo por hoy. Hasta mañana",
+    "remindersLabel": "Recordatorios",
+    "reminderDaily": "Recordatorio diario",
+    "reminderDailyHint": "Un aviso a esta hora si aún no has escrito",
+    "reminderTime": "Hora",
+    "notificationsBlocked": "Las notificaciones de Journi están desactivadas. Actívalas en los ajustes del teléfono.",
+    "yourDiaryLabel": "Tu diario",
+    "exportDiary": "Exportar diario",
+    "exportDiaryHint": "Guardar todas las entradas en un archivo de texto",
+    "exportEmpty": "Todavía no hay entradas para exportar",
+    "exportFailed": "No se pudo exportar tu diario",
+    "privacyLabel": "Privacidad",
+    "appLock": "Bloqueo de la app",
+    "appLockHint": "Pedir un PIN al abrir Journi",
+    "changePin": "Cambiar PIN",
+    "unlockWithFingerprint": "Desbloquear con huella",
+    "lockEnterPin": "Introduce tu PIN",
+    "lockWrongPin": "PIN incorrecto. Inténtalo de nuevo.",
+    "lockCreatePin": "Crea un PIN de 4 dígitos",
+    "lockRepeatPin": "Introdúcelo otra vez",
+    "lockPinMismatch": "Los PIN no coinciden. Empieza de nuevo.",
+    "lockForgetWarning": "Un PIN olvidado no se puede restablecer, así que elige uno que recuerdes.",
+    "lockBiometricReason": "Desbloquea Journi",
+    "useFingerprint": "Usar huella"
 }

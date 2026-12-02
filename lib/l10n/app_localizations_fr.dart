@@ -83,7 +83,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get saving => 'Enregistrement...';
 
   @override
-  String get saved => 'Enregistré !';
+  String get saved => 'Enregistré';
 
   @override
   String get freezeTitle => 'Protection de série';
@@ -92,13 +92,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get freezeIntroTitle => 'Protégez votre série';
 
   @override
-  String get freezeIntroDescription => 'La vie est faite d’imprévus. Vous avez 2 protections pour préserver votre série si vous manquez une journée.';
+  String get freezeIntroDescription =>
+      'Vous avez 2 protections. Chacune couvre une journée manquée, et votre série continue.';
 
   @override
-  String get freezeAutoRule => 'Si vous manquez une journée, une protection s’active automatiquement.';
+  String get freezeAutoRule =>
+      'La protection s’active toute seule. Vous n’avez rien à faire.';
 
   @override
-  String get freezeRestoreRule => 'Écrivez pendant 3 jours consécutifs pour récupérer une protection.';
+  String get freezeRestoreRule =>
+      'Écrivez 3 jours de suite pour récupérer une protection.';
 
   @override
   String get freezeAvailable => 'Protections restantes';
@@ -124,7 +127,8 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get freezeExplanation => 'Si vous manquez une journée, une protection préserve votre progression.';
+  String get freezeExplanation =>
+      'Si vous manquez une journée, une protection préserve votre série.';
 
   @override
   String freezeRestoreExplanation(num days) {
@@ -134,11 +138,12 @@ class AppLocalizationsFr extends AppLocalizations {
       other: 'jours',
       one: 'jour',
     );
-    return 'Écrivez pendant $days $_temp0 consécutifs pour récupérer une protection.';
+    return 'Écrivez $days $_temp0 de suite pour récupérer une protection.';
   }
 
   @override
-  String get freezeBreakWarning => 'Si vous n’avez plus de protections et que vous manquez une journée, votre série est réinitialisée.';
+  String get freezeBreakWarning =>
+      'Si vous n’avez plus de protections et que vous manquez une journée, votre série est réinitialisée.';
 
   @override
   String get prompt_1 => 'Comment s’est passée votre journée ?';
@@ -183,10 +188,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get prompt_14 => 'Quel petit pas en avant avez-vous fait ?';
 
   @override
-  String get prompt_15 => 'Qu’avez-vous continué à remettre à plus tard ?';
+  String get prompt_15 => 'Qu’avez-vous encore remis à plus tard ?';
 
   @override
-  String get prompt_16 => 'Quel a été le moment le plus précieux ?';
+  String get prompt_16 => 'Qu’est-ce qui a le plus compté aujourd’hui ?';
 
   @override
   String get prompt_17 => 'Avec qui avez-vous le plus aimé parler ?';
@@ -207,7 +212,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get prompt_22 => 'De quoi êtes-vous prêt à vous détacher ?';
 
   @override
-  String get prompt_23 => 'Quelle leçon cette journée vous a-t-elle laissée ?';
+  String get prompt_23 => 'Qu’est-ce que cette journée vous a appris ?';
 
   @override
   String get prompt_24 => 'Qu’est-ce qui vous a apporté un moment de paix ?';
@@ -228,5 +233,128 @@ class AppLocalizationsFr extends AppLocalizations {
   String get prompt_29 => 'Qu’est-ce qui vous a causé le plus de stress ?';
 
   @override
-  String get prompt_30 => 'Qu’avez-vous fait malgré votre manque de motivation ?';
+  String get prompt_30 =>
+      'Qu’avez-vous fait malgré votre manque de motivation ?';
+
+  @override
+  String get dayWritten => 'entrée écrite';
+
+  @override
+  String get dayFrozen => 'protection utilisée';
+
+  @override
+  String get dayEmpty => 'aucune entrée';
+
+  @override
+  String get dayToday => 'aujourd’hui';
+
+  @override
+  String freezeIndicatorLabel(int count) {
+    return 'Protections restantes : $count sur 2';
+  }
+
+  @override
+  String get loadDiaryError => 'Impossible de charger votre journal.';
+
+  @override
+  String get loadEntryError => 'Impossible d’ouvrir cette entrée.';
+
+  @override
+  String get retry => 'Réessayer';
+
+  @override
+  String get notSaved => 'Non enregistré';
+
+  @override
+  String get exitSaveError =>
+      'Impossible d’enregistrer votre entrée. Appuyez à nouveau sur retour pour quitter sans enregistrer.';
+
+  @override
+  String get writeToday => 'Écrire aujourd’hui';
+
+  @override
+  String get continueToday => 'Continuer l’entrée du jour';
+
+  @override
+  String get statusStart =>
+      'Écrivez aujourd’hui pour lancer une nouvelle série';
+
+  @override
+  String get statusKeep => 'Écrivez aujourd’hui pour garder votre série';
+
+  @override
+  String get statusDone => 'C’est fait pour aujourd’hui. À demain';
+
+  @override
+  String get remindersLabel => 'Rappels';
+
+  @override
+  String get reminderDaily => 'Rappel quotidien';
+
+  @override
+  String get reminderDailyHint =>
+      'Un rappel à cette heure si vous n’avez pas encore écrit';
+
+  @override
+  String get reminderTime => 'Heure';
+
+  @override
+  String get notificationsBlocked =>
+      'Les notifications de Journi sont désactivées. Activez-les dans les réglages du téléphone.';
+
+  @override
+  String get yourDiaryLabel => 'Votre journal';
+
+  @override
+  String get exportDiary => 'Exporter le journal';
+
+  @override
+  String get exportDiaryHint =>
+      'Enregistrer toutes les entrées dans un fichier texte';
+
+  @override
+  String get exportEmpty => 'Aucune entrée à exporter pour l’instant';
+
+  @override
+  String get exportFailed => 'Impossible d’exporter votre journal';
+
+  @override
+  String get privacyLabel => 'Confidentialité';
+
+  @override
+  String get appLock => 'Verrouillage de l’app';
+
+  @override
+  String get appLockHint => 'Demander un code PIN à l’ouverture de Journi';
+
+  @override
+  String get changePin => 'Modifier le code PIN';
+
+  @override
+  String get unlockWithFingerprint => 'Déverrouiller avec l’empreinte';
+
+  @override
+  String get lockEnterPin => 'Saisissez votre code PIN';
+
+  @override
+  String get lockWrongPin => 'Code PIN incorrect. Réessayez.';
+
+  @override
+  String get lockCreatePin => 'Créez un code PIN à 4 chiffres';
+
+  @override
+  String get lockRepeatPin => 'Saisissez-le une deuxième fois';
+
+  @override
+  String get lockPinMismatch => 'Les codes ne correspondent pas. Recommencez.';
+
+  @override
+  String get lockForgetWarning =>
+      'Un code oublié ne peut pas être réinitialisé, choisissez-en un dont vous vous souviendrez.';
+
+  @override
+  String get lockBiometricReason => 'Déverrouillez Journi';
+
+  @override
+  String get useFingerprint => 'Utiliser l’empreinte';
 }

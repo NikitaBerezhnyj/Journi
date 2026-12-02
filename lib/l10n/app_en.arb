@@ -1,20 +1,17 @@
 {
     "@@locale": "en",
-
     "days_in_row": "{count, plural, one{day streak} other{day streak}}",
     "@days_in_row": {
-      "placeholders": {
-        "count": {}
-      }
+        "placeholders": {
+            "count": {}
+        }
     },
-
     "settingsTitle": "Settings",
     "languageLabel": "Language",
     "themeLabel": "Appearance",
     "systemThemeLabel": "System",
     "lightThemeLabel": "Light",
     "darkThemeLabel": "Dark",
-
     "monday": "Monday",
     "mondayShort": "Mon",
     "tuesday": "Tuesday",
@@ -29,30 +26,26 @@
     "saturdayShort": "Sat",
     "sunday": "Sunday",
     "sundayShort": "Sun",
-
     "saving": "Saving...",
-    "saved": "Saved!",
-
-    "freezeTitle": "Streak Freeze",
+    "saved": "Saved",
+    "freezeTitle": "Streak freeze",
     "freezeIntroTitle": "Protect your streak",
-    "freezeIntroDescription": "Life happens. You have 2 freezes to protect your streak if you miss a day.",
-    "freezeAutoRule": "If you miss a day, a freeze will activate automatically.",
-    "freezeRestoreRule": "Write for 3 days in a row to get one freeze back.",
+    "freezeIntroDescription": "You have 2 freezes. Each one covers a day you miss, so your streak survives it.",
+    "freezeAutoRule": "A freeze turns on by itself. You don't have to do anything.",
+    "freezeRestoreRule": "Write 3 days in a row to earn a freeze back.",
     "freezeAvailable": "Freezes left",
     "freezeOutOf": "out of 2",
     "freezeGotIt": "Got it",
-    "freezeRestoreNextLabel": "Next freeze restores in",
-
+    "freezeRestoreNextLabel": "Next freeze comes back in",
     "freezeDays": "{count, plural, one{{count} day} other{{count} days}}",
     "@freezeDays": {
-      "placeholders": {
-        "count": {}
-      }
+        "placeholders": {
+            "count": {}
+        }
     },
-    "freezeExplanation": "If you miss a day, a freeze keeps your progress safe.",
-    "freezeRestoreExplanation": "Write for {days} {days, plural, one{day} other{days}} in a row to get a freeze back.",
+    "freezeExplanation": "If you miss a day, a freeze keeps your streak going.",
+    "freezeRestoreExplanation": "Write {days} {days, plural, one{day} other{days}} in a row to earn a freeze back.",
     "freezeBreakWarning": "If you run out of freezes and miss a day, your streak resets.",
-
     "prompt_1": "How was your day?",
     "prompt_2": "What brought a smile to your face?",
     "prompt_3": "What was the toughest part?",
@@ -68,19 +61,64 @@
     "prompt_13": "What gave you a burst of energy?",
     "prompt_14": "What tiny step forward did you take?",
     "prompt_15": "What did you keep putting off?",
-    "prompt_16": "What was the most valuable part?",
-    "prompt_17": "Who was the best person to talk to?",
-    "prompt_18": "What emotion drove you the most?",
+    "prompt_16": "What part of today mattered most?",
+    "prompt_17": "Who was good to talk to today?",
+    "prompt_18": "What feeling ran your day?",
     "prompt_19": "What made today feel special?",
     "prompt_20": "What thought was on repeat?",
     "prompt_21": "What nice thing did you do for yourself?",
     "prompt_22": "What are you ready to let go of?",
-    "prompt_23": "What lesson did today leave behind?",
+    "prompt_23": "What did today teach you?",
     "prompt_24": "What brought you a moment of peace?",
-    "prompt_25": "What kept you moving forward?",
+    "prompt_25": "What kept you going?",
     "prompt_26": "What did you realize about yourself?",
     "prompt_27": "What was the most pleasant minute?",
     "prompt_28": "What will you look back on in a year?",
     "prompt_29": "What caused you the most stress?",
-    "prompt_30": "What did you do despite feeling lazy?"
+    "prompt_30": "What did you do despite feeling lazy?",
+    "dayWritten": "entry written",
+    "dayFrozen": "freeze used",
+    "dayEmpty": "no entry",
+    "dayToday": "today",
+    "freezeIndicatorLabel": "Freezes left: {count} out of 2",
+    "@freezeIndicatorLabel": {
+        "placeholders": {
+            "count": {
+                "type": "int"
+            }
+        }
+    },
+    "loadDiaryError": "Couldn't load your diary.",
+    "loadEntryError": "Couldn't open this entry.",
+    "retry": "Try again",
+    "notSaved": "Not saved",
+    "exitSaveError": "Couldn't save your entry. Press back again to leave without saving.",
+    "writeToday": "Write today",
+    "continueToday": "Continue today's entry",
+    "statusStart": "Write today to start a new streak",
+    "statusKeep": "Write today to keep your streak going",
+    "statusDone": "Done for today. See you tomorrow",
+    "remindersLabel": "Reminders",
+    "reminderDaily": "Daily reminder",
+    "reminderDailyHint": "A nudge at this time if you haven't written yet",
+    "reminderTime": "Time",
+    "notificationsBlocked": "Notifications are off for Journi. Turn them on in your phone's settings.",
+    "yourDiaryLabel": "Your diary",
+    "exportDiary": "Export diary",
+    "exportDiaryHint": "Save every entry as a text file",
+    "exportEmpty": "There are no entries to export yet",
+    "exportFailed": "Couldn't export your diary",
+    "privacyLabel": "Privacy",
+    "appLock": "App lock",
+    "appLockHint": "Ask for a PIN when you open Journi",
+    "changePin": "Change PIN",
+    "unlockWithFingerprint": "Unlock with fingerprint",
+    "lockEnterPin": "Enter your PIN",
+    "lockWrongPin": "Wrong PIN. Try again.",
+    "lockCreatePin": "Create a 4-digit PIN",
+    "lockRepeatPin": "Enter it once more",
+    "lockPinMismatch": "The PINs didn't match. Start again.",
+    "lockForgetWarning": "A forgotten PIN can't be reset, so pick one you'll remember.",
+    "lockBiometricReason": "Unlock Journi",
+    "useFingerprint": "Use fingerprint"
 }
