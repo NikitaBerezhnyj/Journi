@@ -3,6 +3,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/app_localizations.dart';
 import '../providers/locale_provider.dart';
 import '../providers/reminder_provider.dart';
+import '../services/diary_service.dart';
+import '../services/export_service.dart';
 import '../providers/theme_provider.dart';
 import '../theme/app_theme.dart';
 import '../widgets/core/app_header.dart';
@@ -92,6 +94,9 @@ class SettingsScreen extends ConsumerWidget {
               ],
             ),
           ),
+          const SizedBox(height: 24),
+          section(t.yourDiaryLabel),
+          const _ExportCard(),
         ],
       ),
     );
@@ -148,6 +153,40 @@ class _RemindersCard extends ConsumerWidget {
             },
           ),
         ],
+      ),
+    );
+  }
+}
+
+class _ExportCard extends ConsumerWidget {
+  const _ExportCard();
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final t = AppLocalizations.of(context)!;
+
+    return Card(
+      clipBehavior: Clip.antiAlias,
+      child: ListTile(
+        contentPadding: const EdgeInsets.symmetric(horizontal: 20),
+        leading: const Icon(Icons.ios_share_rounded),
+        title: Text(t.exportDiary),
+        subtitle: Text(t.exportDiaryHint),
+        onTap: () async {
+          final messenger = ScaffoldMessenger.of(context);
+          try {
+            final entries = await ref
+                .read(diaryServiceProvider)
+                .getAllEntries();
+            if (entries.isEmpty) {
+              messenger.showSnackBar(SnackBar(content: Text(t.exportEmpty)));
+              return;
+            }
+            await shareDiary(entries, t.localeName);
+          } catch (_) {
+            messenger.showSnackBar(SnackBar(content: Text(t.exportFailed)));
+          }
+        },
       ),
     );
   }
