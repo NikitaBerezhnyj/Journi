@@ -7,12 +7,14 @@ class CalendarView extends StatelessWidget {
   final Map<String, StreakDay> days;
   final DateTime today;
   final Function(DateTime) onDayTap;
+  final Widget header;
 
   const CalendarView({
     super.key,
     required this.days,
     required this.today,
-    required this.onDayTap
+    required this.onDayTap,
+    required this.header,
   });
 
   @override
@@ -26,10 +28,12 @@ class CalendarView extends StatelessWidget {
     final months = _generateMonths(start, end);
 
     return ListView.builder(
-      itemCount: months.length,
+      padding: const EdgeInsets.only(bottom: 24),
+      itemCount: months.length + 1,
       itemBuilder: (context, index) {
+        if (index == 0) return header;
         return MonthView(
-          month: months[index],
+          month: months[index - 1],
           today: today,
           daysMap: days,
           onDayTap: onDayTap,

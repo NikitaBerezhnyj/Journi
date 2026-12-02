@@ -4,7 +4,9 @@ import 'package:journi/screens/settings_screen.dart';
 import 'package:journi/services/analytics_service.dart';
 import 'package:journi/widgets/core/app_header.dart';
 import 'package:journi/widgets/diary/streak_view.dart';
+import '../l10n/app_localizations.dart';
 import '../providers/diary_provider.dart';
+import '../widgets/core/load_error.dart';
 import '../providers/freeze_provider.dart';
 import '../providers/time_service_provider.dart';
 import '../types/streak_day.dart';
@@ -117,13 +119,15 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final t = AppLocalizations.of(context)!;
     final today = ref.watch(currentDateProvider);
     final streakAsync = ref.watch(streakStateProvider);
     final calendarAsync = ref.watch(calendarDaysProvider);
 
     final bothReady = streakAsync.hasValue && calendarAsync.hasValue;
     final hasError = streakAsync.hasError || calendarAsync.hasError;
+    final lastDays = streakAsync.valueOrNull?.last7Days ?? const [];
+    final todayWritten = lastDays.isNotEmpty && lastDays.last.hasDiary;
 
     return Scaffold(
       appBar: AppHeader(
@@ -133,57 +137,61 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           MaterialPageRoute(builder: (_) => const SettingsScreen()),
         ),
       ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            if (hasError)
-              Text('Error: ${streakAsync.error ?? calendarAsync.error}')
-            else if (!bothReady) ...[
-              const StreakViewSkeleton(),
-            ] else
-              StreakView(
+      body: hasError
+          ? LoadError(
+              message: t.loadDiaryError,
+              onRetry: () => ref.invalidate(allEntriesProvider),
+            )
+          : !bothReady
+          ? const Column(
+              children: [
+                StreakViewSkeleton(),
+                Expanded(child: CalendarViewSkeleton()),
+              ],
+            )
+          : CalendarView(
+              days: calendarAsync.value!,
+              today: today,
+              onDayTap: _openDiary,
+              header: StreakView(
                 streakState: streakAsync.value!,
                 today: today,
                 onFreezeTap: () =>
                     _showFreezeBottomSheet(context, streakAsync.value!),
                 onDayTap: _openDiary,
               ),
-            Expanded(
-              child: !bothReady
-                  ? const CalendarViewSkeleton()
-                  : CalendarView(
-                      days: calendarAsync.value!,
-                      today: today,
-                      onDayTap: _openDiary,
-                    ),
             ),
-          ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () async {
-          await _openDiary(DateTime.now());
+      bottomNavigationBar: hasError
+          ? null
+          : SafeArea(
+              minimum: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+              child: FilledButton.icon(
+                onPressed: bothReady ? _writeToday : null,
+                icon: const Icon(Icons.edit_rounded),
+                label: Text(todayWritten ? t.continueToday : t.writeToday),
+                style: FilledButton.styleFrom(
+                  minimumSize: const Size.fromHeight(56),
+                  textStyle: Theme.of(context).textTheme.titleMedium,
+                ),
+              ),
+            ),
+    );
+  }
 
-          if (!context.mounted) return;
+  Future<void> _writeToday() async {
+    await _openDiary(DateTime.now());
+    if (!mounted) return;
 
-          final shouldShow = await FreezeIntroScreen.shouldShow();
+    final shouldShow = await FreezeIntroScreen.shouldShow();
+    if (!mounted || !shouldShow) return;
 
-          if (!context.mounted) return;
+    // Let today's first star finish landing before the intro covers home.
+    await Future.delayed(const Duration(milliseconds: 900));
+    if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? false)) return;
 
-          if (shouldShow) {
-            await Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const FreezeIntroScreen()),
-            );
-          }
-        },
-        backgroundColor: theme.colorScheme.primary,
-        foregroundColor: theme.colorScheme.onPrimary,
-        elevation: 3,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        child: const Icon(Icons.edit_outlined),
-      ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+    await Navigator.push(
+      context,
+      MaterialPageRoute(builder: (_) => const FreezeIntroScreen()),
     );
   }
 }
