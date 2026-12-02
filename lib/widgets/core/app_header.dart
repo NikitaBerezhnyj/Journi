@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 
+import '../../l10n/app_localizations.dart';
+
 class AppHeader extends StatelessWidget implements PreferredSizeWidget {
   final String? title;
   final bool showBackButton;
   final bool showSettingsButton;
-  final VoidCallback? onBack;
   final VoidCallback? onSettings;
   final Widget? action;
 
@@ -13,34 +14,39 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
     this.title,
     this.showBackButton = false,
     this.showSettingsButton = false,
-    this.onBack,
     this.onSettings,
     this.action,
   });
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final titleText = Text(title ?? 'Journi', overflow: TextOverflow.ellipsis);
 
     return AppBar(
       automaticallyImplyLeading: false,
-      title: Row(
-        children: [
-          if (showBackButton)
-            IconButton(
-              icon: const Icon(Icons.arrow_back),
-              onPressed: onBack ?? () => Navigator.pop(context),
+      leading: showBackButton ? const BackButton() : null,
+      title: showBackButton
+          ? titleText
+          : Row(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: Image.asset(
+                    'assets/icon.png',
+                    width: 32,
+                    height: 32,
+                    excludeFromSemantics: true,
+                  ),
+                ),
+                const SizedBox(width: 12),
+                Flexible(child: titleText),
+              ],
             ),
-          if (!showBackButton)
-            Icon(Icons.auto_stories, color: theme.colorScheme.primary, size: 36),
-          const SizedBox(width: 8),
-          Text(title ?? 'Journi'),
-        ],
-      ),
       actions: [
         if (showSettingsButton)
           IconButton(
             icon: const Icon(Icons.settings),
+            tooltip: AppLocalizations.of(context)!.settingsTitle,
             onPressed: onSettings,
           ),
         if (!showSettingsButton && action != null)
