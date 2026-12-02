@@ -1,14 +1,17 @@
 import 'dart:async';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/app_localizations.dart';
+import '../models/diary_entry.dart';
 import '../providers/diary_provider.dart';
 import '../services/analytics_service.dart';
 import '../utils/date_utils.dart';
 import '../utils/diary_prompt_generator.dart';
 import '../widgets/core/app_header.dart';
+import '../widgets/core/load_error.dart';
 
-enum _SaveStatus { idle, saving, saved }
+enum _SaveStatus { idle, saving, saved, failed }
 
 class DiaryEntryScreen extends ConsumerStatefulWidget {
   final DateTime date;
@@ -21,10 +24,15 @@ class DiaryEntryScreen extends ConsumerStatefulWidget {
 
 class _DiaryEntryScreenState extends ConsumerState<DiaryEntryScreen> {
   late final TextEditingController _controller;
+  late final ProviderSubscription<AsyncValue<DiaryEntry?>> _entrySubscription;
   Timer? _debounce;
   Timer? _savedTimer;
   _SaveStatus _saveStatus = _SaveStatus.idle;
   bool _initialized = false;
+  bool _dirty = false;
+  bool _exiting = false;
+  bool _exitSaveFailed = false;
+  String? _hint;
   late final FocusNode _focusNode;
 
   String _initialText = '';
@@ -37,15 +45,33 @@ class _DiaryEntryScreenState extends ConsumerState<DiaryEntryScreen> {
     super.initState();
     _focusNode = FocusNode();
     _controller = TextEditingController();
+    _entrySubscription = ref.listenManual(
+      diaryEntryNotifierProvider(widget.date),
+      (_, next) {
+        if (_initialized || next.isLoading || !next.hasValue) return;
+        _onEntryLoaded(next.value);
+      },
+      fireImmediately: true,
+    );
   }
 
   @override
   void dispose() {
+    _entrySubscription.close();
     _debounce?.cancel();
     _savedTimer?.cancel();
     _focusNode.dispose();
     _controller.dispose();
     super.dispose();
+  }
+
+  void _onEntryLoaded(DiaryEntry? entry) {
+    final text = entry?.text ?? '';
+    _initialText = text;
+    _controller.text = text;
+    _controller.selection = TextSelection.collapsed(offset: text.length);
+    setState(() => _initialized = true);
+    _focusNode.requestFocus();
   }
 
   void _onTextChanged(String text) {
@@ -57,8 +83,12 @@ class _DiaryEntryScreenState extends ConsumerState<DiaryEntryScreen> {
     _debounce?.cancel();
     _savedTimer?.cancel();
 
-    if (_saveStatus != _SaveStatus.idle) {
-      setState(() => _saveStatus = _SaveStatus.idle);
+    if (!_dirty || _exitSaveFailed || _saveStatus != _SaveStatus.idle) {
+      setState(() {
+        _dirty = true;
+        _exitSaveFailed = false;
+        _saveStatus = _SaveStatus.idle;
+      });
     }
 
     _debounce = Timer(const Duration(milliseconds: 700), () async {
@@ -68,9 +98,15 @@ class _DiaryEntryScreenState extends ConsumerState<DiaryEntryScreen> {
 
       setState(() => _saveStatus = _SaveStatus.saving);
 
-      await ref
-          .read(diaryEntryNotifierProvider(widget.date).notifier)
-          .save(text);
+      try {
+        await ref
+            .read(diaryEntryNotifierProvider(widget.date).notifier)
+            .save(text);
+      } catch (e, st) {
+        FirebaseCrashlytics.instance.recordError(e, st);
+        if (mounted) setState(() => _saveStatus = _SaveStatus.failed);
+        return;
+      }
 
       const minSavingDuration = Duration(milliseconds: 250);
 
@@ -82,7 +118,10 @@ class _DiaryEntryScreenState extends ConsumerState<DiaryEntryScreen> {
 
       if (!mounted) return;
 
-      setState(() => _saveStatus = _SaveStatus.saved);
+      setState(() {
+        _saveStatus = _SaveStatus.saved;
+        if (_controller.text == text) _dirty = false;
+      });
 
       _savedTimer = Timer(const Duration(seconds: 1), () {
         if (mounted) {
@@ -92,14 +131,8 @@ class _DiaryEntryScreenState extends ConsumerState<DiaryEntryScreen> {
     });
   }
 
-  Future<void> _flushAndLogOnExit() async {
-    _debounce?.cancel();
-    _savedTimer?.cancel();
+  void _logExit() {
     final finalText = _controller.text;
-    await ref
-        .read(diaryEntryNotifierProvider(widget.date).notifier)
-        .save(finalText);
-
     final trimmedFinal = finalText.trim();
     final hadPreviousText = _initialText.trim().isNotEmpty;
 
@@ -119,35 +152,54 @@ class _DiaryEntryScreenState extends ConsumerState<DiaryEntryScreen> {
     }
   }
 
+  Future<void> _saveAndExit() async {
+    if (_exiting) return;
+    _exiting = true;
+    _debounce?.cancel();
+    _savedTimer?.cancel();
+
+    try {
+      await ref
+          .read(diaryEntryNotifierProvider(widget.date).notifier)
+          .save(_controller.text);
+    } catch (e, st) {
+      FirebaseCrashlytics.instance.recordError(e, st);
+      _exiting = false;
+      if (mounted) {
+        setState(() {
+          _exitSaveFailed = true;
+          _saveStatus = _SaveStatus.failed;
+        });
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text(AppLocalizations.of(context)!.exitSaveError)),
+        );
+      }
+      return;
+    }
+
+    if (mounted) Navigator.of(context).pop();
+  }
+
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
 
-    ref.listen(diaryEntryNotifierProvider(widget.date), (_, next) {
-      final entry = next.valueOrNull;
-      if (entry != null && !_initialized) {
-        _initialized = true;
-        _initialText = entry.text;
-        _controller.text = entry.text;
-        _controller.selection = TextSelection.collapsed(
-          offset: entry.text.length,
-        );
-        _focusNode.requestFocus();
-      }
-    });
-
     final entryAsync = ref.watch(diaryEntryNotifierProvider(widget.date));
-    final isLoading = entryAsync.isLoading;
-    final hasError = entryAsync.hasError;
+    final loadFailed =
+        !_initialized && entryAsync.hasError && !entryAsync.isLoading;
 
+    // Popping freely once everything is saved keeps the predictive-back
+    // preview; only unsaved text holds the route until it is written.
     return PopScope(
-      canPop: false,
-      onPopInvokedWithResult: (didPop, result) async {
-        if (didPop) return;
-        await _flushAndLogOnExit();
-        if (context.mounted) Navigator.of(context).pop();
+      canPop: !_dirty || _exitSaveFailed,
+      onPopInvokedWithResult: (didPop, result) {
+        if (didPop) {
+          _logExit();
+        } else {
+          _saveAndExit();
+        }
       },
       child: Scaffold(
         appBar: AppHeader(
@@ -156,56 +208,64 @@ class _DiaryEntryScreenState extends ConsumerState<DiaryEntryScreen> {
           action: _buildSaveStatus(cs, theme, t),
         ),
         body: SafeArea(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 8),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                const SizedBox(height: 12),
-                Expanded(
-                  child: Stack(
+          child: loadFailed
+              ? LoadError(
+                  message: t.loadEntryError,
+                  onRetry: () =>
+                      ref.invalidate(diaryEntryNotifierProvider(widget.date)),
+                )
+              : Padding(
+                  padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      TextField(
-                        focusNode: _focusNode,
-                        controller: _controller,
-                        onChanged: _onTextChanged,
-                        maxLines: null,
-                        expands: true,
-                        textCapitalization: TextCapitalization.sentences,
-                        textAlignVertical: TextAlignVertical.top,
-                        style: theme.textTheme.bodyLarge?.copyWith(
-                          height: 1.6,
-                          color: cs.onSurface,
-                        ),
-                        decoration: InputDecoration(
-                          hintText: DiaryPromptGenerator.getRandom(t),
-                          hintStyle: TextStyle(
-                            color: cs.onSurface.withValues(alpha: 0.3),
-                          ),
-                          border: InputBorder.none,
-                          contentPadding: const EdgeInsets.fromLTRB(
-                            0,
-                            0,
-                            0,
-                            20,
+                      Expanded(
+                        child: Card(
+                          child: Padding(
+                            padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+                            child: Stack(
+                              children: [
+                                TextField(
+                                  focusNode: _focusNode,
+                                  controller: _controller,
+                                  onChanged: _onTextChanged,
+                                  readOnly: !_initialized,
+                                  maxLines: null,
+                                  expands: true,
+                                  textCapitalization:
+                                      TextCapitalization.sentences,
+                                  textAlignVertical: TextAlignVertical.top,
+                                  style: theme.textTheme.bodyLarge?.copyWith(
+                                    height: 1.6,
+                                    color: cs.onSurface,
+                                  ),
+                                  decoration: InputDecoration(
+                                    hintText: _hint ??=
+                                        DiaryPromptGenerator.getRandom(t),
+                                    hintStyle: TextStyle(
+                                      color: cs.onSurfaceVariant,
+                                    ),
+                                    border: InputBorder.none,
+                                    contentPadding: const EdgeInsets.fromLTRB(
+                                      0,
+                                      0,
+                                      0,
+                                      20,
+                                    ),
+                                  ),
+                                ),
+                                if (!_initialized)
+                                  const Center(
+                                    child: CircularProgressIndicator(),
+                                  ),
+                              ],
+                            ),
                           ),
                         ),
                       ),
-                      if (isLoading)
-                        const Center(child: CircularProgressIndicator()),
-                      if (hasError)
-                        Center(
-                          child: Text(
-                            '${entryAsync.error}',
-                            style: TextStyle(color: cs.error),
-                          ),
-                        ),
                     ],
                   ),
                 ),
-              ],
-            ),
-          ),
         ),
       ),
     );
@@ -229,14 +289,17 @@ class _DiaryEntryScreenState extends ConsumerState<DiaryEntryScreen> {
                 height: 14,
                 child: CircularProgressIndicator(
                   strokeWidth: 2,
-                  color: cs.onSurface.withValues(alpha: 0.4),
+                  color: cs.onSurfaceVariant,
                 ),
               ),
               const SizedBox(width: 6),
-              Text(
-                t.saving,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: cs.onSurface.withValues(alpha: 0.4),
+              Flexible(
+                child: Text(
+                  t.saving,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: cs.onSurfaceVariant,
+                  ),
                 ),
               ),
             ],
@@ -249,16 +312,36 @@ class _DiaryEntryScreenState extends ConsumerState<DiaryEntryScreen> {
               Icon(
                 Icons.check_circle_outline_rounded,
                 size: 16,
-                color: cs.primary.withValues(alpha: 0.7),
+                color: cs.primary,
               ),
               const SizedBox(width: 6),
-              Text(
-                t.saved,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: cs.primary.withValues(alpha: 0.7),
+              Flexible(
+                child: Text(
+                  t.saved,
+                  overflow: TextOverflow.ellipsis,
+                  style: theme.textTheme.bodySmall?.copyWith(color: cs.primary),
                 ),
               ),
             ],
+          ),
+          _SaveStatus.failed => Semantics(
+            key: const ValueKey('failed'),
+            liveRegion: true,
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Icon(Icons.error_outline_rounded, size: 16, color: cs.error),
+                const SizedBox(width: 6),
+                Flexible(
+                  child: Text(
+                    t.notSaved,
+                    overflow: TextOverflow.ellipsis,
+                    style: theme.textTheme.bodySmall?.copyWith(color: cs.error),
+                  ),
+                ),
+              ],
+            ),
           ),
           _SaveStatus.idle => const SizedBox.shrink(key: ValueKey('idle')),
         },
