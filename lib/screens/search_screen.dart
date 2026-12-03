@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/app_localizations.dart';
@@ -7,6 +8,13 @@ import '../utils/date_utils.dart';
 import '../utils/entry_search.dart';
 import '../widgets/core/load_error.dart';
 import 'diary_entry_screen.dart';
+
+// Preparing a large diary takes long enough to stall the page transition,
+// so it runs on another isolate.
+final _searchableProvider = FutureProvider(
+  (ref) async =>
+      compute(prepareForSearch, await ref.watch(allEntriesProvider.future)),
+);
 
 class SearchScreen extends ConsumerStatefulWidget {
   const SearchScreen({super.key});
@@ -37,7 +45,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
-    final entries = ref.watch(allEntriesProvider);
+    final entries = ref.watch(_searchableProvider);
     final query = _controller.text;
 
     return Scaffold(

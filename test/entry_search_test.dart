@@ -19,22 +19,22 @@ void main() {
   ];
 
   test('an empty query finds nothing', () {
-    expect(searchEntries(entries, '   '), isEmpty);
+    expect(searchEntries(prepareForSearch(entries), '   '), isEmpty);
   });
 
   test('finds entries containing the words, newest first', () {
-    final hits = searchEntries(entries, 'r');
+    final hits = searchEntries(prepareForSearch(entries), 'r');
     expect(hits.map((h) => h.entry.date.day), [3, 1]);
   });
 
   test('ignores case, also in Cyrillic', () {
-    final hits = searchEntries(entries, 'ОЛЕНА');
+    final hits = searchEntries(prepareForSearch(entries), 'ОЛЕНА');
     expect(hits.single.entry.date.day, 2);
     expect(match(hits.single), 'Олена');
   });
 
   test('the highlighted range is exactly the match', () {
-    final hit = searchEntries(entries, 'river').single;
+    final hit = searchEntries(prepareForSearch(entries), 'river').single;
     expect(match(hit), 'river');
   });
 
@@ -43,7 +43,7 @@ void main() {
       5,
       '${'Morning coffee and emails. ' * 6}The concert was loud. ${'Late bus home. ' * 10}',
     );
-    final hit = searchEntries([long], 'concert').single;
+    final hit = searchEntries(prepareForSearch([long]), 'concert').single;
 
     expect(hit.snippet, startsWith('…'));
     expect(hit.snippet, endsWith('…'));
@@ -52,14 +52,15 @@ void main() {
   });
 
   test('line breaks become spaces so the snippet stays on one line', () {
-    final hit = searchEntries([
-      entry(6, 'First line\n\nsecond line'),
-    ], 'second').single;
+    final hit = searchEntries(
+      prepareForSearch([entry(6, 'First line\n\nsecond line')]),
+      'second',
+    ).single;
     expect(hit.snippet, 'First line second line');
     expect(match(hit), 'second');
   });
 
   test('no match, no result', () {
-    expect(searchEntries(entries, 'volcano'), isEmpty);
+    expect(searchEntries(prepareForSearch(entries), 'volcano'), isEmpty);
   });
 }
