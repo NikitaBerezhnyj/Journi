@@ -125,42 +125,46 @@ class _PinPadState extends State<PinPad> {
         const SizedBox(height: 40),
         MediaQuery.withClampedTextScaling(
           maxScaleFactor: 1.5,
-          child: Column(
-            children: [
-              for (final row in const [
-                ['1', '2', '3'],
-                ['4', '5', '6'],
-                ['7', '8', '9'],
-              ])
+          // A phone-width pad; on a tablet the keys would drift apart.
+          child: ConstrainedBox(
+            constraints: const BoxConstraints(maxWidth: 360),
+            child: Column(
+              children: [
+                for (final row in const [
+                  ['1', '2', '3'],
+                  ['4', '5', '6'],
+                  ['7', '8', '9'],
+                ])
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                    children: [for (final d in row) key(d)],
+                  ),
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: [for (final d in row) key(d)],
-                ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                children: [
-                  widget.onBiometric == null
-                      ? const SizedBox(width: _Key.size)
-                      : _Key(
-                          label: t.useFingerprint,
-                          onTap: widget.onBiometric!,
-                          child: Icon(
-                            Icons.fingerprint_rounded,
-                            size: 32,
-                            color: cs.primary,
+                  children: [
+                    widget.onBiometric == null
+                        ? const SizedBox(width: _Key.size)
+                        : _Key(
+                            label: t.useFingerprint,
+                            onTap: widget.onBiometric!,
+                            child: Icon(
+                              Icons.fingerprint_rounded,
+                              size: 32,
+                              color: cs.primary,
+                            ),
                           ),
-                        ),
-                  key('0'),
-                  _Key(
-                    label: MaterialLocalizations.of(
-                      context,
-                    ).deleteButtonTooltip,
-                    onTap: _erase,
-                    child: const Icon(Icons.backspace_outlined),
-                  ),
-                ],
-              ),
-            ],
+                    key('0'),
+                    _Key(
+                      label: MaterialLocalizations.of(
+                        context,
+                      ).deleteButtonTooltip,
+                      onTap: _erase,
+                      child: const Icon(Icons.backspace_outlined),
+                    ),
+                  ],
+                ),
+              ],
+            ),
           ),
         ),
       ],
