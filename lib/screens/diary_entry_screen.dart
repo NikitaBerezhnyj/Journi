@@ -273,8 +273,10 @@ class _DiaryEntryScreenState extends ConsumerState<DiaryEntryScreen> {
   }
 
   Widget _buildSaveStatus(ColorScheme cs, ThemeData theme, AppLocalizations t) {
-    return SizedBox(
-      width: 125,
+    // A steady minimum keeps the title still as the status comes and goes;
+    // the cap lets it grow with large text without crowding out the date.
+    return ConstrainedBox(
+      constraints: const BoxConstraints(minWidth: 125, maxWidth: 200),
       child: AnimatedSwitcher(
         duration: const Duration(milliseconds: 300),
         transitionBuilder: (child, animation) =>
