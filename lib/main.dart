@@ -9,7 +9,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:journi/providers/app_lifecycle_provider.dart';
 import 'package:journi/providers/shared_prefs_provider.dart';
 import 'package:journi/services/notification_service.dart';
-import 'package:journi/widgets/core/initial_screen.dart';
+import 'package:journi/screens/home_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import './providers/locale_provider.dart';
 import './providers/lock_provider.dart';
@@ -85,7 +85,7 @@ class JourniApp extends ConsumerWidget {
           if (locked) const LockScreen(),
         ],
       ),
-      home: const InitialScreen(),
+      home: const HomeScreen(),
     );
   }
 }
