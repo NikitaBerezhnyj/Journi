@@ -5,6 +5,7 @@ import 'package:journi/providers/diary_provider.dart';
 import 'package:journi/providers/freeze_provider.dart';
 import 'package:journi/providers/shared_prefs_provider.dart';
 import 'package:journi/providers/time_service_provider.dart';
+import 'package:journi/services/backup_format.dart';
 import 'package:journi/services/diary_service.dart';
 import 'package:journi/utils/date_utils.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -121,6 +122,42 @@ void main() {
 
       final freeze = await container.read(freezeProvider.future);
       expect(freeze.daysWrittenAfterFreeze, 1);
+    });
+
+    test('importing a backup merges days and restores frozen days', () async {
+      await write(daysAgo(1), 'Written here.');
+      final backup = parseBackup(
+        diaryAsBackup(
+          [
+            DiaryEntry(
+              date: daysAgo(3),
+              text: 'Only in the file.',
+              updatedAt: today,
+            ),
+            DiaryEntry(
+              date: daysAgo(1),
+              text: 'Written there.',
+              updatedAt: today,
+            ),
+          ],
+          {dateKey(daysAgo(2))},
+        ),
+      );
+
+      expect(await DiaryService.instance.importBackup(backup), 2);
+      expect(await DiaryService.instance.importBackup(backup), 0);
+
+      final texts = {
+        for (final e in await DiaryService.instance.getAllEntries())
+          dateKey(e.date): e.text,
+      };
+      expect(texts, {
+        dateKey(daysAgo(3)): 'Only in the file.',
+        dateKey(daysAgo(1)): 'Written here.\n\nWritten there.',
+      });
+      container.invalidate(freezeProvider);
+      final freeze = await container.read(freezeProvider.future);
+      expect(freeze.freezeUsedDates, {dateKey(daysAgo(2))});
     });
   });
 

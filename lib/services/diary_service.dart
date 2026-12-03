@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sqflite/sqflite.dart';
 import '../models/diary_entry.dart';
+import 'backup_format.dart';
 import '../utils/date_utils.dart';
 import 'database_service.dart';
 
@@ -35,6 +36,39 @@ class DiaryService {
     );
     final saved = await getEntryByDate(entry.date);
     return saved!;
+  }
+
+  /// Adds a backup's entries and frozen days, merging days that already have
+  /// writing. Returns how many days gained text.
+  Future<int> importBackup(Backup backup) async {
+    final db = await _db;
+    return db.transaction((txn) async {
+      var changed = 0;
+      for (final entry in backup.entries) {
+        final key = dateKey(entry.date);
+        final rows = await txn.query(
+          'diary_entries',
+          where: 'date = ?',
+          whereArgs: [key],
+        );
+        final existing = rows.isEmpty ? null : DiaryEntry.fromMap(rows.first);
+        final text = mergedText(existing?.text, entry.text);
+        if (text == null) continue;
+        await txn.insert('diary_entries', {
+          'date': key,
+          'text': text,
+          'updated_at': (existing == null ? entry.updatedAt : DateTime.now())
+              .toIso8601String(),
+        }, conflictAlgorithm: ConflictAlgorithm.replace);
+        changed++;
+      }
+      for (final day in backup.frozenDays) {
+        await txn.insert('freeze_days', {
+          'date': day,
+        }, conflictAlgorithm: ConflictAlgorithm.ignore);
+      }
+      return changed;
+    });
   }
 
   Future<void> deleteEntry(int id) async {
