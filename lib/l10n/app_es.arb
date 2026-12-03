@@ -113,5 +113,20 @@
     "searchHint": "Busca en tus entradas",
     "searchStart": "Escribe una palabra para encontrar los días en que hablaste de ello.",
     "searchNothingYet": "Aún no hay nada que buscar. Escribe tu primera entrada y aparecerá aquí.",
-    "searchNoResults": "Ninguna entrada menciona «{query}»."
+    "searchNoResults": "Ninguna entrada menciona «{query}».",
+    "reminderOfferTitle": "¿Te avisamos mañana?",
+    "reminderOfferBody": "Journi solo te avisa los días en que aún no has escrito.",
+    "reminderOfferAccept": "Avisarme",
+    "reminderOfferSet": "Te avisaremos a las {time}.",
+    "offerDecline": "Ahora no",
+    "offerInSettings": "Lo encontrarás en Ajustes cuando quieras.",
+    "lockOfferTitle": "Mantenlo privado",
+    "lockOfferBody": "Añade un PIN para que solo tú puedas abrir tu diario.",
+    "lockOfferAccept": "Crear un PIN",
+    "lockOfferDone": "Journi te pedirá el PIN al abrirlo.",
+    "fingerprintOfferTitle": "¿Usar también tu huella?",
+    "fingerprintOfferBody": "Abre Journi con un toque, sin escribir el PIN.",
+    "backupOfferTitle": "Guarda una copia",
+    "backupOfferBody": "Journi no tiene cuenta ni sincronización, así que guarda una copia de tus entradas en un archivo de texto.",
+    "backupOfferAccept": "Guardar copia"
 }

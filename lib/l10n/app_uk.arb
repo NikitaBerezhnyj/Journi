@@ -113,5 +113,20 @@
     "searchHint": "Шукати в записах",
     "searchStart": "Введи слово, щоб знайти дні, коли ти про це писав.",
     "searchNothingYet": "Поки що нема чого шукати. Напиши перший запис, і він з’явиться тут.",
-    "searchNoResults": "Жоден запис не згадує «{query}»."
+    "searchNoResults": "Жоден запис не згадує «{query}».",
+    "reminderOfferTitle": "Нагадати завтра?",
+    "reminderOfferBody": "Journi нагадує лише в дні, коли ти ще не писав.",
+    "reminderOfferAccept": "Нагадувати",
+    "reminderOfferSet": "Нагадаю о {time}.",
+    "offerDecline": "Не зараз",
+    "offerInSettings": "Це завжди можна знайти в налаштуваннях.",
+    "lockOfferTitle": "Тільки для тебе",
+    "lockOfferBody": "Додай PIN-код, і щоденник відкриватиметься лише тобі.",
+    "lockOfferAccept": "Задати PIN-код",
+    "lockOfferDone": "Journi питатиме PIN-код під час відкриття.",
+    "fingerprintOfferTitle": "Додати відбиток пальця?",
+    "fingerprintOfferBody": "Відкривай Journi дотиком, без введення PIN-коду.",
+    "backupOfferTitle": "Збережи копію",
+    "backupOfferBody": "У Journi немає акаунта чи синхронізації, тож збережи копію записів у текстовий файл.",
+    "backupOfferAccept": "Зберегти копію"
 }

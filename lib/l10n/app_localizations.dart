@@ -725,6 +725,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No entries mention “{query}”.'**
   String searchNoResults(String query);
+
+  /// No description provided for @reminderOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Want a nudge tomorrow?'**
+  String get reminderOfferTitle;
+
+  /// No description provided for @reminderOfferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Journi reminds you only on days you haven\'t written yet.'**
+  String get reminderOfferBody;
+
+  /// No description provided for @reminderOfferAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
+  String get reminderOfferAccept;
+
+  /// No description provided for @reminderOfferSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder set for {time}.'**
+  String reminderOfferSet(String time);
+
+  /// No description provided for @offerDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get offerDecline;
+
+  /// No description provided for @offerInSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll find this in Settings anytime.'**
+  String get offerInSettings;
+
+  /// No description provided for @lockOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it private'**
+  String get lockOfferTitle;
+
+  /// No description provided for @lockOfferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a PIN so only you can open your diary.'**
+  String get lockOfferBody;
+
+  /// No description provided for @lockOfferAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a PIN'**
+  String get lockOfferAccept;
+
+  /// No description provided for @lockOfferDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Journi will ask for your PIN when you open it.'**
+  String get lockOfferDone;
+
+  /// No description provided for @fingerprintOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your fingerprint too?'**
+  String get fingerprintOfferTitle;
+
+  /// No description provided for @fingerprintOfferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Journi with a touch instead of typing the PIN.'**
+  String get fingerprintOfferBody;
+
+  /// No description provided for @backupOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a copy'**
+  String get backupOfferTitle;
+
+  /// No description provided for @backupOfferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Journi has no account or sync, so keep a copy of your entries as a text file.'**
+  String get backupOfferBody;
+
+  /// No description provided for @backupOfferAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a copy'**
+  String get backupOfferAccept;
 }
 
 class _AppLocalizationsDelegate

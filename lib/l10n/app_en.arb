@@ -127,5 +127,27 @@
                 "type": "String"
             }
         }
-    }
+    },
+    "reminderOfferTitle": "Want a nudge tomorrow?",
+    "reminderOfferBody": "Journi reminds you only on days you haven't written yet.",
+    "reminderOfferAccept": "Remind me",
+    "reminderOfferSet": "Reminder set for {time}.",
+    "@reminderOfferSet": {
+        "placeholders": {
+            "time": {
+                "type": "String"
+            }
+        }
+    },
+    "offerDecline": "Not now",
+    "offerInSettings": "You'll find this in Settings anytime.",
+    "lockOfferTitle": "Keep it private",
+    "lockOfferBody": "Add a PIN so only you can open your diary.",
+    "lockOfferAccept": "Set a PIN",
+    "lockOfferDone": "Journi will ask for your PIN when you open it.",
+    "fingerprintOfferTitle": "Use your fingerprint too?",
+    "fingerprintOfferBody": "Open Journi with a touch instead of typing the PIN.",
+    "backupOfferTitle": "Keep a copy",
+    "backupOfferBody": "Journi has no account or sync, so keep a copy of your entries as a text file.",
+    "backupOfferAccept": "Save a copy"
 }

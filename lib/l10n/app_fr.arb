@@ -113,5 +113,20 @@
   "searchHint": "Rechercher dans vos entrées",
   "searchStart": "Tapez un mot pour retrouver les jours où vous en avez parlé.",
   "searchNothingYet": "Rien à chercher pour l’instant. Écrivez votre première entrée, elle apparaîtra ici.",
-  "searchNoResults": "Aucune entrée ne mentionne « {query} »."
+  "searchNoResults": "Aucune entrée ne mentionne « {query} ».",
+  "reminderOfferTitle": "Un rappel demain ?",
+  "reminderOfferBody": "Journi ne vous le rappelle que les jours où vous n’avez pas encore écrit.",
+  "reminderOfferAccept": "Me le rappeler",
+  "reminderOfferSet": "Rappel prévu à {time}.",
+  "offerDecline": "Pas maintenant",
+  "offerInSettings": "Vous le retrouverez dans les Réglages.",
+  "lockOfferTitle": "Gardez-le privé",
+  "lockOfferBody": "Ajoutez un code PIN : personne d’autre ne pourra ouvrir votre journal.",
+  "lockOfferAccept": "Créer un code PIN",
+  "lockOfferDone": "Journi vous demandera le code PIN à l’ouverture.",
+  "fingerprintOfferTitle": "Utiliser aussi l’empreinte ?",
+  "fingerprintOfferBody": "Ouvrez Journi d’une simple touche, sans taper le code.",
+  "backupOfferTitle": "Gardez une copie",
+  "backupOfferBody": "Journi n’a ni compte ni synchronisation : gardez une copie de vos entrées dans un fichier texte.",
+  "backupOfferAccept": "Enregistrer une copie"
 }

@@ -360,4 +360,55 @@ class AppLocalizationsUk extends AppLocalizations {
   String searchNoResults(String query) {
     return 'Жоден запис не згадує «$query».';
   }
+
+  @override
+  String get reminderOfferTitle => 'Нагадати завтра?';
+
+  @override
+  String get reminderOfferBody =>
+      'Journi нагадує лише в дні, коли ти ще не писав.';
+
+  @override
+  String get reminderOfferAccept => 'Нагадувати';
+
+  @override
+  String reminderOfferSet(String time) {
+    return 'Нагадаю о $time.';
+  }
+
+  @override
+  String get offerDecline => 'Не зараз';
+
+  @override
+  String get offerInSettings => 'Це завжди можна знайти в налаштуваннях.';
+
+  @override
+  String get lockOfferTitle => 'Тільки для тебе';
+
+  @override
+  String get lockOfferBody =>
+      'Додай PIN-код, і щоденник відкриватиметься лише тобі.';
+
+  @override
+  String get lockOfferAccept => 'Задати PIN-код';
+
+  @override
+  String get lockOfferDone => 'Journi питатиме PIN-код під час відкриття.';
+
+  @override
+  String get fingerprintOfferTitle => 'Додати відбиток пальця?';
+
+  @override
+  String get fingerprintOfferBody =>
+      'Відкривай Journi дотиком, без введення PIN-коду.';
+
+  @override
+  String get backupOfferTitle => 'Збережи копію';
+
+  @override
+  String get backupOfferBody =>
+      'У Journi немає акаунта чи синхронізації, тож збережи копію записів у текстовий файл.';
+
+  @override
+  String get backupOfferAccept => 'Зберегти копію';
 }

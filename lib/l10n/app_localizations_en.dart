@@ -354,4 +354,54 @@ class AppLocalizationsEn extends AppLocalizations {
   String searchNoResults(String query) {
     return 'No entries mention “$query”.';
   }
+
+  @override
+  String get reminderOfferTitle => 'Want a nudge tomorrow?';
+
+  @override
+  String get reminderOfferBody =>
+      'Journi reminds you only on days you haven\'t written yet.';
+
+  @override
+  String get reminderOfferAccept => 'Remind me';
+
+  @override
+  String reminderOfferSet(String time) {
+    return 'Reminder set for $time.';
+  }
+
+  @override
+  String get offerDecline => 'Not now';
+
+  @override
+  String get offerInSettings => 'You\'ll find this in Settings anytime.';
+
+  @override
+  String get lockOfferTitle => 'Keep it private';
+
+  @override
+  String get lockOfferBody => 'Add a PIN so only you can open your diary.';
+
+  @override
+  String get lockOfferAccept => 'Set a PIN';
+
+  @override
+  String get lockOfferDone => 'Journi will ask for your PIN when you open it.';
+
+  @override
+  String get fingerprintOfferTitle => 'Use your fingerprint too?';
+
+  @override
+  String get fingerprintOfferBody =>
+      'Open Journi with a touch instead of typing the PIN.';
+
+  @override
+  String get backupOfferTitle => 'Keep a copy';
+
+  @override
+  String get backupOfferBody =>
+      'Journi has no account or sync, so keep a copy of your entries as a text file.';
+
+  @override
+  String get backupOfferAccept => 'Save a copy';
 }

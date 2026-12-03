@@ -358,4 +358,56 @@ class AppLocalizationsFr extends AppLocalizations {
   String searchNoResults(String query) {
     return 'Aucune entrée ne mentionne « $query ».';
   }
+
+  @override
+  String get reminderOfferTitle => 'Un rappel demain ?';
+
+  @override
+  String get reminderOfferBody =>
+      'Journi ne vous le rappelle que les jours où vous n’avez pas encore écrit.';
+
+  @override
+  String get reminderOfferAccept => 'Me le rappeler';
+
+  @override
+  String reminderOfferSet(String time) {
+    return 'Rappel prévu à $time.';
+  }
+
+  @override
+  String get offerDecline => 'Pas maintenant';
+
+  @override
+  String get offerInSettings => 'Vous le retrouverez dans les Réglages.';
+
+  @override
+  String get lockOfferTitle => 'Gardez-le privé';
+
+  @override
+  String get lockOfferBody =>
+      'Ajoutez un code PIN : personne d’autre ne pourra ouvrir votre journal.';
+
+  @override
+  String get lockOfferAccept => 'Créer un code PIN';
+
+  @override
+  String get lockOfferDone =>
+      'Journi vous demandera le code PIN à l’ouverture.';
+
+  @override
+  String get fingerprintOfferTitle => 'Utiliser aussi l’empreinte ?';
+
+  @override
+  String get fingerprintOfferBody =>
+      'Ouvrez Journi d’une simple touche, sans taper le code.';
+
+  @override
+  String get backupOfferTitle => 'Gardez une copie';
+
+  @override
+  String get backupOfferBody =>
+      'Journi n’a ni compte ni synchronisation : gardez une copie de vos entrées dans un fichier texte.';
+
+  @override
+  String get backupOfferAccept => 'Enregistrer une copie';
 }

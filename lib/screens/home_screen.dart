@@ -17,6 +17,8 @@ import '../widgets/diary/freeze_info_bottom_sheet.dart';
 import '../widgets/diary/streak_view_skeleton.dart';
 import 'diary_entry_screen.dart';
 import 'search_screen.dart';
+import '../providers/offer_provider.dart';
+import '../widgets/diary/offer_card.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -128,6 +130,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final hasError = streakAsync.hasError || calendarAsync.hasError;
     final lastDays = streakAsync.valueOrNull?.last7Days ?? const [];
     final todayWritten = lastDays.isNotEmpty && lastDays.last.hasDiary;
+    final offer = ref.watch(offerProvider).valueOrNull;
 
     return Scaffold(
       appBar: AppHeader(
@@ -161,12 +164,28 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               days: calendarAsync.value!,
               today: today,
               onDayTap: _openDiary,
-              header: StreakView(
-                streakState: streakAsync.value!,
-                today: today,
-                onFreezeTap: () =>
-                    _showFreezeBottomSheet(context, streakAsync.value!),
-                onDayTap: _openDiary,
+              header: Column(
+                children: [
+                  StreakView(
+                    streakState: streakAsync.value!,
+                    today: today,
+                    onFreezeTap: () =>
+                        _showFreezeBottomSheet(context, streakAsync.value!),
+                    onDayTap: _openDiary,
+                  ),
+                  AnimatedSwitcher(
+                    duration: MediaQuery.disableAnimationsOf(context)
+                        ? Duration.zero
+                        : const Duration(milliseconds: 280),
+                    child: offer == null
+                        ? const SizedBox(width: double.infinity)
+                        : Padding(
+                            key: ValueKey(offer),
+                            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                            child: OfferCard(offer: offer),
+                          ),
+                  ),
+                ],
               ),
             ),
       bottomNavigationBar: hasError
