@@ -6,7 +6,10 @@ import '../providers/lock_provider.dart';
 import '../widgets/lock/pin_pad.dart';
 
 class LockScreen extends ConsumerStatefulWidget {
-  const LockScreen({super.key});
+  /// The route hidden under the lock; Back must not pop it while locked.
+  final ModalRoute<Object?>? coveredRoute;
+
+  const LockScreen({super.key, this.coveredRoute});
 
   @override
   ConsumerState<LockScreen> createState() => _LockScreenState();
@@ -14,13 +17,26 @@ class LockScreen extends ConsumerStatefulWidget {
 
 class _LockScreenState extends ConsumerState<LockScreen> {
   bool _wrong = false;
+  final _blockBack = _BlockBack();
+  ModalRoute<Object?>? _guarded;
 
   @override
   void initState() {
     super.initState();
+    // On the first route Back is left alone, so it still leaves the app.
+    final route = widget.coveredRoute;
+    if (route != null && !route.isFirst) {
+      _guarded = route..registerPopEntry(_blockBack);
+    }
     if (ref.read(lockProvider).biometric) {
       WidgetsBinding.instance.addPostFrameCallback((_) => _biometric());
     }
+  }
+
+  @override
+  void dispose() {
+    _guarded?.unregisterPopEntry(_blockBack);
+    super.dispose();
   }
 
   void _biometric() {
@@ -72,4 +88,9 @@ class _LockScreenState extends ConsumerState<LockScreen> {
       ),
     );
   }
+}
+
+class _BlockBack extends PopEntry<Object?> {
+  @override
+  final canPopNotifier = const AlwaysStoppedAnimation(false);
 }

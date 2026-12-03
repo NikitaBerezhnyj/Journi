@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/app_localizations.dart';
 import '../models/diary_entry.dart';
 import '../providers/diary_provider.dart';
+import '../providers/lock_provider.dart';
 import '../services/analytics_service.dart';
 import '../utils/date_utils.dart';
 import '../utils/diary_prompt_generator.dart';
@@ -197,7 +198,7 @@ class _DiaryEntryScreenState extends ConsumerState<DiaryEntryScreen> {
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) {
           _logExit();
-        } else {
+        } else if (!ref.read(lockProvider).locked) {
           _saveAndExit();
         }
       },

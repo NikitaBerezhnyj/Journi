@@ -79,13 +79,38 @@ class JourniApp extends ConsumerWidget {
       ],
       // The app stays mounted under the lock, so an open entry keeps its text;
       // Offstage also hides it from screen readers.
+      navigatorObservers: [_topRoute],
       builder: (context, child) => Stack(
         children: [
           Offstage(offstage: locked, child: child),
-          if (locked) const LockScreen(),
+          if (locked) LockScreen(coveredRoute: _topRoute.route),
         ],
       ),
       home: const HomeScreen(),
     );
+  }
+}
+
+final _topRoute = _TopRouteObserver();
+
+class _TopRouteObserver extends NavigatorObserver {
+  ModalRoute<Object?>? route;
+
+  void _set(Route<dynamic>? r) => route = r is ModalRoute<Object?> ? r : null;
+
+  @override
+  void didPush(Route<dynamic> r, Route<dynamic>? previous) => _set(r);
+
+  @override
+  void didPop(Route<dynamic> r, Route<dynamic>? previous) => _set(previous);
+
+  @override
+  void didRemove(Route<dynamic> r, Route<dynamic>? previous) {
+    if (r == route) _set(previous);
+  }
+
+  @override
+  void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) {
+    if (oldRoute == route) _set(newRoute);
   }
 }
