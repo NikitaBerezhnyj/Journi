@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <color name="ic_launcher_background">#DEE0FF</color>
+    <!-- The app's ground (surfaceContainerLow), so the first Flutter frame lands on the same colour. -->
+    <color name="splash_ground">#F5F2FA</color>
 </resources>
