@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
 import '../../l10n/app_localizations.dart';
 
@@ -26,6 +27,24 @@ class PinPad extends StatefulWidget {
 
 class _PinPadState extends State<PinPad> {
   String _pin = '';
+  bool _awaitingVerdict = false;
+
+  // A repeated wrong PIN leaves the message text unchanged, which a live
+  // region would not announce again; announce every rejected attempt instead.
+  @override
+  void didUpdateWidget(PinPad old) {
+    super.didUpdateWidget(old);
+    if (!_awaitingVerdict) return;
+    _awaitingVerdict = false;
+    final message = widget.message;
+    if (widget.messageIsError && message != null) {
+      SemanticsService.sendAnnouncement(
+        View.of(context),
+        message,
+        Directionality.of(context),
+      );
+    }
+  }
 
   void _type(String digit) {
     if (_pin.length >= pinLength) return;
@@ -37,6 +56,7 @@ class _PinPadState extends State<PinPad> {
     Future.delayed(const Duration(milliseconds: 150), () {
       if (!mounted) return;
       setState(() => _pin = '');
+      _awaitingVerdict = true;
       widget.onComplete(pin);
     });
   }
