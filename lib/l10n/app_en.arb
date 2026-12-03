@@ -29,13 +29,8 @@
     "saving": "Saving...",
     "saved": "Saved",
     "freezeTitle": "Streak freeze",
-    "freezeIntroTitle": "Protect your streak",
-    "freezeIntroDescription": "You have 2 freezes. Each one covers a day you miss, so your streak survives it.",
-    "freezeAutoRule": "A freeze turns on by itself. You don't have to do anything.",
-    "freezeRestoreRule": "Write 3 days in a row to earn a freeze back.",
     "freezeAvailable": "Freezes left",
     "freezeOutOf": "out of 2",
-    "freezeGotIt": "Got it",
     "freezeRestoreNextLabel": "Next freeze comes back in",
     "freezeDays": "{count, plural, one{{count} day} other{{count} days}}",
     "@freezeDays": {

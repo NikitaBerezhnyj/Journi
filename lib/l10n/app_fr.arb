@@ -29,13 +29,8 @@
   "saving": "Enregistrement...",
   "saved": "Enregistré",
   "freezeTitle": "Protection de série",
-  "freezeIntroTitle": "Protégez votre série",
-  "freezeIntroDescription": "Vous avez 2 protections. Chacune couvre une journée manquée, et votre série continue.",
-  "freezeAutoRule": "La protection s’active toute seule. Vous n’avez rien à faire.",
-  "freezeRestoreRule": "Écrivez 3 jours de suite pour récupérer une protection.",
   "freezeAvailable": "Protections restantes",
   "freezeOutOf": "sur 2",
-  "freezeGotIt": "Compris",
   "freezeRestoreNextLabel": "Prochaine protection dans",
   "freezeDays": "{count, plural, one{{count} jour} other{{count} jours}}",
   "@freezeDays": {

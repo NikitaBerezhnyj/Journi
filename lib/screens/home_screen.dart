@@ -16,7 +16,6 @@ import '../widgets/diary/calendar_view_skeleton.dart';
 import '../widgets/diary/freeze_info_bottom_sheet.dart';
 import '../widgets/diary/streak_view_skeleton.dart';
 import 'diary_entry_screen.dart';
-import 'freeze_intro_screen.dart';
 import 'search_screen.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
@@ -175,7 +174,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
           : SafeArea(
               minimum: const EdgeInsets.fromLTRB(16, 8, 16, 16),
               child: FilledButton.icon(
-                onPressed: bothReady ? _writeToday : null,
+                onPressed: bothReady ? () => _openDiary(DateTime.now()) : null,
                 icon: const Icon(Icons.edit_rounded),
                 label: Text(todayWritten ? t.continueToday : t.writeToday),
                 style: FilledButton.styleFrom(
@@ -184,23 +183,6 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 ),
               ),
             ),
-    );
-  }
-
-  Future<void> _writeToday() async {
-    await _openDiary(DateTime.now());
-    if (!mounted) return;
-
-    final shouldShow = await FreezeIntroScreen.shouldShow();
-    if (!mounted || !shouldShow) return;
-
-    // Let today's first star finish landing before the intro covers home.
-    await Future.delayed(const Duration(milliseconds: 900));
-    if (!mounted || !(ModalRoute.of(context)?.isCurrent ?? false)) return;
-
-    await Navigator.push(
-      context,
-      MaterialPageRoute(builder: (_) => const FreezeIntroScreen()),
     );
   }
 }

@@ -89,28 +89,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get freezeTitle => 'Congelación de racha';
 
   @override
-  String get freezeIntroTitle => 'Protege tu racha';
-
-  @override
-  String get freezeIntroDescription =>
-      'Tienes 2 congelaciones. Cada una cubre un día que no escribas, y tu racha sigue.';
-
-  @override
-  String get freezeAutoRule =>
-      'La congelación se activa sola. No tienes que hacer nada.';
-
-  @override
-  String get freezeRestoreRule =>
-      'Escribe 3 días seguidos para recuperar una congelación.';
-
-  @override
   String get freezeAvailable => 'Congelaciones restantes';
 
   @override
   String get freezeOutOf => 'de 2';
-
-  @override
-  String get freezeGotIt => 'Entendido';
 
   @override
   String get freezeRestoreNextLabel => 'La siguiente vuelve en';

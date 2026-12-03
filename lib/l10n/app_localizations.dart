@@ -246,30 +246,6 @@ abstract class AppLocalizations {
   /// **'Streak freeze'**
   String get freezeTitle;
 
-  /// No description provided for @freezeIntroTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Protect your streak'**
-  String get freezeIntroTitle;
-
-  /// No description provided for @freezeIntroDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'You have 2 freezes. Each one covers a day you miss, so your streak survives it.'**
-  String get freezeIntroDescription;
-
-  /// No description provided for @freezeAutoRule.
-  ///
-  /// In en, this message translates to:
-  /// **'A freeze turns on by itself. You don\'t have to do anything.'**
-  String get freezeAutoRule;
-
-  /// No description provided for @freezeRestoreRule.
-  ///
-  /// In en, this message translates to:
-  /// **'Write 3 days in a row to earn a freeze back.'**
-  String get freezeRestoreRule;
-
   /// No description provided for @freezeAvailable.
   ///
   /// In en, this message translates to:
@@ -281,12 +257,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'out of 2'**
   String get freezeOutOf;
-
-  /// No description provided for @freezeGotIt.
-  ///
-  /// In en, this message translates to:
-  /// **'Got it'**
-  String get freezeGotIt;
 
   /// No description provided for @freezeRestoreNextLabel.
   ///

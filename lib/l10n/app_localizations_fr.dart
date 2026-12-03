@@ -89,28 +89,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get freezeTitle => 'Protection de série';
 
   @override
-  String get freezeIntroTitle => 'Protégez votre série';
-
-  @override
-  String get freezeIntroDescription =>
-      'Vous avez 2 protections. Chacune couvre une journée manquée, et votre série continue.';
-
-  @override
-  String get freezeAutoRule =>
-      'La protection s’active toute seule. Vous n’avez rien à faire.';
-
-  @override
-  String get freezeRestoreRule =>
-      'Écrivez 3 jours de suite pour récupérer une protection.';
-
-  @override
   String get freezeAvailable => 'Protections restantes';
 
   @override
   String get freezeOutOf => 'sur 2';
-
-  @override
-  String get freezeGotIt => 'Compris';
 
   @override
   String get freezeRestoreNextLabel => 'Prochaine protection dans';

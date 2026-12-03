@@ -91,28 +91,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get freezeTitle => 'Заморозка серії';
 
   @override
-  String get freezeIntroTitle => 'Захисти свою серію';
-
-  @override
-  String get freezeIntroDescription =>
-      'У тебе є 2 заморозки. Кожна прикриває один пропущений день, і серія не зривається.';
-
-  @override
-  String get freezeAutoRule =>
-      'Заморозка вмикається сама, нічого робити не треба.';
-
-  @override
-  String get freezeRestoreRule =>
-      'Пиши 3 дні поспіль, і одна заморозка повернеться.';
-
-  @override
   String get freezeAvailable => 'Заморозок залишилось';
 
   @override
   String get freezeOutOf => 'із 2';
-
-  @override
-  String get freezeGotIt => 'Зрозуміло';
 
   @override
   String get freezeRestoreNextLabel => 'Наступна заморозка повернеться через';

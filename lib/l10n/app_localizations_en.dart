@@ -89,28 +89,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get freezeTitle => 'Streak freeze';
 
   @override
-  String get freezeIntroTitle => 'Protect your streak';
-
-  @override
-  String get freezeIntroDescription =>
-      'You have 2 freezes. Each one covers a day you miss, so your streak survives it.';
-
-  @override
-  String get freezeAutoRule =>
-      'A freeze turns on by itself. You don\'t have to do anything.';
-
-  @override
-  String get freezeRestoreRule =>
-      'Write 3 days in a row to earn a freeze back.';
-
-  @override
   String get freezeAvailable => 'Freezes left';
 
   @override
   String get freezeOutOf => 'out of 2';
-
-  @override
-  String get freezeGotIt => 'Got it';
 
   @override
   String get freezeRestoreNextLabel => 'Next freeze comes back in';

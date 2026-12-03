@@ -29,13 +29,8 @@
     "saving": "Зберігаю...",
     "saved": "Збережено",
     "freezeTitle": "Заморозка серії",
-    "freezeIntroTitle": "Захисти свою серію",
-    "freezeIntroDescription": "У тебе є 2 заморозки. Кожна прикриває один пропущений день, і серія не зривається.",
-    "freezeAutoRule": "Заморозка вмикається сама, нічого робити не треба.",
-    "freezeRestoreRule": "Пиши 3 дні поспіль, і одна заморозка повернеться.",
     "freezeAvailable": "Заморозок залишилось",
     "freezeOutOf": "із 2",
-    "freezeGotIt": "Зрозуміло",
     "freezeRestoreNextLabel": "Наступна заморозка повернеться через",
     "freezeDays": "{count, plural, one{{count} день} few{{count} дні} many{{count} днів} other{{count} днів}}",
     "@freezeDays": {

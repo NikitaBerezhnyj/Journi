@@ -29,13 +29,8 @@
     "saving": "Guardando...",
     "saved": "Guardado",
     "freezeTitle": "Congelación de racha",
-    "freezeIntroTitle": "Protege tu racha",
-    "freezeIntroDescription": "Tienes 2 congelaciones. Cada una cubre un día que no escribas, y tu racha sigue.",
-    "freezeAutoRule": "La congelación se activa sola. No tienes que hacer nada.",
-    "freezeRestoreRule": "Escribe 3 días seguidos para recuperar una congelación.",
     "freezeAvailable": "Congelaciones restantes",
     "freezeOutOf": "de 2",
-    "freezeGotIt": "Entendido",
     "freezeRestoreNextLabel": "La siguiente vuelve en",
     "freezeDays": "{count, plural, one{{count} día} other{{count} días}}",
     "@freezeDays": {
