@@ -286,17 +286,26 @@ class _FreezeRow extends StatelessWidget {
                       ),
                   ],
                 ),
-                Text(
-                  label,
+                // The chevron rides on the label's last line, so a wrapped
+                // label at large text sizes never leaves it on its own line.
+                Text.rich(
+                  TextSpan(
+                    text: label,
+                    children: [
+                      WidgetSpan(
+                        alignment: PlaceholderAlignment.middle,
+                        child: Icon(
+                          Icons.chevron_right_rounded,
+                          size: 20,
+                          color: cs.onSurfaceVariant,
+                        ),
+                      ),
+                    ],
+                  ),
                   textAlign: TextAlign.center,
                   style: theme.textTheme.bodyMedium?.copyWith(
                     color: cs.onSurfaceVariant,
                   ),
-                ),
-                Icon(
-                  Icons.chevron_right_rounded,
-                  size: 20,
-                  color: cs.onSurfaceVariant,
                 ),
               ],
             ),
