@@ -6,7 +6,7 @@
   },
   "hero": {
     "title": "Le journal qui vous aide à écrire chaque jour",
-    "subtitle": "Écrivez chaque jour, maintenez votre série et ne perdez jamais vos progrès grâce aux protections de série — même lorsque la vie vous en empêche.",
+    "subtitle": "Écrivez chaque jour, maintenez votre série et protégez-la grâce aux protections de série lorsque la vie vous en empêche.",
     "google_play": "Google Play",
     "github_apk": "APK depuis GitHub",
     "download_note": "Version officielle sur Google Play avec mises à jour automatiques. Ou installez directement l’APK depuis GitHub — sans compte Google.",
@@ -16,12 +16,12 @@
     "title": "Fonctionnalités",
     "items": [
       {
-        "icon": "edit_note",
+        "icon": "edit",
         "title": "Journal quotidien",
-        "desc": "Écrivez et sauvegardez vos pensées, vos expériences et vos souvenirs au même endroit."
+        "desc": "Une entrée par jour, enregistrée pendant que vous écrivez. En panne d’inspiration ? Une suggestion d’écriture vous donne un point de départ."
       },
       {
-        "icon": "local_fire_department",
+        "icon": "check_circle",
         "title": "Séries",
         "desc": "Suivez le nombre de jours consécutifs pendant lesquels vous avez tenu votre habitude d’écrire."
       },
@@ -31,9 +31,24 @@
         "desc": "Deux protections préservent votre série lorsque vous manquez une journée. Une protection est restaurée après 3 jours consécutifs sans interruption."
       },
       {
-        "icon": "notifications",
-        "title": "Notifications",
-        "desc": "Des rappels vous aident à maintenir votre habitude."
+        "icon": "notifications_none",
+        "title": "Rappels",
+        "desc": "Un rappel à l’heure de votre choix les jours où vous n’avez pas encore écrit, et une alerte quand votre série est menacée."
+      },
+      {
+        "icon": "search",
+        "title": "Recherche",
+        "desc": "Retrouvez n’importe quel jour grâce à un mot dont vous vous souvenez."
+      },
+      {
+        "icon": "settings_backup_restore",
+        "title": "Export et sauvegarde",
+        "desc": "Enregistrez votre journal en sauvegarde Journi, en Markdown ou en texte brut, et importez une sauvegarde pour retrouver vos entrées."
+      },
+      {
+        "icon": "lock",
+        "title": "Verrouillage de l’app",
+        "desc": "Gardez votre journal privé avec un code PIN à 4 chiffres, ou déverrouillez-le avec votre empreinte."
       }
     ]
   },
@@ -45,7 +60,7 @@
   },
   "privacy": {
     "title": "Politique de confidentialité",
-    "updated": "Dernière mise à jour : [24.08.2026]",
+    "updated": "Dernière mise à jour : [03.12.2026]",
     "intro": "Journi (l’« application », « nous ») respecte votre vie privée. Cette politique explique quelles données l’application traite, pourquoi elles sont utilisées et quelles données nous ne collectons pas.",
     "sections": [
       {
@@ -54,7 +69,7 @@
       },
       {
         "h": "Analyse de l’utilisation",
-        "p": "Journi utilise <strong>Google Firebase Analytics</strong> pour collecter des statistiques sur l’utilisation des principales fonctionnalités de l’application. Nous pouvons collecter des événements liés à la création et à l’enregistrement d’entrées de journal, à l’abandon d’une entrée, à l’utilisation et à la restauration de protections de série, à l’interruption d’une série et à l’atteinte de certains paliers, ainsi qu’aux interactions avec les notifications. Ces événements peuvent contenir des paramètres techniques ou agrégés nécessaires à l’analyse du comportement des utilisateurs et de l’utilisation des fonctionnalités de l’application. <strong>Le contenu des entrées de journal, leur texte ou toute autre donnée dérivée de leur contenu n’est pas envoyé à Firebase Analytics.</strong> Firebase Analytics peut également collecter automatiquement certaines informations techniques relatives à l’utilisation de l’application dans le cadre du service Firebase."
+        "p": "Journi utilise <strong>Google Firebase Analytics</strong> pour collecter des statistiques sur l’utilisation des principales fonctionnalités de l’application. Nous pouvons collecter des événements liés à la création et à l’enregistrement d’entrées de journal, à l’abandon d’une entrée, à l’utilisation et à la restauration de protections de série, à l’interruption d’une série et à l’atteinte de certains paliers, ainsi qu’aux interactions avec les notifications. Ces événements peuvent contenir des paramètres techniques ou agrégés nécessaires à l’analyse du comportement des utilisateurs et de l’utilisation des fonctionnalités de l’application. Lorsqu’une entrée est enregistrée, l’événement indique uniquement sa longueur approximative (courte, moyenne ou longue). <strong>Le texte des entrées de journal n’est jamais envoyé à Firebase Analytics.</strong> Firebase Analytics peut également collecter automatiquement certaines informations techniques relatives à l’utilisation de l’application dans le cadre du service Firebase. Firebase Analytics peut également utiliser les informations de Google Play sur la source d’installation pour savoir comment l’application a été installée. Journi ne collecte pas l’identifiant publicitaire de votre appareil et n’affiche aucune publicité."
       },
       {
         "h": "Rapport de plantages",
@@ -69,12 +84,20 @@
         "p": "L’application peut demander l’autorisation d’envoyer des notifications locales pour vous rappeler d’écrire une entrée dans votre journal. Les autorisations de notification sont utilisées pour fournir ces rappels. Les interactions avec les notifications peuvent également être enregistrées dans Firebase Analytics sous forme d’événements agrégés, sans que le contenu des entrées de journal ne soit envoyé."
       },
       {
+        "h": "Verrouillage de l’app",
+        "p": "Si vous activez le verrouillage, votre code PIN est stocké sur votre appareil uniquement sous forme de hachage salé et n’est jamais envoyé nulle part. Le déverrouillage par empreinte est géré par le système d’exploitation de votre appareil : Journi ne reçoit jamais les données de votre empreinte."
+      },
+      {
+        "h": "Export et import",
+        "p": "Journi crée un fichier d’export (sauvegarde Journi, Markdown ou texte brut) uniquement à votre demande et le transmet au menu de partage de votre appareil, où vous choisissez sa destination. Journi n’envoie pas lui-même les fichiers exportés. L’import lit uniquement le fichier de sauvegarde que vous choisissez."
+      },
+      {
         "h": "Données que nous ne collectons pas",
-        "p": "Journi n’envoie pas le texte des entrées de journal, les mots ou expressions individuels qu’elles contiennent, le contenu du journal sous quelque autre forme que ce soit, ni les données dérivées du contenu des entrées à Firebase ou à d’autres services tiers. Nous n’exigeons pas non plus la création d’un compte pour utiliser les principales fonctionnalités de l’application."
+        "p": "Journi n’envoie pas le texte des entrées de journal, les mots ou expressions individuels qu’elles contiennent, le contenu du journal sous quelque autre forme que ce soit, ni aucune donnée dérivée des entrées autre que la catégorie de longueur approximative décrite ci-dessus à Firebase ou à d’autres services tiers. Nous n’exigeons pas non plus la création d’un compte pour utiliser les principales fonctionnalités de l’application."
       },
       {
         "h": "Suppression des données",
-        "p": "Les principales données de Journi — entrées de journal, séries, protections de série et autres statistiques stockées localement — sont conservées sur votre appareil. La désinstallation de l’application supprime les données stockées localement, sauf si elles ont été conservées par le système d’exploitation ou un autre mécanisme de sauvegarde du système. Les données qui ont déjà été envoyées à Firebase à des fins d’analyse ou de rapport de plantages sont conservées et supprimées conformément aux politiques et aux durées de conservation des services concernés."
+        "p": "Les principales données de Journi — entrées de journal, séries, protections de série et autres statistiques stockées localement — sont conservées sur votre appareil. La désinstallation de l’application supprime les données stockées localement, sauf si elles ont été conservées par le système d’exploitation ou un autre mécanisme de sauvegarde du système. Les données qui ont déjà été envoyées à Firebase à des fins d’analyse ou de rapport de plantages sont conservées et supprimées conformément aux politiques et aux durées de conservation des services concernés. Les fichiers exportés que vous avez enregistrés ou partagés restent là où vous les avez placés jusqu’à ce que vous les supprimiez."
       },
       {
         "h": "Enfants",

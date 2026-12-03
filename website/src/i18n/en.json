@@ -6,7 +6,7 @@
   },
   "hero": {
     "title": "A journal that keeps you writing",
-    "subtitle": "Write every day, keep your streak alive, and never lose your progress thanks to freezes — even when life gets in the way.",
+    "subtitle": "Write every day, keep your streak alive, and protect it with freezes when life gets in the way.",
     "google_play": "Google Play",
     "github_apk": "APK from GitHub",
     "download_note": "Official version on Google Play with auto-updates. Or direct APK installation from GitHub — without a Google account.",
@@ -16,12 +16,12 @@
     "title": "Features",
     "items": [
       {
-        "icon": "edit_note",
+        "icon": "edit",
         "title": "Daily journal",
-        "desc": "Write and save your thoughts, experiences, and memories in one place."
+        "desc": "One entry a day that saves as you type. Stuck for words? A writing prompt gives you a place to start."
       },
       {
-        "icon": "local_fire_department",
+        "icon": "check_circle",
         "title": "Streaks",
         "desc": "Track how many consecutive days you've kept your journaling habit."
       },
@@ -31,9 +31,24 @@
         "desc": "Two freezes protect your streak when you miss a day. One freeze is restored after 3 consecutive days without a miss."
       },
       {
-        "icon": "notifications",
-        "title": "Notifications",
-        "desc": "Reminders help you keep the habit going."
+        "icon": "notifications_none",
+        "title": "Reminders",
+        "desc": "A reminder at the time you choose on days you haven't written yet, and a heads-up when your streak is at risk."
+      },
+      {
+        "icon": "search",
+        "title": "Search",
+        "desc": "Find any day by a word you remember from it."
+      },
+      {
+        "icon": "settings_backup_restore",
+        "title": "Export and backup",
+        "desc": "Save your diary as a Journi backup, Markdown or plain text, and import a backup to bring your entries back."
+      },
+      {
+        "icon": "lock",
+        "title": "App lock",
+        "desc": "Keep your diary private with a 4-digit PIN, or unlock it with your fingerprint."
       }
     ]
   },
@@ -45,7 +60,7 @@
   },
   "privacy": {
     "title": "Privacy Policy",
-    "updated": "Last updated: [24.08.2026]",
+    "updated": "Last updated: [03.12.2026]",
     "intro": "Journi (the \"app\", \"we\") respects your privacy. This policy explains what data the app processes, why it is used, and what data we do not collect.",
     "sections": [
       {
@@ -54,7 +69,7 @@
       },
       {
         "h": "Usage Analytics",
-        "p": "Journi uses <strong>Google Firebase Analytics</strong> to collect statistics about the use of the app's main features. We may collect events related to creating and saving journal entries, abandoning an entry, using and restoring freezes, breaking and reaching streak milestones, and interacting with notifications. These events may contain technical or aggregated parameters needed to analyze user behavior and how the app's features are used. <strong>The content of journal entries, their text, or any other data derived from their content is not sent to Firebase Analytics.</strong> Firebase Analytics may also automatically collect certain technical information about app usage as part of the Firebase service."
+        "p": "Journi uses <strong>Google Firebase Analytics</strong> to collect statistics about the use of the app's main features. We may collect events related to creating and saving journal entries, abandoning an entry, using and restoring freezes, breaking and reaching streak milestones, and interacting with notifications. These events may contain technical or aggregated parameters needed to analyze user behavior and how the app's features are used. When an entry is saved, the event records only its approximate length (short, medium, or long). <strong>The text of journal entries is never sent to Firebase Analytics.</strong> Firebase Analytics may also automatically collect certain technical information about app usage as part of the Firebase service. Firebase Analytics may also use install referrer information from Google Play to see how the app was installed. Journi does not collect your device's advertising ID and shows no ads."
       },
       {
         "h": "Crash Reporting",
@@ -69,12 +84,20 @@
         "p": "The app may request permission to send local push notifications as reminders to write a journal entry. Notification permissions are used to provide these reminders. Interactions with notifications may also be recorded in Firebase Analytics as an aggregated event without sending the content of journal entries."
       },
       {
+        "h": "App Lock",
+        "p": "If you turn on app lock, your PIN is stored on your device only as a salted hash and is never sent anywhere. Fingerprint unlock is handled by your device's operating system: Journi never receives your fingerprint data."
+      },
+      {
+        "h": "Export and Import",
+        "p": "Journi creates an export file (a Journi backup, Markdown, or plain text) only when you ask for one, and passes it to your device's share menu, where you choose where it goes. Journi does not upload export files itself. Importing reads only the backup file you pick."
+      },
+      {
         "h": "What We Do Not Collect",
-        "p": "Journi does not send the text of journal entries, individual words or phrases from entries, journal content in any other form, or data derived from the content of entries to Firebase or other third-party services. We also do not require an account to use the main features of the app."
+        "p": "Journi does not send the text of journal entries, individual words or phrases from entries, journal content in any other form, or any data derived from entries other than the approximate length category described above to Firebase or other third-party services. We also do not require an account to use the main features of the app."
       },
       {
         "h": "Data Deletion",
-        "p": "Journi's main data — journal entries, streaks, freezes, and other locally stored statistics — are stored on your device. Uninstalling the app removes locally stored data unless it has been retained by the operating system or another system backup mechanism. Data that has already been sent to Firebase for analytics or crash reporting is retained and deleted according to the policies and retention periods of the respective services."
+        "p": "Journi's main data — journal entries, streaks, freezes, and other locally stored statistics — are stored on your device. Uninstalling the app removes locally stored data unless it has been retained by the operating system or another system backup mechanism. Data that has already been sent to Firebase for analytics or crash reporting is retained and deleted according to the policies and retention periods of the respective services. Export files you have saved or shared stay where you put them until you delete them."
       },
       {
         "h": "Children",

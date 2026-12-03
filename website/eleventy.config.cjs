@@ -12,7 +12,7 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addShortcode("icon", function (name, cls = "icon") {
     const svgPath = path.join(
       __dirname,
-      "node_modules/@material-design-icons/svg/filled",
+      "node_modules/@material-design-icons/svg/round",
       `${name}.svg`,
     );
     let svg = fs.readFileSync(svgPath, "utf8");
