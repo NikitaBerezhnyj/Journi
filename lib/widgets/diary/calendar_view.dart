@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../theme/layout.dart';
 import '../../types/streak_day.dart';
 import 'month_view.dart';
 
@@ -27,16 +28,21 @@ class CalendarView extends StatelessWidget {
 
     final months = _generateMonths(start, end);
 
-    return ListView.builder(
-      padding: const EdgeInsets.only(bottom: 24),
-      itemCount: months.length + 1,
-      itemBuilder: (context, index) {
-        if (index == 0) return header;
-        return MonthView(
-          month: months[index - 1],
-          today: today,
-          daysMap: days,
-          onDayTap: onDayTap,
+    return LayoutBuilder(
+      builder: (context, box) {
+        final gutter = centeringGutter(box.maxWidth);
+        return ListView.builder(
+          padding: EdgeInsets.fromLTRB(gutter, 0, gutter, 24),
+          itemCount: months.length + 1,
+          itemBuilder: (context, index) {
+            if (index == 0) return header;
+            return MonthView(
+              month: months[index - 1],
+              today: today,
+              daysMap: days,
+              onDayTap: onDayTap,
+            );
+          },
         );
       },
     );

@@ -9,6 +9,7 @@ import '../providers/diary_provider.dart';
 import '../widgets/core/load_error.dart';
 import '../providers/freeze_provider.dart';
 import '../providers/time_service_provider.dart';
+import '../theme/layout.dart';
 import '../types/streak_day.dart';
 import '../types/streak_state.dart';
 import '../widgets/diary/calendar_view.dart';
@@ -131,6 +132,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final lastDays = streakAsync.valueOrNull?.last7Days ?? const [];
     final todayWritten = lastDays.isNotEmpty && lastDays.last.hasDiary;
     final offer = ref.watch(offerProvider).valueOrNull;
+    final gutter = centeringGutter(MediaQuery.sizeOf(context).width);
 
     return Scaffold(
       appBar: AppHeader(
@@ -154,11 +156,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               onRetry: () => ref.invalidate(allEntriesProvider),
             )
           : !bothReady
-          ? const Column(
-              children: [
-                StreakViewSkeleton(),
-                Expanded(child: CalendarViewSkeleton()),
-              ],
+          ? Padding(
+              padding: EdgeInsets.symmetric(horizontal: gutter),
+              child: const Column(
+                children: [
+                  StreakViewSkeleton(),
+                  Expanded(child: CalendarViewSkeleton()),
+                ],
+              ),
             )
           : CalendarView(
               days: calendarAsync.value!,
@@ -191,7 +196,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
       bottomNavigationBar: hasError
           ? null
           : SafeArea(
-              minimum: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+              minimum: EdgeInsets.fromLTRB(16 + gutter, 8, 16 + gutter, 16),
               child: FilledButton.icon(
                 onPressed: bothReady ? () => _openDiary(DateTime.now()) : null,
                 icon: const Icon(Icons.edit_rounded),

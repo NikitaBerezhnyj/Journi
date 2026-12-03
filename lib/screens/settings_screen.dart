@@ -8,6 +8,7 @@ import '../services/diary_service.dart';
 import '../services/export_service.dart';
 import '../providers/theme_provider.dart';
 import '../theme/app_theme.dart';
+import '../theme/layout.dart';
 import '../widgets/core/app_header.dart';
 import 'pin_setup_screen.dart';
 
@@ -29,6 +30,7 @@ class SettingsScreen extends ConsumerWidget {
     final selectedTheme =
         ref.watch(themeProvider).valueOrNull ?? ThemeMode.system;
     final languageCode = Localizations.localeOf(context).languageCode;
+    final side = 16 + centeringGutter(MediaQuery.sizeOf(context).width);
 
     Widget section(String label) => Padding(
       padding: const EdgeInsets.fromLTRB(4, 8, 4, 12),
@@ -45,9 +47,9 @@ class SettingsScreen extends ConsumerWidget {
       appBar: AppHeader(title: t.settingsTitle, showBackButton: true),
       body: ListView(
         padding: EdgeInsets.fromLTRB(
-          16,
+          side,
           8,
-          16,
+          side,
           24 + MediaQuery.paddingOf(context).bottom,
         ),
         children: [

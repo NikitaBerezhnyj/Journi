@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/app_localizations.dart';
 import '../providers/diary_provider.dart';
+import '../theme/layout.dart';
 import '../utils/date_utils.dart';
 import '../utils/entry_search.dart';
 import '../widgets/core/load_error.dart';
@@ -72,12 +73,13 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           if (all.isEmpty) return _Message(t.searchNothingYet);
           if (query.trim().isEmpty) return _Message(t.searchStart);
           final hits = searchEntries(all, query);
+          final side = 16 + centeringGutter(MediaQuery.sizeOf(context).width);
           if (hits.isEmpty) return _Message(t.searchNoResults(query.trim()));
           return ListView.separated(
             padding: EdgeInsets.fromLTRB(
-              16,
+              side,
               8,
-              16,
+              side,
               24 + MediaQuery.paddingOf(context).bottom,
             ),
             itemCount: hits.length,
