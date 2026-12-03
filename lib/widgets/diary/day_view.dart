@@ -8,6 +8,11 @@ import 'day_marks.dart';
 
 enum DayViewMode { streak, calendar }
 
+const landingDuration = Duration(milliseconds: 520);
+
+/// When the landing check touches the chart, 55% of the way in.
+const landingContact = Duration(milliseconds: 286);
+
 class DayView extends StatelessWidget {
   final DateTime date;
   final DateTime today;
@@ -199,7 +204,7 @@ class _LandingMarkState extends State<_LandingMark>
     with SingleTickerProviderStateMixin {
   late final AnimationController _controller = AnimationController(
     vsync: this,
-    duration: const Duration(milliseconds: 520),
+    duration: landingDuration,
   );
 
   late final Animation<double> _scale = TweenSequence<double>([
@@ -232,7 +237,7 @@ class _LandingMarkState extends State<_LandingMark>
       _controller.value = 1;
     } else {
       _controller.forward();
-      Future.delayed(_controller.duration! * 0.55, HapticFeedback.lightImpact);
+      Future.delayed(landingContact, HapticFeedback.lightImpact);
     }
   }
 

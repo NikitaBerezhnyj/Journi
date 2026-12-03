@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import '../../l10n/app_localizations.dart';
 import '../../types/streak_day.dart';
@@ -24,8 +26,19 @@ class StreakView extends StatefulWidget {
   State<StreakView> createState() => _StreakViewState();
 }
 
-class _StreakViewState extends State<StreakView> {
+class _StreakViewState extends State<StreakView>
+    with SingleTickerProviderStateMixin {
   bool _todayLanded = false;
+
+  // The count and status wait for today's check to touch down, then the
+  // count rolls up to its new value.
+  StreakState? _held;
+  int? _rollFrom;
+  Timer? _contact;
+  late final AnimationController _roll = AnimationController(
+    vsync: this,
+    duration: const Duration(milliseconds: 260),
+  );
 
   bool _todayWritten(StreakState s) =>
       s.last7Days.isNotEmpty && s.last7Days.last.hasDiary;
@@ -35,8 +48,55 @@ class _StreakViewState extends State<StreakView> {
     super.didUpdateWidget(old);
     if (!_todayWritten(old.streakState) && _todayWritten(widget.streakState)) {
       _todayLanded = true;
+      if (!MediaQuery.disableAnimationsOf(context)) {
+        _held = old.streakState;
+        _contact?.cancel();
+        _contact = Timer(landingContact, _touchDown);
+      }
     }
   }
+
+  void _touchDown() {
+    final from = _held!.streakCount;
+    setState(() => _held = null);
+    if (from == widget.streakState.streakCount) return;
+    _rollFrom = from;
+    _roll.forward(from: 0);
+  }
+
+  @override
+  void dispose() {
+    _contact?.cancel();
+    _roll.dispose();
+    super.dispose();
+  }
+
+  Widget _count(ThemeData theme, int count) =>
+      Text('$count', style: theme.textTheme.displayLarge);
+
+  Widget _rollingCount(ThemeData theme, int count) => ClipRect(
+    child: AnimatedBuilder(
+      animation: _roll,
+      builder: (context, _) {
+        final from = _rollFrom;
+        if (from == null || !_roll.isAnimating) return _count(theme, count);
+        final t = Curves.easeOutCubic.transform(_roll.value);
+        return Stack(
+          alignment: Alignment.center,
+          children: [
+            FractionalTranslation(
+              translation: Offset(0, -t),
+              child: Opacity(opacity: 1 - t, child: _count(theme, from)),
+            ),
+            FractionalTranslation(
+              translation: Offset(0, 1 - t),
+              child: Opacity(opacity: t, child: _count(theme, count)),
+            ),
+          ],
+        );
+      },
+    ),
+  );
 
   String _status(AppLocalizations t, StreakState s) {
     if (_todayWritten(s)) return t.statusDone;
@@ -49,6 +109,7 @@ class _StreakViewState extends State<StreakView> {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
     final state = widget.streakState;
+    final shown = _held ?? state;
     final week = planWeek(
       today: widget.today,
       last7Days: state.last7Days,
@@ -66,14 +127,11 @@ class _StreakViewState extends State<StreakView> {
                 // push the chart below the fold on small phones.
                 MediaQuery.withClampedTextScaling(
                   maxScaleFactor: 1.3,
-                  child: Text(
-                    '${state.streakCount}',
-                    style: theme.textTheme.displayLarge,
-                  ),
+                  child: _rollingCount(theme, shown.streakCount),
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  t.days_in_row(state.streakCount),
+                  t.days_in_row(shown.streakCount),
                   style: theme.textTheme.titleMedium?.copyWith(
                     color: cs.onSurface,
                     fontWeight: FontWeight.w600,
@@ -83,11 +141,17 @@ class _StreakViewState extends State<StreakView> {
             ),
           ),
           const SizedBox(height: 4),
-          Text(
-            _status(t, state),
-            textAlign: TextAlign.center,
-            style: theme.textTheme.bodyMedium?.copyWith(
-              color: cs.onSurfaceVariant,
+          AnimatedSwitcher(
+            duration: MediaQuery.disableAnimationsOf(context)
+                ? Duration.zero
+                : const Duration(milliseconds: 200),
+            child: Text(
+              _status(t, shown),
+              key: ValueKey(_status(t, shown)),
+              textAlign: TextAlign.center,
+              style: theme.textTheme.bodyMedium?.copyWith(
+                color: cs.onSurfaceVariant,
+              ),
             ),
           ),
           const SizedBox(height: 20),
