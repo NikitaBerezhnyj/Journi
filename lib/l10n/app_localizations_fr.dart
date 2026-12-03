@@ -140,7 +140,8 @@ class AppLocalizationsFr extends AppLocalizations {
   String get prompt_4 => 'Quelle petite découverte avez-vous faite ?';
 
   @override
-  String get prompt_5 => 'Pour quoi êtes-vous reconnaissant aujourd’hui ?';
+  String get prompt_5 =>
+      'Qu’est-ce qui vous inspire de la gratitude aujourd’hui ?';
 
   @override
   String get prompt_6 => 'Quel moment mérite d’être gardé en mémoire ?';
@@ -155,13 +156,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get prompt_9 => 'Décrivez votre humeur en quelques mots.';
 
   @override
-  String get prompt_10 => 'Qu’est-ce qui vous a pris au dépourvu aujourd’hui ?';
+  String get prompt_10 => 'Quelle surprise la journée vous a-t-elle réservée ?';
 
   @override
-  String get prompt_11 => 'De quoi êtes-vous fier aujourd’hui ?';
+  String get prompt_11 => 'De quoi pouvez-vous vous féliciter aujourd’hui ?';
 
   @override
-  String get prompt_12 => 'Qu’est-ce qui vous a le plus épuisé ?';
+  String get prompt_12 => 'Qu’est-ce qui vous a pris le plus d’énergie ?';
 
   @override
   String get prompt_13 => 'Qu’est-ce qui vous a redonné de l’énergie ?';
@@ -179,7 +180,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get prompt_17 => 'Avec qui avez-vous le plus aimé parler ?';
 
   @override
-  String get prompt_18 => 'Quelle émotion vous a le plus animé ?';
+  String get prompt_18 => 'Quelle émotion a dominé votre journée ?';
 
   @override
   String get prompt_19 => 'Qu’est-ce qui a rendu cette journée spéciale ?';
@@ -191,7 +192,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get prompt_21 => 'Quelle petite attention vous êtes-vous accordée ?';
 
   @override
-  String get prompt_22 => 'De quoi êtes-vous prêt à vous détacher ?';
+  String get prompt_22 => 'De quoi est-il temps de vous détacher ?';
 
   @override
   String get prompt_23 => 'Qu’est-ce que cette journée vous a appris ?';
@@ -200,7 +201,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get prompt_24 => 'Qu’est-ce qui vous a apporté un moment de paix ?';
 
   @override
-  String get prompt_25 => 'Qu’est-ce qui vous a poussé à continuer ?';
+  String get prompt_25 => 'Qu’est-ce qui vous a donné la force de continuer ?';
 
   @override
   String get prompt_26 => 'Qu’avez-vous compris sur vous-même ?';

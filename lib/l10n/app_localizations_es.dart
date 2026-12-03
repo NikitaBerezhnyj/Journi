@@ -140,7 +140,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get prompt_4 => '¿Qué pequeño descubrimiento hiciste?';
 
   @override
-  String get prompt_5 => '¿De qué estás agradecido hoy?';
+  String get prompt_5 => '¿Qué agradeces hoy?';
 
   @override
   String get prompt_6 => '¿Qué momento vale la pena recordar?';
@@ -158,7 +158,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get prompt_10 => '¿Qué te pilló por sorpresa hoy?';
 
   @override
-  String get prompt_11 => '¿De qué estás orgulloso hoy?';
+  String get prompt_11 => '¿Qué te enorgullece de hoy?';
 
   @override
   String get prompt_12 => '¿Qué te agotó la batería hoy?';
@@ -191,7 +191,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get prompt_21 => '¿Qué detalle bonito hiciste por ti?';
 
   @override
-  String get prompt_22 => '¿Qué estás listo para dejar ir?';
+  String get prompt_22 => '¿Qué es hora de dejar ir?';
 
   @override
   String get prompt_23 => '¿Qué te enseñó el día de hoy?';

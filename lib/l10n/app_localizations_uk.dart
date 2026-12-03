@@ -143,10 +143,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get prompt_3 => 'Що сьогодні було найважчим?';
 
   @override
-  String get prompt_4 => 'Яке маленьке відкриття ти зробив?';
+  String get prompt_4 => 'Яке маленьке відкриття було сьогодні?';
 
   @override
-  String get prompt_5 => 'За що ти сьогодні вдячний?';
+  String get prompt_5 => 'За що сьогодні хочеться подякувати?';
 
   @override
   String get prompt_6 => 'Який момент хочеться запам\'ятати?';
@@ -155,7 +155,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get prompt_7 => 'У чому ти сьогодні молодець?';
 
   @override
-  String get prompt_8 => 'Що б ти змінив у цьому дні?';
+  String get prompt_8 => 'Що б хотілося змінити в цьому дні?';
 
   @override
   String get prompt_9 => 'Опиши свій настрій прямо зараз.';
@@ -173,10 +173,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get prompt_13 => 'Що сьогодні зарядило енергією?';
 
   @override
-  String get prompt_14 => 'Який маленький крок уперед ти зробив?';
+  String get prompt_14 => 'Який маленький крок уперед був сьогодні?';
 
   @override
-  String get prompt_15 => 'Що ти відкладав до останнього?';
+  String get prompt_15 => 'Що весь час відкладалося на потім?';
 
   @override
   String get prompt_16 => 'Що сьогодні було найважливішим?';
@@ -185,7 +185,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get prompt_17 => 'З ким було приємно поспілкуватися?';
 
   @override
-  String get prompt_18 => 'Що ти сьогодні відчував найсильніше?';
+  String get prompt_18 => 'Яке почуття сьогодні було найсильнішим?';
 
   @override
   String get prompt_19 => 'Що зробило цей день особливим?';
@@ -194,7 +194,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get prompt_20 => 'Яка думка крутилася в голові?';
 
   @override
-  String get prompt_21 => 'Що приємне ти зробив для себе?';
+  String get prompt_21 => 'Чим сьогодні вдалося себе потішити?';
 
   @override
   String get prompt_22 => 'Що з сьогоднішнього дня варто відпустити?';
@@ -209,7 +209,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get prompt_25 => 'Що допомогло тобі не зупинятися?';
 
   @override
-  String get prompt_26 => 'Що ти сьогодні зрозумів про себе?';
+  String get prompt_26 => 'Що сьогодні вдалося зрозуміти про себе?';
 
   @override
   String get prompt_27 => 'Яка хвилина була найприємнішою?';
@@ -221,7 +221,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get prompt_29 => 'Що тебе сьогодні найбільше напружило?';
 
   @override
-  String get prompt_30 => 'Що ти зробив, хоча дуже лінувався?';
+  String get prompt_30 => 'Що вдалося зробити попри лінь?';
 
   @override
   String get dayWritten => 'запис є';
@@ -278,7 +278,8 @@ class AppLocalizationsUk extends AppLocalizations {
   String get reminderDaily => 'Щоденне нагадування';
 
   @override
-  String get reminderDailyHint => 'Нагадаю в цей час, якщо ти ще не писав';
+  String get reminderDailyHint =>
+      'Нагадаю в цей час, якщо сьогодні ще немає запису';
 
   @override
   String get reminderTime => 'Час';
@@ -400,7 +401,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get searchStart =>
-      'Введи слово, щоб знайти дні, коли ти про це писав.';
+      'Введи слово, щоб знайти записи, де воно згадується.';
 
   @override
   String get searchNothingYet =>
@@ -416,7 +417,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get reminderOfferBody =>
-      'Journi нагадує лише в дні, коли ти ще не писав.';
+      'Journi нагадує лише в дні, коли запису ще немає.';
 
   @override
   String get reminderOfferAccept => 'Нагадувати';
