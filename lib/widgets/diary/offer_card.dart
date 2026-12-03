@@ -113,7 +113,7 @@ class _OfferCardState extends ConsumerState<OfferCard> {
         _setPin,
       ),
       Offer.backup => (
-        Icons.ios_share_rounded,
+        Icons.share_rounded,
         t.backupOfferTitle,
         t.backupOfferBody,
         t.backupOfferAccept,

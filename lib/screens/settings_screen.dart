@@ -254,7 +254,7 @@ class _ExportCard extends ConsumerWidget {
       clipBehavior: Clip.antiAlias,
       child: ListTile(
         contentPadding: const EdgeInsets.symmetric(horizontal: 20),
-        leading: const Icon(Icons.ios_share_rounded),
+        leading: const Icon(Icons.share_rounded),
         title: Text(t.exportDiary),
         subtitle: Text(t.exportDiaryHint),
         onTap: () async {

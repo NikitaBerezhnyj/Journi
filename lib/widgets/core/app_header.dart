@@ -46,7 +46,7 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
         if (showSettingsButton && action != null) action!,
         if (showSettingsButton)
           IconButton(
-            icon: const Icon(Icons.settings),
+            icon: const Icon(Icons.settings_rounded),
             tooltip: AppLocalizations.of(context)!.settingsTitle,
             onPressed: onSettings,
           ),
