@@ -426,7 +426,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get offerDecline => 'Pas maintenant';
 
   @override
-  String get offerInSettings => 'Vous le retrouverez dans les Réglages.';
+  String get offerInSettings => 'Vous le retrouverez dans les Paramètres.';
 
   @override
   String get lockOfferTitle => 'Gardez-le privé';

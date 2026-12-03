@@ -131,7 +131,7 @@
     "reminderOfferAccept": "Avisarme",
     "reminderOfferSet": "Te avisaremos a las {time}.",
     "offerDecline": "Ahora no",
-    "offerInSettings": "Lo encontrarás en Ajustes cuando quieras.",
+    "offerInSettings": "Lo encontrarás en Configuración cuando quieras.",
     "lockOfferTitle": "Mantenlo privado",
     "lockOfferBody": "Añade un PIN para que solo tú puedas abrir tu diario.",
     "lockOfferAccept": "Crear un PIN",

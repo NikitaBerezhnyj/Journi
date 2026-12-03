@@ -421,7 +421,8 @@ class AppLocalizationsEs extends AppLocalizations {
   String get offerDecline => 'Ahora no';
 
   @override
-  String get offerInSettings => 'Lo encontrarás en Ajustes cuando quieras.';
+  String get offerInSettings =>
+      'Lo encontrarás en Configuración cuando quieras.';
 
   @override
   String get lockOfferTitle => 'Mantenlo privado';

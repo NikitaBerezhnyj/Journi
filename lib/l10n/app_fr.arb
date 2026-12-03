@@ -131,7 +131,7 @@
   "reminderOfferAccept": "Me le rappeler",
   "reminderOfferSet": "Rappel prévu à {time}.",
   "offerDecline": "Pas maintenant",
-  "offerInSettings": "Vous le retrouverez dans les Réglages.",
+  "offerInSettings": "Vous le retrouverez dans les Paramètres.",
   "lockOfferTitle": "Gardez-le privé",
   "lockOfferBody": "Ajoutez un code PIN : personne d’autre ne pourra ouvrir votre journal.",
   "lockOfferAccept": "Créer un code PIN",
