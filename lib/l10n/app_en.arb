@@ -120,5 +120,17 @@
     "lockPinMismatch": "The PINs didn't match. Start again.",
     "lockForgetWarning": "A forgotten PIN can't be reset, so pick one you'll remember.",
     "lockBiometricReason": "Unlock Journi",
-    "useFingerprint": "Use fingerprint"
+    "useFingerprint": "Use fingerprint",
+    "searchTooltip": "Search entries",
+    "searchHint": "Search your entries",
+    "searchStart": "Type a word to find the days you wrote about it.",
+    "searchNothingYet": "Nothing to search yet. Write your first entry and it will show up here.",
+    "searchNoResults": "No entries mention “{query}”.",
+    "@searchNoResults": {
+        "placeholders": {
+            "query": {
+                "type": "String"
+            }
+        }
+    }
 }

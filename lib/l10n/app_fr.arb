@@ -113,5 +113,10 @@
   "lockPinMismatch": "Les codes ne correspondent pas. Recommencez.",
   "lockForgetWarning": "Un code oublié ne peut pas être réinitialisé, choisissez-en un dont vous vous souviendrez.",
   "lockBiometricReason": "Déverrouillez Journi",
-  "useFingerprint": "Utiliser l’empreinte"
+  "useFingerprint": "Utiliser l’empreinte",
+  "searchTooltip": "Rechercher dans les entrées",
+  "searchHint": "Rechercher dans vos entrées",
+  "searchStart": "Tapez un mot pour retrouver les jours où vous en avez parlé.",
+  "searchNothingYet": "Rien à chercher pour l’instant. Écrivez votre première entrée, elle apparaîtra ici.",
+  "searchNoResults": "Aucune entrée ne mentionne « {query} »."
 }

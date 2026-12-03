@@ -725,6 +725,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Use fingerprint'**
   String get useFingerprint;
+
+  /// No description provided for @searchTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Search entries'**
+  String get searchTooltip;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your entries'**
+  String get searchHint;
+
+  /// No description provided for @searchStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a word to find the days you wrote about it.'**
+  String get searchStart;
+
+  /// No description provided for @searchNothingYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to search yet. Write your first entry and it will show up here.'**
+  String get searchNothingYet;
+
+  /// No description provided for @searchNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries mention “{query}”.'**
+  String searchNoResults(String query);
 }
 
 class _AppLocalizationsDelegate

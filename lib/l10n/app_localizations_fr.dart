@@ -357,4 +357,23 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get useFingerprint => 'Utiliser l’empreinte';
+
+  @override
+  String get searchTooltip => 'Rechercher dans les entrées';
+
+  @override
+  String get searchHint => 'Rechercher dans vos entrées';
+
+  @override
+  String get searchStart =>
+      'Tapez un mot pour retrouver les jours où vous en avez parlé.';
+
+  @override
+  String get searchNothingYet =>
+      'Rien à chercher pour l’instant. Écrivez votre première entrée, elle apparaîtra ici.';
+
+  @override
+  String searchNoResults(String query) {
+    return 'Aucune entrée ne mentionne « $query ».';
+  }
 }

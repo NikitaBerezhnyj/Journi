@@ -17,6 +17,7 @@ import '../widgets/diary/freeze_info_bottom_sheet.dart';
 import '../widgets/diary/streak_view_skeleton.dart';
 import 'diary_entry_screen.dart';
 import 'freeze_intro_screen.dart';
+import 'search_screen.dart';
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -132,6 +133,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     return Scaffold(
       appBar: AppHeader(
         showSettingsButton: true,
+        action: IconButton(
+          icon: const Icon(Icons.search_rounded),
+          tooltip: t.searchTooltip,
+          onPressed: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const SearchScreen()),
+          ),
+        ),
         onSettings: () => Navigator.push(
           context,
           MaterialPageRoute(builder: (_) => const SettingsScreen()),

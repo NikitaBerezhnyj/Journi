@@ -43,6 +43,7 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
               ],
             ),
       actions: [
+        if (showSettingsButton && action != null) action!,
         if (showSettingsButton)
           IconButton(
             icon: const Icon(Icons.settings),

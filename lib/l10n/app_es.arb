@@ -113,5 +113,10 @@
     "lockPinMismatch": "Los PIN no coinciden. Empieza de nuevo.",
     "lockForgetWarning": "Un PIN olvidado no se puede restablecer, así que elige uno que recuerdes.",
     "lockBiometricReason": "Desbloquea Journi",
-    "useFingerprint": "Usar huella"
+    "useFingerprint": "Usar huella",
+    "searchTooltip": "Buscar entradas",
+    "searchHint": "Busca en tus entradas",
+    "searchStart": "Escribe una palabra para encontrar los días en que hablaste de ello.",
+    "searchNothingYet": "Aún no hay nada que buscar. Escribe tu primera entrada y aparecerá aquí.",
+    "searchNoResults": "Ninguna entrada menciona «{query}»."
 }

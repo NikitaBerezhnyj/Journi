@@ -359,4 +359,23 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get useFingerprint => 'Використати відбиток пальця';
+
+  @override
+  String get searchTooltip => 'Пошук записів';
+
+  @override
+  String get searchHint => 'Шукати в записах';
+
+  @override
+  String get searchStart =>
+      'Введи слово, щоб знайти дні, коли ти про це писав.';
+
+  @override
+  String get searchNothingYet =>
+      'Поки що нема чого шукати. Напиши перший запис, і він з’явиться тут.';
+
+  @override
+  String searchNoResults(String query) {
+    return 'Жоден запис не згадує «$query».';
+  }
 }
