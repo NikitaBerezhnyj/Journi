@@ -44,11 +44,6 @@ class NotificationService {
       onDidReceiveNotificationResponse: _onNotificationTapped,
     );
 
-    final granted = await requestPermission();
-    if (granted != null) {
-      AnalyticsService.logNotificationPermission(granted: granted);
-    }
-
     final launchDetails = await _plugin.getNotificationAppLaunchDetails();
     if (launchDetails?.didNotificationLaunchApp ?? false) {
       final payload = launchDetails?.notificationResponse?.payload;
@@ -58,11 +53,27 @@ class NotificationService {
     }
   }
 
-  static Future<bool?> requestPermission() async => _plugin
-      .resolvePlatformSpecificImplementation<
-        AndroidFlutterLocalNotificationsPlugin
-      >()
-      ?.requestNotificationsPermission();
+  static Future<bool> permissionGranted() async =>
+      await _plugin
+          .resolvePlatformSpecificImplementation<
+            AndroidFlutterLocalNotificationsPlugin
+          >()
+          ?.areNotificationsEnabled() ??
+      true;
+
+  /// Asked only where reminders are turned on, where the reason is clear,
+  /// never at launch.
+  static Future<bool?> requestPermission() async {
+    final granted = await _plugin
+        .resolvePlatformSpecificImplementation<
+          AndroidFlutterLocalNotificationsPlugin
+        >()
+        ?.requestNotificationsPermission();
+    if (granted != null) {
+      AnalyticsService.logNotificationPermission(granted: granted);
+    }
+    return granted;
+  }
 
   /// Applies the reminder switch and time from Settings to what is scheduled.
   static Future<void> applySettings(SharedPreferences prefs) async {
