@@ -22,4 +22,19 @@ void main() {
       'Wednesday, December 2, 2026\n\nSecond day.\n',
     );
   });
+
+  test('markdown puts each day under its own heading', () {
+    final text = diaryAsMarkdown([
+      entry(DateTime(2026, 12, 2), 'Second day.'),
+      entry(DateTime(2026, 12, 1), 'First day.'),
+    ], 'en');
+
+    expect(
+      text,
+      '# Journi\n\n'
+      '## Tuesday, December 1, 2026\n\nFirst day.\n'
+      '\n'
+      '## Wednesday, December 2, 2026\n\nSecond day.\n',
+    );
+  });
 }

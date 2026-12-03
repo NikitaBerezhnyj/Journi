@@ -291,14 +291,62 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exportDiary => 'Exporter le journal';
 
   @override
-  String get exportDiaryHint =>
-      'Enregistrer toutes les entrées dans un fichier texte';
+  String get exportDiaryHint => 'Sauvegarde, Markdown ou texte';
 
   @override
   String get exportEmpty => 'Aucune entrée à exporter pour l’instant';
 
   @override
   String get exportFailed => 'Impossible d’exporter votre journal';
+
+  @override
+  String get exportFormatTitle => 'Exporter en';
+
+  @override
+  String get exportBackup => 'Sauvegarde Journi (.json)';
+
+  @override
+  String get exportBackupHint =>
+      'Toutes les entrées et jours protégés, à réimporter';
+
+  @override
+  String get exportMarkdown => 'Markdown (.md)';
+
+  @override
+  String get exportMarkdownHint =>
+      'Pour Obsidian et les autres applis de notes';
+
+  @override
+  String get exportText => 'Texte brut (.txt)';
+
+  @override
+  String get exportTextHint => 'Lisible partout';
+
+  @override
+  String get importDiary => 'Importer une sauvegarde';
+
+  @override
+  String get importDiaryHint =>
+      'Ajouter des entrées depuis une sauvegarde Journi';
+
+  @override
+  String importDone(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Texte ajouté à $count jours',
+      one: 'Texte ajouté à $count jour',
+      zero: 'Rien de nouveau dans cette sauvegarde',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importInvalid =>
+      'Ce fichier n’est pas une sauvegarde Journi. Choisissez un fichier .json exporté depuis Journi.';
+
+  @override
+  String get importFailed => 'Impossible d’importer le fichier';
 
   @override
   String get privacyLabel => 'Confidentialité';
@@ -406,7 +454,7 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get backupOfferBody =>
-      'Journi n’a ni compte ni synchronisation : gardez une copie de vos entrées dans un fichier texte.';
+      'Journi n’a ni compte ni synchronisation : gardez une sauvegarde que vous pourrez réimporter.';
 
   @override
   String get backupOfferAccept => 'Enregistrer une copie';

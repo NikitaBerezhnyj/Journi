@@ -294,13 +294,63 @@ class AppLocalizationsUk extends AppLocalizations {
   String get exportDiary => 'Експортувати щоденник';
 
   @override
-  String get exportDiaryHint => 'Зберегти всі записи в текстовий файл';
+  String get exportDiaryHint => 'Резервна копія, Markdown або текст';
 
   @override
   String get exportEmpty => 'Поки немає записів для експорту';
 
   @override
   String get exportFailed => 'Не вдалося експортувати щоденник';
+
+  @override
+  String get exportFormatTitle => 'Експортувати як';
+
+  @override
+  String get exportBackup => 'Резервна копія Journi (.json)';
+
+  @override
+  String get exportBackupHint =>
+      'Усі записи й заморожені дні, щоб імпортувати назад';
+
+  @override
+  String get exportMarkdown => 'Markdown (.md)';
+
+  @override
+  String get exportMarkdownHint =>
+      'Для Obsidian та інших застосунків для нотаток';
+
+  @override
+  String get exportText => 'Простий текст (.txt)';
+
+  @override
+  String get exportTextHint => 'Читається будь-де';
+
+  @override
+  String get importDiary => 'Імпортувати копію';
+
+  @override
+  String get importDiaryHint => 'Додати записи з резервної копії Journi';
+
+  @override
+  String importDone(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Додано текст до $count дня',
+      many: 'Додано текст до $count днів',
+      few: 'Додано текст до $count днів',
+      one: 'Додано текст до $count дня',
+      zero: 'У цій копії немає нового',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importInvalid =>
+      'Це не резервна копія Journi. Обери файл .json, експортований із Journi.';
+
+  @override
+  String get importFailed => 'Не вдалося імпортувати файл';
 
   @override
   String get privacyLabel => 'Приватність';
@@ -407,7 +457,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get backupOfferBody =>
-      'У Journi немає акаунта чи синхронізації, тож збережи копію записів у текстовий файл.';
+      'У Journi немає акаунта чи синхронізації, тож збережи резервну копію, яку можна імпортувати знову.';
 
   @override
   String get backupOfferAccept => 'Зберегти копію';

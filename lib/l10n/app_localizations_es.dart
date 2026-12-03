@@ -288,14 +288,60 @@ class AppLocalizationsEs extends AppLocalizations {
   String get exportDiary => 'Exportar diario';
 
   @override
-  String get exportDiaryHint =>
-      'Guardar todas las entradas en un archivo de texto';
+  String get exportDiaryHint => 'Copia de seguridad, Markdown o texto';
 
   @override
   String get exportEmpty => 'Todavía no hay entradas para exportar';
 
   @override
   String get exportFailed => 'No se pudo exportar tu diario';
+
+  @override
+  String get exportFormatTitle => 'Exportar como';
+
+  @override
+  String get exportBackup => 'Copia de Journi (.json)';
+
+  @override
+  String get exportBackupHint =>
+      'Todas las entradas y días congelados, para volver a importar';
+
+  @override
+  String get exportMarkdown => 'Markdown (.md)';
+
+  @override
+  String get exportMarkdownHint => 'Para Obsidian y otras apps de notas';
+
+  @override
+  String get exportText => 'Texto plano (.txt)';
+
+  @override
+  String get exportTextHint => 'Se lee en cualquier sitio';
+
+  @override
+  String get importDiary => 'Importar copia';
+
+  @override
+  String get importDiaryHint => 'Añadir entradas desde una copia de Journi';
+
+  @override
+  String importDone(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Se añadió texto a $count días',
+      one: 'Se añadió texto a $count día',
+      zero: 'Esta copia no tiene nada nuevo',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importInvalid =>
+      'Ese archivo no es una copia de Journi. Elige un archivo .json exportado desde Journi.';
+
+  @override
+  String get importFailed => 'No se pudo importar el archivo';
 
   @override
   String get privacyLabel => 'Privacidad';
@@ -402,7 +448,7 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get backupOfferBody =>
-      'Journi no tiene cuenta ni sincronización, así que guarda una copia de tus entradas en un archivo de texto.';
+      'Journi no tiene cuenta ni sincronización, así que guarda una copia que puedas volver a importar.';
 
   @override
   String get backupOfferAccept => 'Guardar copia';

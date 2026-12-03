@@ -289,13 +289,60 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportDiary => 'Export diary';
 
   @override
-  String get exportDiaryHint => 'Save every entry as a text file';
+  String get exportDiaryHint => 'Back up, or save as Markdown or text';
 
   @override
   String get exportEmpty => 'There are no entries to export yet';
 
   @override
   String get exportFailed => 'Couldn\'t export your diary';
+
+  @override
+  String get exportFormatTitle => 'Export as';
+
+  @override
+  String get exportBackup => 'Journi backup (.json)';
+
+  @override
+  String get exportBackupHint =>
+      'Every entry and frozen day, ready to import back';
+
+  @override
+  String get exportMarkdown => 'Markdown (.md)';
+
+  @override
+  String get exportMarkdownHint => 'For Obsidian and other notes apps';
+
+  @override
+  String get exportText => 'Plain text (.txt)';
+
+  @override
+  String get exportTextHint => 'Readable anywhere';
+
+  @override
+  String get importDiary => 'Import backup';
+
+  @override
+  String get importDiaryHint => 'Add entries from a Journi backup file';
+
+  @override
+  String importDone(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Added writing to $count days',
+      one: 'Added writing to $count day',
+      zero: 'This backup has nothing new',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importInvalid =>
+      'That file isn\'t a Journi backup. Pick a .json file exported from Journi.';
+
+  @override
+  String get importFailed => 'Couldn\'t import the file';
 
   @override
   String get privacyLabel => 'Privacy';
@@ -400,7 +447,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get backupOfferBody =>
-      'Journi has no account or sync, so keep a copy of your entries as a text file.';
+      'Journi has no account or sync, so keep a backup you can import again.';
 
   @override
   String get backupOfferAccept => 'Save a copy';

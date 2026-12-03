@@ -603,7 +603,7 @@ abstract class AppLocalizations {
   /// No description provided for @exportDiaryHint.
   ///
   /// In en, this message translates to:
-  /// **'Save every entry as a text file'**
+  /// **'Back up, or save as Markdown or text'**
   String get exportDiaryHint;
 
   /// No description provided for @exportEmpty.
@@ -617,6 +617,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Couldn\'t export your diary'**
   String get exportFailed;
+
+  /// No description provided for @exportFormatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export as'**
+  String get exportFormatTitle;
+
+  /// No description provided for @exportBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Journi backup (.json)'**
+  String get exportBackup;
+
+  /// No description provided for @exportBackupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every entry and frozen day, ready to import back'**
+  String get exportBackupHint;
+
+  /// No description provided for @exportMarkdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Markdown (.md)'**
+  String get exportMarkdown;
+
+  /// No description provided for @exportMarkdownHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For Obsidian and other notes apps'**
+  String get exportMarkdownHint;
+
+  /// No description provided for @exportText.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain text (.txt)'**
+  String get exportText;
+
+  /// No description provided for @exportTextHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Readable anywhere'**
+  String get exportTextHint;
+
+  /// No description provided for @importDiary.
+  ///
+  /// In en, this message translates to:
+  /// **'Import backup'**
+  String get importDiary;
+
+  /// No description provided for @importDiaryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add entries from a Journi backup file'**
+  String get importDiaryHint;
+
+  /// No description provided for @importDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{This backup has nothing new} one{Added writing to {count} day} other{Added writing to {count} days}}'**
+  String importDone(num count);
+
+  /// No description provided for @importInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That file isn\'t a Journi backup. Pick a .json file exported from Journi.'**
+  String get importInvalid;
+
+  /// No description provided for @importFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t import the file'**
+  String get importFailed;
 
   /// No description provided for @privacyLabel.
   ///
@@ -807,7 +879,7 @@ abstract class AppLocalizations {
   /// No description provided for @backupOfferBody.
   ///
   /// In en, this message translates to:
-  /// **'Journi has no account or sync, so keep a copy of your entries as a text file.'**
+  /// **'Journi has no account or sync, so keep a backup you can import again.'**
   String get backupOfferBody;
 
   /// No description provided for @backupOfferAccept.

@@ -1,11 +1,18 @@
+import 'dart:convert';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/app_localizations.dart';
+import '../providers/diary_provider.dart';
+import '../providers/freeze_provider.dart';
 import '../providers/locale_provider.dart';
 import '../providers/lock_provider.dart';
 import '../providers/reminder_provider.dart';
+import '../services/backup_format.dart';
 import '../services/diary_service.dart';
 import '../services/export_service.dart';
+import '../services/freeze_service.dart';
 import '../providers/theme_provider.dart';
 import '../theme/app_theme.dart';
 import '../theme/layout.dart';
@@ -108,7 +115,7 @@ class SettingsScreen extends ConsumerWidget {
           ),
           const SizedBox(height: 24),
           section(t.yourDiaryLabel),
-          const _ExportCard(),
+          const _DiaryCard(),
         ],
       ),
     );
@@ -243,35 +250,150 @@ class _LockCardState extends ConsumerState<_LockCard> {
   }
 }
 
-class _ExportCard extends ConsumerWidget {
-  const _ExportCard();
+class _DiaryCard extends ConsumerWidget {
+  const _DiaryCard();
+
+  Future<void> _export(BuildContext context, WidgetRef ref) async {
+    final t = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    void say(String text) =>
+        messenger.showSnackBar(SnackBar(content: Text(text)));
+    try {
+      final entries = await ref.read(diaryServiceProvider).getAllEntries();
+      if (entries.isEmpty) return say(t.exportEmpty);
+      if (!context.mounted) return;
+      final format = await _ExportFormatSheet.show(context);
+      if (format == null) return;
+      await shareDiary(
+        format,
+        entries: entries,
+        frozenDays: await ref.read(freezeServiceProvider).getFreezeUsedDates(),
+        locale: t.localeName,
+      );
+    } catch (_) {
+      say(t.exportFailed);
+    }
+  }
+
+  Future<void> _import(BuildContext context, WidgetRef ref) async {
+    final t = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    void say(String text) =>
+        messenger.showSnackBar(SnackBar(content: Text(text)));
+    try {
+      final picked = await FilePicker.pickFiles(withData: true);
+      final bytes = picked?.files.single.bytes;
+      if (bytes == null) return;
+      final added = await ref
+          .read(diaryServiceProvider)
+          .importBackup(parseBackup(utf8.decode(bytes)));
+      ref.invalidate(allEntriesProvider);
+      ref.invalidate(freezeProvider);
+      say(t.importDone(added));
+    } on FormatException {
+      say(t.importInvalid);
+    } catch (_) {
+      say(t.importFailed);
+    }
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context)!;
+    const padding = EdgeInsets.symmetric(horizontal: 20);
 
     return Card(
       clipBehavior: Clip.antiAlias,
-      child: ListTile(
-        contentPadding: const EdgeInsets.symmetric(horizontal: 20),
-        leading: const Icon(Icons.share_rounded),
-        title: Text(t.exportDiary),
-        subtitle: Text(t.exportDiaryHint),
-        onTap: () async {
-          final messenger = ScaffoldMessenger.of(context);
-          try {
-            final entries = await ref
-                .read(diaryServiceProvider)
-                .getAllEntries();
-            if (entries.isEmpty) {
-              messenger.showSnackBar(SnackBar(content: Text(t.exportEmpty)));
-              return;
-            }
-            await shareDiary(entries, t.localeName);
-          } catch (_) {
-            messenger.showSnackBar(SnackBar(content: Text(t.exportFailed)));
-          }
-        },
+      child: Column(
+        children: [
+          ListTile(
+            contentPadding: padding,
+            leading: const Icon(Icons.share_rounded),
+            title: Text(t.exportDiary),
+            subtitle: Text(t.exportDiaryHint),
+            onTap: () => _export(context, ref),
+          ),
+          const Divider(height: 1, indent: 16, endIndent: 16),
+          ListTile(
+            contentPadding: padding,
+            leading: const Icon(Icons.file_open_rounded),
+            title: Text(t.importDiary),
+            subtitle: Text(t.importDiaryHint),
+            onTap: () => _import(context, ref),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _ExportFormatSheet extends StatelessWidget {
+  const _ExportFormatSheet();
+
+  static Future<ExportFormat?> show(BuildContext context) =>
+      showModalBottomSheet<ExportFormat>(
+        context: context,
+        showDragHandle: true,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
+        ),
+        builder: (_) => const _ExportFormatSheet(),
+      );
+
+  @override
+  Widget build(BuildContext context) {
+    final t = AppLocalizations.of(context)!;
+    final theme = Theme.of(context);
+
+    Widget option(
+      ExportFormat format,
+      IconData icon,
+      String title,
+      String hint,
+    ) => ListTile(
+      contentPadding: const EdgeInsets.symmetric(horizontal: 24),
+      leading: Icon(icon),
+      title: Text(title),
+      subtitle: Text(hint),
+      onTap: () => Navigator.pop(context, format),
+    );
+
+    return SafeArea(
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.only(bottom: 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Padding(
+              padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+              child: Text(
+                t.exportFormatTitle,
+                style: theme.textTheme.titleLarge?.copyWith(
+                  fontWeight: FontWeight.w700,
+                ),
+              ),
+            ),
+            option(
+              ExportFormat.backup,
+              Icons.settings_backup_restore_rounded,
+              t.exportBackup,
+              t.exportBackupHint,
+            ),
+            option(
+              ExportFormat.markdown,
+              Icons.tag_rounded,
+              t.exportMarkdown,
+              t.exportMarkdownHint,
+            ),
+            option(
+              ExportFormat.text,
+              Icons.notes_rounded,
+              t.exportText,
+              t.exportTextHint,
+            ),
+          ],
+        ),
       ),
     );
   }

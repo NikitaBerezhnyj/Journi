@@ -7,6 +7,7 @@ import '../../providers/reminder_provider.dart';
 import '../../screens/pin_setup_screen.dart';
 import '../../services/diary_service.dart';
 import '../../services/export_service.dart';
+import '../../services/freeze_service.dart';
 
 /// One [Offer] under home's chart. Doing it or declining it answers it for
 /// good; leaving it alone keeps it there.
@@ -76,8 +77,12 @@ class _OfferCardState extends ConsumerState<OfferCard> {
   Future<void> _saveCopy() async {
     final t = AppLocalizations.of(context)!;
     try {
-      final entries = await ref.read(diaryServiceProvider).getAllEntries();
-      await shareDiary(entries, t.localeName);
+      await shareDiary(
+        ExportFormat.backup,
+        entries: await ref.read(diaryServiceProvider).getAllEntries(),
+        frozenDays: await ref.read(freezeServiceProvider).getFreezeUsedDates(),
+        locale: t.localeName,
+      );
       await _offers.answer(Offer.backup);
     } catch (_) {
       if (mounted) _say(t.exportFailed);
