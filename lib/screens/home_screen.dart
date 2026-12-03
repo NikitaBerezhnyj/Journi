@@ -21,6 +21,10 @@ import 'search_screen.dart';
 import '../providers/offer_provider.dart';
 import '../widgets/diary/offer_card.dart';
 
+// Material's expanded window class starts at 840dp.
+const _twoPaneWidth = 840.0;
+const _sidePaneWidth = 400.0;
+
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
 
@@ -132,7 +136,55 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final lastDays = streakAsync.valueOrNull?.last7Days ?? const [];
     final todayWritten = lastDays.isNotEmpty && lastDays.last.hasDiary;
     final offer = ref.watch(offerProvider).valueOrNull;
-    final gutter = centeringGutter(MediaQuery.sizeOf(context).width);
+    final width = MediaQuery.sizeOf(context).width;
+    final twoPane = width >= _twoPaneWidth;
+    final gutter = twoPane ? 0.0 : centeringGutter(width);
+
+    final header = !bothReady
+        ? null
+        : Column(
+            children: [
+              StreakView(
+                streakState: streakAsync.value!,
+                today: today,
+                onFreezeTap: () =>
+                    _showFreezeBottomSheet(context, streakAsync.value!),
+                onDayTap: _openDiary,
+              ),
+              AnimatedSwitcher(
+                duration: MediaQuery.disableAnimationsOf(context)
+                    ? Duration.zero
+                    : const Duration(milliseconds: 280),
+                child: offer == null
+                    ? const SizedBox(width: double.infinity)
+                    : Padding(
+                        key: ValueKey(offer),
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                        child: OfferCard(offer: offer),
+                      ),
+              ),
+            ],
+          );
+    final calendar = !bothReady
+        ? null
+        : CalendarView(
+            days: calendarAsync.value!,
+            today: today,
+            onDayTap: _openDiary,
+            header: twoPane ? const SizedBox.shrink() : header!,
+          );
+    final writeButton = SafeArea(
+      minimum: EdgeInsets.fromLTRB(16 + gutter, 8, 16 + gutter, 16),
+      child: FilledButton.icon(
+        onPressed: bothReady ? () => _openDiary(DateTime.now()) : null,
+        icon: const Icon(Icons.edit_rounded),
+        label: Text(todayWritten ? t.continueToday : t.writeToday),
+        style: FilledButton.styleFrom(
+          minimumSize: const Size.fromHeight(56),
+          textStyle: Theme.of(context).textTheme.titleMedium,
+        ),
+      ),
+    );
 
     return Scaffold(
       appBar: AppHeader(
@@ -155,58 +207,40 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
               message: t.loadDiaryError,
               onRetry: () => ref.invalidate(allEntriesProvider),
             )
-          : !bothReady
-          ? Padding(
-              padding: EdgeInsets.symmetric(horizontal: gutter),
-              child: const Column(
-                children: [
-                  StreakViewSkeleton(),
-                  Expanded(child: CalendarViewSkeleton()),
-                ],
-              ),
-            )
-          : CalendarView(
-              days: calendarAsync.value!,
-              today: today,
-              onDayTap: _openDiary,
-              header: Column(
-                children: [
-                  StreakView(
-                    streakState: streakAsync.value!,
-                    today: today,
-                    onFreezeTap: () =>
-                        _showFreezeBottomSheet(context, streakAsync.value!),
-                    onDayTap: _openDiary,
+          // Wide windows put today (streak, chart, the write action) beside
+          // the history instead of above it.
+          : twoPane
+          ? Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(
+                  width: _sidePaneWidth,
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: ListView(
+                          padding: EdgeInsets.zero,
+                          children: [header ?? const StreakViewSkeleton()],
+                        ),
+                      ),
+                      writeButton,
+                    ],
                   ),
-                  AnimatedSwitcher(
-                    duration: MediaQuery.disableAnimationsOf(context)
-                        ? Duration.zero
-                        : const Duration(milliseconds: 280),
-                    child: offer == null
-                        ? const SizedBox(width: double.infinity)
-                        : Padding(
-                            key: ValueKey(offer),
-                            padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                            child: OfferCard(offer: offer),
-                          ),
-                  ),
-                ],
-              ),
-            ),
-      bottomNavigationBar: hasError
-          ? null
-          : SafeArea(
-              minimum: EdgeInsets.fromLTRB(16 + gutter, 8, 16 + gutter, 16),
-              child: FilledButton.icon(
-                onPressed: bothReady ? () => _openDiary(DateTime.now()) : null,
-                icon: const Icon(Icons.edit_rounded),
-                label: Text(todayWritten ? t.continueToday : t.writeToday),
-                style: FilledButton.styleFrom(
-                  minimumSize: const Size.fromHeight(56),
-                  textStyle: Theme.of(context).textTheme.titleMedium,
                 ),
-              ),
-            ),
+                Expanded(child: calendar ?? const CalendarViewSkeleton()),
+              ],
+            )
+          : calendar ??
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: gutter),
+                  child: const Column(
+                    children: [
+                      StreakViewSkeleton(),
+                      Expanded(child: CalendarViewSkeleton()),
+                    ],
+                  ),
+                ),
+      bottomNavigationBar: hasError || twoPane ? null : writeButton,
     );
   }
 }
