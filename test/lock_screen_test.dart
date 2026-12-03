@@ -4,6 +4,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:journi/l10n/app_localizations.dart';
 import 'package:journi/providers/shared_prefs_provider.dart';
 import 'package:journi/screens/lock_screen.dart';
+import 'package:journi/screens/pin_setup_screen.dart';
 import 'package:journi/widgets/lock/pin_pad.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -86,9 +87,28 @@ void main() {
       }
       await tester.pumpAndSettle();
     }
-    expect(
-      tester.takeAnnouncements().map((a) => a.message),
-      ['Wrong PIN', 'Wrong PIN'],
+    expect(tester.takeAnnouncements().map((a) => a.message), [
+      'Wrong PIN',
+      'Wrong PIN',
+    ]);
+  });
+
+  testWidgets('PIN setup announces the step that asks for the PIN again', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: const PinSetupScreen(),
+      ),
     );
+    final t = AppLocalizations.of(tester.element(find.byType(PinSetupScreen)))!;
+
+    for (var i = 0; i < pinLength; i++) {
+      await tester.tap(find.text('1'));
+    }
+    await tester.pumpAndSettle();
+    expect(tester.takeAnnouncements().map((a) => a.message), [t.lockRepeatPin]);
   });
 }

@@ -30,7 +30,8 @@ class _PinPadState extends State<PinPad> {
   bool _awaitingVerdict = false;
 
   // A repeated wrong PIN leaves the message text unchanged, which a live
-  // region would not announce again; announce every rejected attempt instead.
+  // region would not announce again; announce every rejected attempt, and
+  // the next step when a PIN is accepted and the title moves on.
   @override
   void didUpdateWidget(PinPad old) {
     super.didUpdateWidget(old);
@@ -38,13 +39,17 @@ class _PinPadState extends State<PinPad> {
     _awaitingVerdict = false;
     final message = widget.message;
     if (widget.messageIsError && message != null) {
-      SemanticsService.sendAnnouncement(
-        View.of(context),
-        message,
-        Directionality.of(context),
-      );
+      _announce(message);
+    } else if (widget.title != old.title) {
+      _announce(widget.title);
     }
   }
+
+  void _announce(String text) => SemanticsService.sendAnnouncement(
+    View.of(context),
+    text,
+    Directionality.of(context),
+  );
 
   void _type(String digit) {
     if (_pin.length >= pinLength) return;
