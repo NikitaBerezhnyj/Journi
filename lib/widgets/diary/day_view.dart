@@ -1,8 +1,17 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:intl/intl.dart';
 import '../../l10n/app_localizations.dart';
 import '../../utils/date_utils.dart';
+import '../../utils/diary_utils.dart';
+import 'day_marks.dart';
 
 enum DayViewMode { streak, calendar }
+
+const landingDuration = Duration(milliseconds: 520);
+
+/// When the landing check touches the chart, 55% of the way in.
+const landingContact = Duration(milliseconds: 286);
 
 class DayView extends StatelessWidget {
   final DateTime date;
@@ -11,6 +20,7 @@ class DayView extends StatelessWidget {
   final bool isFrozen;
   final VoidCallback onPress;
   final DayViewMode mode;
+  final bool animateLanding;
 
   const DayView({
     super.key,
@@ -20,160 +30,226 @@ class DayView extends StatelessWidget {
     required this.onPress,
     this.isFrozen = false,
     this.mode = DayViewMode.calendar,
+    this.animateLanding = false,
   });
 
-  bool get _isToday {
-    return date.year == today.year &&
-        date.month == today.month &&
-        date.day == today.day;
-  }
+  bool get _isToday => DateUtils.isSameDay(date, today);
 
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final cs = Theme.of(context).colorScheme;
-    final textTheme = Theme.of(context).textTheme;
+    final onTap = canOpenDiary(date: date, today: today, hasDiary: hasDiary)
+        ? onPress
+        : null;
 
-    if (mode == DayViewMode.streak) {
-      return _buildStreakDay(context, t, cs, textTheme);
-    } else {
-      return _buildCalendarDay(context, cs, textTheme);
-    }
+    return Semantics(
+      button: onTap != null,
+      label: _semanticLabel(t),
+      onTap: onTap,
+      excludeSemantics: true,
+      child: mode == DayViewMode.streak
+          ? GestureDetector(
+              onTap: onTap,
+              behavior: HitTestBehavior.opaque,
+              child: _buildStreakDay(context, t, onTap),
+            )
+          : _InkOver(onTap: onTap, child: _buildCalendarDay(context)),
+    );
   }
+
+  String _semanticLabel(AppLocalizations t) => [
+    DateFormat.yMMMMEEEEd(t.localeName).format(date),
+    if (_isToday) t.dayToday,
+    if (hasDiary) t.dayWritten else if (isFrozen) t.dayFrozen else t.dayEmpty,
+  ].join(', ');
 
   Widget _buildStreakDay(
     BuildContext context,
     AppLocalizations t,
-    ColorScheme cs,
-    TextTheme textTheme,
+    VoidCallback? onTap,
   ) {
-    final label = getWeekday(date, t);
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
 
-    Color bgColor;
-    Color? iconColor;
-    IconData? icon;
-
+    final Widget mark;
     if (hasDiary) {
-      bgColor = cs.primary;
-      iconColor = cs.onPrimary;
-      icon = Icons.check_rounded;
+      mark = _isToday && animateLanding
+          ? const _LandingMark()
+          : const DoneMark(size: 36);
     } else if (isFrozen) {
-      bgColor = cs.primary;
-      iconColor = cs.onPrimary;
-      icon = Icons.ac_unit_rounded;
+      mark = const FrostMark(size: 36);
     } else if (_isToday) {
-      bgColor = cs.onPrimary;
-      iconColor = cs.primary;
-      icon = null;
+      mark = DaySlot(size: 36, color: cs.primary, dashed: true);
     } else {
-      bgColor = cs.inversePrimary;
-      iconColor = null;
-      icon = null;
+      mark = DaySlot(size: 26, color: cs.outlineVariant);
     }
-
-    return GestureDetector(
-      onTap: onPress,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          AnimatedContainer(
-            duration: const Duration(milliseconds: 200),
-            width: 36,
-            height: 36,
-            decoration: BoxDecoration(
-              color: bgColor,
-              borderRadius: BorderRadius.circular(10),
-              border: _isToday && !hasDiary
-                  ? Border.all(color: cs.primary, width: 1.5)
-                  : Border.all(
-                      color: cs.outlineVariant.withValues(alpha: 0.5),
-                      width: 0.5,
-                    ),
-            ),
-            child: icon != null ? Icon(icon, color: iconColor, size: 18) : null,
-          ),
-          const SizedBox(height: 4),
-          Text(
-            label,
-            style: TextStyle(
-              fontSize: 10,
-              color: hasDiary
-                  ? cs.onPrimaryContainer
-                  : cs.onSurface.withValues(alpha: 0.4),
-              fontWeight: _isToday ? FontWeight.w600 : FontWeight.normal,
-            ),
-          ),
-        ],
-      ),
-    );
-  }
-
-  Widget _buildCalendarDay(
-    BuildContext context,
-    ColorScheme cs,
-    TextTheme textTheme,
-  ) {
     final isFuture = date.isAfter(today);
 
-    Color bgColor;
-    Color textColor;
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        _InkOver(
+          onTap: onTap,
+          child: SizedBox.square(dimension: 44, child: Center(child: mark)),
+        ),
+        const SizedBox(height: 6),
+        FittedBox(
+          fit: BoxFit.scaleDown,
+          child: Text(
+            getWeekday(date, t),
+            maxLines: 1,
+            style: theme.textTheme.labelMedium?.copyWith(
+              color: _isToday
+                  ? cs.primary
+                  : isFuture
+                  ? cs.onSurface.withValues(alpha: 0.38)
+                  : cs.onSurfaceVariant,
+              fontWeight: _isToday ? FontWeight.w700 : FontWeight.w500,
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 
-    if (_isToday) {
-      bgColor = cs.primary;
+  Widget _buildCalendarDay(BuildContext context) {
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final isFuture = date.isAfter(today);
+
+    final Color? fill;
+    final Color textColor;
+    if (hasDiary) {
+      fill = cs.primary;
       textColor = cs.onPrimary;
-    } else if (hasDiary) {
-      bgColor = cs.primaryContainer.withValues(alpha: 0.6);
-      textColor = cs.onPrimaryContainer;
     } else if (isFrozen) {
-      bgColor = cs.primaryContainer;
-      textColor = cs.onPrimaryContainer;
+      fill = iceFill;
+      textColor = iceDeep;
     } else {
-      bgColor = Colors.transparent;
-      textColor = cs.onSurface.withValues(alpha: 0.4);
+      fill = null;
+      textColor = _isToday
+          ? cs.primary
+          : isFuture
+          // Material's disabled emphasis: future days are not writable yet.
+          ? cs.onSurface.withValues(alpha: 0.38)
+          : cs.onSurfaceVariant;
     }
 
-    return GestureDetector(
-      onTap: isFuture ? null : onPress,
-      child: Column(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          Container(
-            width: 44,
-            height: 44,
-            decoration: BoxDecoration(
-              color: bgColor,
-              borderRadius: BorderRadius.circular(12),
-            ),
-            alignment: Alignment.center,
-            child: isFrozen && !hasDiary && !_isToday
-                ? Icon(
-                    Icons.ac_unit_rounded,
-                    size: 24,
-                    color: cs.primary.withValues(alpha: 0.7),
-                  )
-                : Text(
-                    '${date.day}',
-                    style: TextStyle(
-                      fontSize: 15,
-                      fontWeight: _isToday ? FontWeight.w700 : FontWeight.w500,
-                      color: textColor,
-                    ),
-                  ),
-          ),
-          const SizedBox(height: 3),
-          if (hasDiary && !_isToday)
-            Container(
-              width: 4,
-              height: 4,
-              decoration: BoxDecoration(
-                color: cs.primary.withValues(alpha: 0.7),
-                shape: BoxShape.circle,
+    return Center(
+      child: Container(
+        width: 44,
+        height: 44,
+        padding: EdgeInsets.all(_isToday ? 4 : 2),
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          border: _isToday ? Border.all(color: cs.primary, width: 2) : null,
+        ),
+        child: DecoratedBox(
+          decoration: BoxDecoration(shape: BoxShape.circle, color: fill),
+          child: Padding(
+            padding: const EdgeInsets.all(4),
+            child: FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(
+                '${date.day}',
+                maxLines: 1,
+                style: theme.textTheme.bodyLarge?.copyWith(
+                  color: textColor,
+                  fontWeight: fill != null || _isToday
+                      ? FontWeight.w700
+                      : FontWeight.w400,
+                  fontFeatures: const [FontFeature.tabularFigures()],
+                ),
               ),
-            )
-          else
-            const SizedBox(height: 4),
-        ],
+            ),
+          ),
+        ),
       ),
     );
   }
+}
+
+// Ink on the Card below would hide under the run band and the filled discs,
+// so the ripple gets its own transparent Material above the mark.
+class _InkOver extends StatelessWidget {
+  final VoidCallback? onTap;
+  final Widget child;
+
+  const _InkOver({required this.onTap, required this.child});
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    alignment: Alignment.center,
+    children: [
+      child,
+      Positioned.fill(
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(onTap: onTap, customBorder: const CircleBorder()),
+        ),
+      ),
+    ],
+  );
+}
+
+// Today's check pops onto the chart when it first appears.
+class _LandingMark extends StatefulWidget {
+  const _LandingMark();
+
+  @override
+  State<_LandingMark> createState() => _LandingMarkState();
+}
+
+class _LandingMarkState extends State<_LandingMark>
+    with SingleTickerProviderStateMixin {
+  late final AnimationController _controller = AnimationController(
+    vsync: this,
+    duration: landingDuration,
+  );
+
+  late final Animation<double> _scale = TweenSequence<double>([
+    TweenSequenceItem(
+      tween: Tween(
+        begin: 1.7,
+        end: 0.9,
+      ).chain(CurveTween(curve: Curves.easeInCubic)),
+      weight: 55,
+    ),
+    TweenSequenceItem(
+      tween: Tween(
+        begin: 0.9,
+        end: 1.0,
+      ).chain(CurveTween(curve: Curves.easeOutBack)),
+      weight: 45,
+    ),
+  ]).animate(_controller);
+
+  late final Animation<double> _fade = CurvedAnimation(
+    parent: _controller,
+    curve: const Interval(0, 0.3),
+  );
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_controller.isAnimating || _controller.isCompleted) return;
+    if (MediaQuery.disableAnimationsOf(context)) {
+      _controller.value = 1;
+    } else {
+      _controller.forward();
+      Future.delayed(landingContact, HapticFeedback.lightImpact);
+    }
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => FadeTransition(
+    opacity: _fade,
+    child: ScaleTransition(scale: _scale, child: const DoneMark(size: 36)),
+  );
 }

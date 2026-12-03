@@ -5,8 +5,8 @@ bool canOpenDiary({
 }) {
   final isToday =
       date.year == today.year &&
-          date.month == today.month &&
-          date.day == today.day;
+      date.month == today.month &&
+      date.day == today.day;
 
   return hasDiary || isToday;
 }

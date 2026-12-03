@@ -83,22 +83,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get saving => 'Saving...';
 
   @override
-  String get saved => 'Saved!';
+  String get saved => 'Saved';
 
   @override
-  String get freezeTitle => 'Streak Freeze';
-
-  @override
-  String get freezeIntroTitle => 'Protect your streak';
-
-  @override
-  String get freezeIntroDescription => 'Life happens. You have 2 freezes to protect your streak if you miss a day.';
-
-  @override
-  String get freezeAutoRule => 'If you miss a day, a freeze will activate automatically.';
-
-  @override
-  String get freezeRestoreRule => 'Write for 3 days in a row to get one freeze back.';
+  String get freezeTitle => 'Streak freeze';
 
   @override
   String get freezeAvailable => 'Freezes left';
@@ -107,10 +95,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get freezeOutOf => 'out of 2';
 
   @override
-  String get freezeGotIt => 'Got it';
-
-  @override
-  String get freezeRestoreNextLabel => 'Next freeze restores in';
+  String get freezeRestoreNextLabel => 'Next freeze comes back in';
 
   @override
   String freezeDays(num count) {
@@ -124,7 +109,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get freezeExplanation => 'If you miss a day, a freeze keeps your progress safe.';
+  String get freezeExplanation =>
+      'If you miss a day, a freeze keeps your streak going.';
 
   @override
   String freezeRestoreExplanation(num days) {
@@ -134,11 +120,12 @@ class AppLocalizationsEn extends AppLocalizations {
       other: 'days',
       one: 'day',
     );
-    return 'Write for $days $_temp0 in a row to get a freeze back.';
+    return 'Write $days $_temp0 in a row to earn a freeze back.';
   }
 
   @override
-  String get freezeBreakWarning => 'If you run out of freezes and miss a day, your streak resets.';
+  String get freezeBreakWarning =>
+      'If you run out of freezes and miss a day, your streak resets.';
 
   @override
   String get prompt_1 => 'How was your day?';
@@ -186,13 +173,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get prompt_15 => 'What did you keep putting off?';
 
   @override
-  String get prompt_16 => 'What was the most valuable part?';
+  String get prompt_16 => 'What part of today mattered most?';
 
   @override
-  String get prompt_17 => 'Who was the best person to talk to?';
+  String get prompt_17 => 'Who was good to talk to today?';
 
   @override
-  String get prompt_18 => 'What emotion drove you the most?';
+  String get prompt_18 => 'What feeling ran your day?';
 
   @override
   String get prompt_19 => 'What made today feel special?';
@@ -207,13 +194,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get prompt_22 => 'What are you ready to let go of?';
 
   @override
-  String get prompt_23 => 'What lesson did today leave behind?';
+  String get prompt_23 => 'What did today teach you?';
 
   @override
   String get prompt_24 => 'What brought you a moment of peace?';
 
   @override
-  String get prompt_25 => 'What kept you moving forward?';
+  String get prompt_25 => 'What kept you going?';
 
   @override
   String get prompt_26 => 'What did you realize about yourself?';
@@ -229,4 +216,239 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get prompt_30 => 'What did you do despite feeling lazy?';
+
+  @override
+  String get dayWritten => 'entry written';
+
+  @override
+  String get dayFrozen => 'freeze used';
+
+  @override
+  String get dayEmpty => 'no entry';
+
+  @override
+  String get dayToday => 'today';
+
+  @override
+  String freezeIndicatorLabel(int count) {
+    return 'Freezes left: $count out of 2';
+  }
+
+  @override
+  String get loadDiaryError => 'Couldn\'t load your diary.';
+
+  @override
+  String get loadEntryError => 'Couldn\'t open this entry.';
+
+  @override
+  String get retry => 'Try again';
+
+  @override
+  String get notSaved => 'Not saved';
+
+  @override
+  String get exitSaveError =>
+      'Couldn\'t save your entry. Press back again to leave without saving.';
+
+  @override
+  String get writeToday => 'Write today';
+
+  @override
+  String get continueToday => 'Continue today\'s entry';
+
+  @override
+  String get statusStart => 'Write today to start a new streak';
+
+  @override
+  String get statusKeep => 'Write today to keep your streak going';
+
+  @override
+  String get statusDone => 'Done for today. See you tomorrow';
+
+  @override
+  String get remindersLabel => 'Reminders';
+
+  @override
+  String get reminderDaily => 'Daily reminder';
+
+  @override
+  String get reminderDailyHint =>
+      'A nudge at this time if you haven\'t written yet';
+
+  @override
+  String get reminderTime => 'Time';
+
+  @override
+  String get notificationsBlocked =>
+      'Notifications are off for Journi. Turn them on in your phone\'s settings.';
+
+  @override
+  String get yourDiaryLabel => 'Your diary';
+
+  @override
+  String get exportDiary => 'Export diary';
+
+  @override
+  String get exportDiaryHint => 'Back up, or save as Markdown or text';
+
+  @override
+  String get exportEmpty => 'There are no entries to export yet';
+
+  @override
+  String get exportFailed => 'Couldn\'t export your diary';
+
+  @override
+  String get exportFormatTitle => 'Export as';
+
+  @override
+  String get exportBackup => 'Journi backup (.json)';
+
+  @override
+  String get exportBackupHint =>
+      'Every entry and frozen day, ready to import back';
+
+  @override
+  String get exportMarkdown => 'Markdown (.md)';
+
+  @override
+  String get exportMarkdownHint => 'For Obsidian and other notes apps';
+
+  @override
+  String get exportText => 'Plain text (.txt)';
+
+  @override
+  String get exportTextHint => 'Readable anywhere';
+
+  @override
+  String get importDiary => 'Import backup';
+
+  @override
+  String get importDiaryHint => 'Add entries from a Journi backup file';
+
+  @override
+  String importDone(num count) {
+    String _temp0 = intl.Intl.pluralLogic(
+      count,
+      locale: localeName,
+      other: 'Added writing to $count days',
+      one: 'Added writing to $count day',
+      zero: 'This backup has nothing new',
+    );
+    return '$_temp0';
+  }
+
+  @override
+  String get importInvalid =>
+      'That file isn\'t a Journi backup. Pick a .json file exported from Journi.';
+
+  @override
+  String get importFailed => 'Couldn\'t import the file';
+
+  @override
+  String get privacyLabel => 'Privacy';
+
+  @override
+  String get appLock => 'App lock';
+
+  @override
+  String get appLockHint => 'Ask for a PIN when you open Journi';
+
+  @override
+  String get changePin => 'Change PIN';
+
+  @override
+  String get unlockWithFingerprint => 'Unlock with fingerprint';
+
+  @override
+  String get lockEnterPin => 'Enter your PIN';
+
+  @override
+  String get lockWrongPin => 'Wrong PIN. Try again.';
+
+  @override
+  String get lockCreatePin => 'Create a 4-digit PIN';
+
+  @override
+  String get lockRepeatPin => 'Enter it once more';
+
+  @override
+  String get lockPinMismatch => 'The PINs didn\'t match. Start again.';
+
+  @override
+  String get lockForgetWarning =>
+      'A forgotten PIN can\'t be reset, so pick one you\'ll remember.';
+
+  @override
+  String get lockBiometricReason => 'Unlock Journi';
+
+  @override
+  String get useFingerprint => 'Use fingerprint';
+
+  @override
+  String get searchTooltip => 'Search entries';
+
+  @override
+  String get searchHint => 'Search your entries';
+
+  @override
+  String get searchStart => 'Type a word to find the days you wrote about it.';
+
+  @override
+  String get searchNothingYet =>
+      'Nothing to search yet. Write your first entry and it will show up here.';
+
+  @override
+  String searchNoResults(String query) {
+    return 'No entries mention “$query”.';
+  }
+
+  @override
+  String get reminderOfferTitle => 'Want a nudge tomorrow?';
+
+  @override
+  String get reminderOfferBody =>
+      'Journi reminds you only on days you haven\'t written yet.';
+
+  @override
+  String get reminderOfferAccept => 'Remind me';
+
+  @override
+  String reminderOfferSet(String time) {
+    return 'Reminder set for $time.';
+  }
+
+  @override
+  String get offerDecline => 'Not now';
+
+  @override
+  String get offerInSettings => 'You\'ll find this in Settings anytime.';
+
+  @override
+  String get lockOfferTitle => 'Keep it private';
+
+  @override
+  String get lockOfferBody => 'Add a PIN so only you can open your diary.';
+
+  @override
+  String get lockOfferAccept => 'Set a PIN';
+
+  @override
+  String get lockOfferDone => 'Journi will ask for your PIN when you open it.';
+
+  @override
+  String get fingerprintOfferTitle => 'Use your fingerprint too?';
+
+  @override
+  String get fingerprintOfferBody =>
+      'Open Journi with a touch instead of typing the PIN.';
+
+  @override
+  String get backupOfferTitle => 'Keep a copy';
+
+  @override
+  String get backupOfferBody =>
+      'Journi has no account or sync, so keep a backup you can import again.';
+
+  @override
+  String get backupOfferAccept => 'Save a copy';
 }

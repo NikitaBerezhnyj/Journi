@@ -7,9 +7,9 @@ class AnalyticsService {
   static const _milestones = [7, 30, 100, 365];
 
   static Future<void> _log(
-      String name, [
-        Map<String, Object>? parameters,
-      ]) async {
+    String name, [
+    Map<String, Object>? parameters,
+  ]) async {
     if (kDebugMode) return;
     await _analytics.logEvent(name: name, parameters: parameters);
   }
@@ -55,9 +55,7 @@ class AnalyticsService {
     });
   }
 
-  static Future<void> logStreakBroken({
-    required int streakLengthBeforeBreak,
-  }) {
+  static Future<void> logStreakBroken({required int streakLengthBeforeBreak}) {
     if (streakLengthBeforeBreak == 0) return Future.value();
     return _log('streak_broken', {
       'streak_length_before_break': streakLengthBeforeBreak,
@@ -65,15 +63,11 @@ class AnalyticsService {
   }
 
   static Future<void> logStreakMilestone({required int milestoneDays}) {
-    return _log('streak_milestone_reached', {
-      'milestone_days': milestoneDays,
-    });
+    return _log('streak_milestone_reached', {'milestone_days': milestoneDays});
   }
 
   static Future<void> logFreezeUsed({required int remainingFreezes}) {
-    return _log('streak_freeze_used', {
-      'remaining_freezes': remainingFreezes,
-    });
+    return _log('streak_freeze_used', {'remaining_freezes': remainingFreezes});
   }
 
   static Future<void> logFreezeRestored() {
@@ -85,8 +79,6 @@ class AnalyticsService {
   }
 
   static Future<void> logNotificationPermission({required bool granted}) {
-    return _log('notification_permission_result', {
-      'granted': granted ? 1 : 0,
-    });
+    return _log('notification_permission_result', {'granted': granted ? 1 : 0});
   }
 }

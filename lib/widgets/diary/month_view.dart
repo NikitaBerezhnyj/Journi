@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import '../../l10n/app_localizations.dart';
 import '../../types/streak_day.dart';
 import '../../utils/date_utils.dart';
-import '../../utils/diary_utils.dart';
 import 'day_view.dart';
 
 class MonthView extends StatelessWidget {
@@ -19,10 +18,10 @@ class MonthView extends StatelessWidget {
     required this.onDayTap,
   });
 
-  List<DateTime?> _buildCalendarDays(DateTime month) {
+  List<DateTime?> _buildCalendarDays(DateTime month, int firstDayOfWeek) {
     final first = DateTime(month.year, month.month, 1);
     final daysInMonth = DateUtils.getDaysInMonth(month.year, month.month);
-    final offset = first.weekday - 1;
+    final offset = (first.weekday % 7 - firstDayOfWeek + 7) % 7;
     return [
       ...List.filled(offset, null),
       ...List.generate(
@@ -37,15 +36,19 @@ class MonthView extends StatelessWidget {
     final t = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
-    final days = _buildCalendarDays(month);
+    // 0 = Sunday, matching MaterialLocalizations; 7 Jan 2024 was a Sunday.
+    final firstDayOfWeek = MaterialLocalizations.of(
+      context,
+    ).firstDayOfWeekIndex;
+    final days = _buildCalendarDays(month, firstDayOfWeek);
 
     final weekDays = List.generate(7, (index) {
-      final date = DateTime(2024, 1, index + 1);
+      final date = DateTime(2024, 1, 7 + firstDayOfWeek + index);
       return getWeekday(date, t);
     });
 
     return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+      padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -63,12 +66,14 @@ class MonthView extends StatelessWidget {
             children: weekDays.map((label) {
               return Expanded(
                 child: Center(
-                  child: Text(
-                    label,
-                    style: TextStyle(
-                      fontSize: 11,
-                      color: cs.onSurface.withValues(alpha: 0.35),
-                      fontWeight: FontWeight.w500,
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: Text(
+                      label,
+                      maxLines: 1,
+                      style: theme.textTheme.labelMedium?.copyWith(
+                        color: cs.onSurfaceVariant,
+                      ),
                     ),
                   ),
                 ),
@@ -81,8 +86,7 @@ class MonthView extends StatelessWidget {
             physics: const NeverScrollableScrollPhysics(),
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
               crossAxisCount: 7,
-              childAspectRatio: 0.75,
-              mainAxisSpacing: 4,
+              mainAxisExtent: 52,
             ),
             itemCount: days.length,
             itemBuilder: (context, index) {
@@ -96,24 +100,10 @@ class MonthView extends StatelessWidget {
                 hasDiary: entry?.hasDiary ?? false,
                 isFrozen: entry?.isFrozen ?? false,
                 mode: DayViewMode.calendar,
-                onPress: () {
-                  final hasDiary = entry?.hasDiary ?? false;
-
-                  if (!canOpenDiary(
-                    date: date,
-                    today: today,
-                    hasDiary: hasDiary,
-                  )) {
-                    return;
-                  }
-
-                  onDayTap(date);
-                },
+                onPress: () => onDayTap(date),
               );
             },
           ),
-          const SizedBox(height: 8),
-          Divider(color: cs.outlineVariant.withValues(alpha: 0.4), height: 1),
         ],
       ),
     );

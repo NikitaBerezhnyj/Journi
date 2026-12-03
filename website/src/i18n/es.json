@@ -6,7 +6,7 @@
   },
   "hero": {
     "title": "Un diario que te ayuda a escribir cada día",
-    "subtitle": "Escribe todos los días, mantén tu racha activa y no pierdas tu progreso gracias a las congelaciones, incluso cuando la vida se interpone.",
+    "subtitle": "Escribe todos los días, mantén tu racha activa y protégela con congelaciones cuando la vida se interponga.",
     "google_play": "Google Play",
     "github_apk": "APK de GitHub",
     "download_note": "La versión oficial en Google Play con actualizaciones automáticas. O la instalación directa del APK desde GitHub, sin necesidad de una cuenta de Google.",
@@ -16,12 +16,12 @@
     "title": "Funciones",
     "items": [
       {
-        "icon": "edit_note",
+        "icon": "edit",
         "title": "Diario diario",
-        "desc": "Escribe y guarda tus pensamientos, experiencias y recuerdos en un solo lugar."
+        "desc": "Una entrada al día que se guarda mientras escribes. ¿No sabes qué escribir? Una pregunta de inspiración te da por dónde empezar."
       },
       {
-        "icon": "local_fire_department",
+        "icon": "check_circle",
         "title": "Rachas",
         "desc": "Controla cuántos días seguidos has mantenido tu hábito de escritura."
       },
@@ -31,9 +31,24 @@
         "desc": "Dos congelaciones protegen tu racha si te saltas un día. Una congelación se restaura tras 3 días seguidos sin fallar."
       },
       {
-        "icon": "notifications",
-        "title": "Notificaciones",
-        "desc": "Los recordatorios te ayudan a mantener el hábito."
+        "icon": "notifications_none",
+        "title": "Recordatorios",
+        "desc": "Un recordatorio a la hora que elijas los días que aún no has escrito, y un aviso cuando tu racha está en riesgo."
+      },
+      {
+        "icon": "search",
+        "title": "Búsqueda",
+        "desc": "Encuentra cualquier día por una palabra que recuerdes de él."
+      },
+      {
+        "icon": "settings_backup_restore",
+        "title": "Exportación y copia de seguridad",
+        "desc": "Guarda tu diario como copia de seguridad de Journi, Markdown o texto plano, e importa una copia para recuperar tus entradas."
+      },
+      {
+        "icon": "lock",
+        "title": "Bloqueo de la app",
+        "desc": "Mantén tu diario privado con un PIN de 4 dígitos o desbloquéalo con tu huella."
       }
     ]
   },
@@ -45,7 +60,7 @@
   },
   "privacy": {
     "title": "Política de privacidad",
-    "updated": "Última actualización: [24.08.2026]",
+    "updated": "Última actualización: [03.12.2026]",
     "intro": "Journi (la \"aplicación\", \"nosotros\") respeta tu privacidad. Esta política explica qué datos procesa la aplicación, para qué se utilizan y qué datos no recopilamos.",
     "sections": [
       {
@@ -54,7 +69,7 @@
       },
       {
         "h": "Análisis de uso",
-        "p": "Journi utiliza <strong>Google Firebase Analytics</strong> para obtener estadísticas sobre el uso de las principales funciones de la aplicación. Podemos recopilar eventos relacionados con la creación y el guardado de entradas, el abandono de una entrada, el uso y la restauración de congelaciones, la ruptura y la consecución de hitos de racha (streak), así como la interacción con las notificaciones. Estos eventos pueden contener parámetros técnicos o agregados necesarios para analizar el comportamiento de los usuarios y el funcionamiento de las funciones de la aplicación. <strong>El contenido de las entradas del diario, su texto o cualquier otro dato derivado de su contenido no se envía a Firebase Analytics.</strong> Firebase Analytics también puede recopilar automáticamente cierta información técnica sobre el uso de la aplicación como parte del funcionamiento del servicio de Firebase."
+        "p": "Journi utiliza <strong>Google Firebase Analytics</strong> para obtener estadísticas sobre el uso de las principales funciones de la aplicación. Podemos recopilar eventos relacionados con la creación y el guardado de entradas, el abandono de una entrada, el uso y la restauración de congelaciones, la ruptura y la consecución de hitos de racha (streak), así como la interacción con las notificaciones. Estos eventos pueden contener parámetros técnicos o agregados necesarios para analizar el comportamiento de los usuarios y el funcionamiento de las funciones de la aplicación. Cuando se guarda una entrada, el evento registra solo su longitud aproximada (corta, media o larga). <strong>El texto de las entradas del diario nunca se envía a Firebase Analytics.</strong> Firebase Analytics también puede recopilar automáticamente cierta información técnica sobre el uso de la aplicación como parte del funcionamiento del servicio de Firebase. Firebase Analytics también puede usar la información de referencia de instalación de Google Play para saber cómo se instaló la aplicación. Journi no recopila el identificador de publicidad de tu dispositivo y no muestra anuncios."
       },
       {
         "h": "Informes de errores",
@@ -69,12 +84,20 @@
         "p": "La aplicación puede solicitar permiso para enviar notificaciones push locales como recordatorios para escribir una entrada en el diario. El permiso de notificaciones se utiliza para proporcionar estos recordatorios. Las interacciones con las notificaciones también pueden registrarse en Firebase Analytics como un evento agregado, sin enviar el contenido de las entradas del diario."
       },
       {
+        "h": "Bloqueo de la app",
+        "p": "Si activas el bloqueo, tu PIN se guarda en tu dispositivo solo como un hash con sal y nunca se envía a ningún sitio. El desbloqueo con huella lo gestiona el sistema operativo de tu dispositivo: Journi nunca recibe los datos de tu huella."
+      },
+      {
+        "h": "Exportación e importación",
+        "p": "Journi crea un archivo de exportación (copia de seguridad de Journi, Markdown o texto plano) solo cuando lo pides y lo pasa al menú de compartir de tu dispositivo, donde eliges a dónde va. Journi no sube los archivos exportados por su cuenta. Al importar, solo lee el archivo de copia de seguridad que elijas."
+      },
+      {
         "h": "Qué no recopilamos",
-        "p": "Journi no envía a Firebase ni a otros servicios de terceros el texto de las entradas del diario, palabras o frases individuales de las entradas, el contenido del diario en cualquier otra forma ni datos derivados del contenido de las entradas. Tampoco es necesario crear una cuenta para utilizar las funciones principales de la aplicación."
+        "p": "Journi no envía a Firebase ni a otros servicios de terceros el texto de las entradas del diario, palabras o frases individuales de las entradas, el contenido del diario en cualquier otra forma ni ningún dato derivado de las entradas aparte de la categoría de longitud aproximada descrita arriba. Tampoco es necesario crear una cuenta para utilizar las funciones principales de la aplicación."
       },
       {
         "h": "Eliminación de datos",
-        "p": "Los datos principales de Journi — entradas del diario, rachas, congelaciones y otras estadísticas almacenadas localmente — se guardan en tu dispositivo. Al desinstalar la aplicación se eliminan los datos almacenados localmente, salvo que el sistema operativo u otro mecanismo de copia de seguridad del sistema los haya conservado. Los datos que ya se hayan enviado a Firebase para análisis o diagnóstico de errores se conservan y eliminan de acuerdo con las políticas y los períodos de conservación de los servicios correspondientes."
+        "p": "Los datos principales de Journi — entradas del diario, rachas, congelaciones y otras estadísticas almacenadas localmente — se guardan en tu dispositivo. Al desinstalar la aplicación se eliminan los datos almacenados localmente, salvo que el sistema operativo u otro mecanismo de copia de seguridad del sistema los haya conservado. Los datos que ya se hayan enviado a Firebase para análisis o diagnóstico de errores se conservan y eliminan de acuerdo con las políticas y los períodos de conservación de los servicios correspondientes. Los archivos exportados que hayas guardado o compartido permanecen donde los pusiste hasta que los elimines."
       },
       {
         "h": "Menores",

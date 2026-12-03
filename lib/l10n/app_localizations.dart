@@ -64,7 +64,8 @@ import 'app_localizations_uk.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -72,7 +73,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations);
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,19 +86,20 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    GlobalMaterialLocalizations.delegate,
-    GlobalCupertinoLocalizations.delegate,
-    GlobalWidgetsLocalizations.delegate,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ];
 
   /// A list of this localizations delegate's supported locales.
   static const List<Locale> supportedLocales = <Locale>[
     Locale('en'),
     Locale('es'),
     Locale('fr'),
-    Locale('uk')
+    Locale('uk'),
   ];
 
   /// No description provided for @days_in_row.
@@ -234,38 +237,14 @@ abstract class AppLocalizations {
   /// No description provided for @saved.
   ///
   /// In en, this message translates to:
-  /// **'Saved!'**
+  /// **'Saved'**
   String get saved;
 
   /// No description provided for @freezeTitle.
   ///
   /// In en, this message translates to:
-  /// **'Streak Freeze'**
+  /// **'Streak freeze'**
   String get freezeTitle;
-
-  /// No description provided for @freezeIntroTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Protect your streak'**
-  String get freezeIntroTitle;
-
-  /// No description provided for @freezeIntroDescription.
-  ///
-  /// In en, this message translates to:
-  /// **'Life happens. You have 2 freezes to protect your streak if you miss a day.'**
-  String get freezeIntroDescription;
-
-  /// No description provided for @freezeAutoRule.
-  ///
-  /// In en, this message translates to:
-  /// **'If you miss a day, a freeze will activate automatically.'**
-  String get freezeAutoRule;
-
-  /// No description provided for @freezeRestoreRule.
-  ///
-  /// In en, this message translates to:
-  /// **'Write for 3 days in a row to get one freeze back.'**
-  String get freezeRestoreRule;
 
   /// No description provided for @freezeAvailable.
   ///
@@ -279,16 +258,10 @@ abstract class AppLocalizations {
   /// **'out of 2'**
   String get freezeOutOf;
 
-  /// No description provided for @freezeGotIt.
-  ///
-  /// In en, this message translates to:
-  /// **'Got it'**
-  String get freezeGotIt;
-
   /// No description provided for @freezeRestoreNextLabel.
   ///
   /// In en, this message translates to:
-  /// **'Next freeze restores in'**
+  /// **'Next freeze comes back in'**
   String get freezeRestoreNextLabel;
 
   /// No description provided for @freezeDays.
@@ -300,13 +273,13 @@ abstract class AppLocalizations {
   /// No description provided for @freezeExplanation.
   ///
   /// In en, this message translates to:
-  /// **'If you miss a day, a freeze keeps your progress safe.'**
+  /// **'If you miss a day, a freeze keeps your streak going.'**
   String get freezeExplanation;
 
   /// No description provided for @freezeRestoreExplanation.
   ///
   /// In en, this message translates to:
-  /// **'Write for {days} {days, plural, one{day} other{days}} in a row to get a freeze back.'**
+  /// **'Write {days} {days, plural, one{day} other{days}} in a row to earn a freeze back.'**
   String freezeRestoreExplanation(num days);
 
   /// No description provided for @freezeBreakWarning.
@@ -408,19 +381,19 @@ abstract class AppLocalizations {
   /// No description provided for @prompt_16.
   ///
   /// In en, this message translates to:
-  /// **'What was the most valuable part?'**
+  /// **'What part of today mattered most?'**
   String get prompt_16;
 
   /// No description provided for @prompt_17.
   ///
   /// In en, this message translates to:
-  /// **'Who was the best person to talk to?'**
+  /// **'Who was good to talk to today?'**
   String get prompt_17;
 
   /// No description provided for @prompt_18.
   ///
   /// In en, this message translates to:
-  /// **'What emotion drove you the most?'**
+  /// **'What feeling ran your day?'**
   String get prompt_18;
 
   /// No description provided for @prompt_19.
@@ -450,7 +423,7 @@ abstract class AppLocalizations {
   /// No description provided for @prompt_23.
   ///
   /// In en, this message translates to:
-  /// **'What lesson did today leave behind?'**
+  /// **'What did today teach you?'**
   String get prompt_23;
 
   /// No description provided for @prompt_24.
@@ -462,7 +435,7 @@ abstract class AppLocalizations {
   /// No description provided for @prompt_25.
   ///
   /// In en, this message translates to:
-  /// **'What kept you moving forward?'**
+  /// **'What kept you going?'**
   String get prompt_25;
 
   /// No description provided for @prompt_26.
@@ -494,9 +467,430 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What did you do despite feeling lazy?'**
   String get prompt_30;
+
+  /// No description provided for @dayWritten.
+  ///
+  /// In en, this message translates to:
+  /// **'entry written'**
+  String get dayWritten;
+
+  /// No description provided for @dayFrozen.
+  ///
+  /// In en, this message translates to:
+  /// **'freeze used'**
+  String get dayFrozen;
+
+  /// No description provided for @dayEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'no entry'**
+  String get dayEmpty;
+
+  /// No description provided for @dayToday.
+  ///
+  /// In en, this message translates to:
+  /// **'today'**
+  String get dayToday;
+
+  /// No description provided for @freezeIndicatorLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Freezes left: {count} out of 2'**
+  String freezeIndicatorLabel(int count);
+
+  /// No description provided for @loadDiaryError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t load your diary.'**
+  String get loadDiaryError;
+
+  /// No description provided for @loadEntryError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t open this entry.'**
+  String get loadEntryError;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get retry;
+
+  /// No description provided for @notSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved'**
+  String get notSaved;
+
+  /// No description provided for @exitSaveError.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t save your entry. Press back again to leave without saving.'**
+  String get exitSaveError;
+
+  /// No description provided for @writeToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Write today'**
+  String get writeToday;
+
+  /// No description provided for @continueToday.
+  ///
+  /// In en, this message translates to:
+  /// **'Continue today\'s entry'**
+  String get continueToday;
+
+  /// No description provided for @statusStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Write today to start a new streak'**
+  String get statusStart;
+
+  /// No description provided for @statusKeep.
+  ///
+  /// In en, this message translates to:
+  /// **'Write today to keep your streak going'**
+  String get statusKeep;
+
+  /// No description provided for @statusDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Done for today. See you tomorrow'**
+  String get statusDone;
+
+  /// No description provided for @remindersLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders'**
+  String get remindersLabel;
+
+  /// No description provided for @reminderDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily reminder'**
+  String get reminderDaily;
+
+  /// No description provided for @reminderDailyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'A nudge at this time if you haven\'t written yet'**
+  String get reminderDailyHint;
+
+  /// No description provided for @reminderTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get reminderTime;
+
+  /// No description provided for @notificationsBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Notifications are off for Journi. Turn them on in your phone\'s settings.'**
+  String get notificationsBlocked;
+
+  /// No description provided for @yourDiaryLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Your diary'**
+  String get yourDiaryLabel;
+
+  /// No description provided for @exportDiary.
+  ///
+  /// In en, this message translates to:
+  /// **'Export diary'**
+  String get exportDiary;
+
+  /// No description provided for @exportDiaryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Back up, or save as Markdown or text'**
+  String get exportDiaryHint;
+
+  /// No description provided for @exportEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'There are no entries to export yet'**
+  String get exportEmpty;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t export your diary'**
+  String get exportFailed;
+
+  /// No description provided for @exportFormatTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Export as'**
+  String get exportFormatTitle;
+
+  /// No description provided for @exportBackup.
+  ///
+  /// In en, this message translates to:
+  /// **'Journi backup (.json)'**
+  String get exportBackup;
+
+  /// No description provided for @exportBackupHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every entry and frozen day, ready to import back'**
+  String get exportBackupHint;
+
+  /// No description provided for @exportMarkdown.
+  ///
+  /// In en, this message translates to:
+  /// **'Markdown (.md)'**
+  String get exportMarkdown;
+
+  /// No description provided for @exportMarkdownHint.
+  ///
+  /// In en, this message translates to:
+  /// **'For Obsidian and other notes apps'**
+  String get exportMarkdownHint;
+
+  /// No description provided for @exportText.
+  ///
+  /// In en, this message translates to:
+  /// **'Plain text (.txt)'**
+  String get exportText;
+
+  /// No description provided for @exportTextHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Readable anywhere'**
+  String get exportTextHint;
+
+  /// No description provided for @importDiary.
+  ///
+  /// In en, this message translates to:
+  /// **'Import backup'**
+  String get importDiary;
+
+  /// No description provided for @importDiaryHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Add entries from a Journi backup file'**
+  String get importDiaryHint;
+
+  /// No description provided for @importDone.
+  ///
+  /// In en, this message translates to:
+  /// **'{count, plural, =0{This backup has nothing new} one{Added writing to {count} day} other{Added writing to {count} days}}'**
+  String importDone(num count);
+
+  /// No description provided for @importInvalid.
+  ///
+  /// In en, this message translates to:
+  /// **'That file isn\'t a Journi backup. Pick a .json file exported from Journi.'**
+  String get importInvalid;
+
+  /// No description provided for @importFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Couldn\'t import the file'**
+  String get importFailed;
+
+  /// No description provided for @privacyLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get privacyLabel;
+
+  /// No description provided for @appLock.
+  ///
+  /// In en, this message translates to:
+  /// **'App lock'**
+  String get appLock;
+
+  /// No description provided for @appLockHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a PIN when you open Journi'**
+  String get appLockHint;
+
+  /// No description provided for @changePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Change PIN'**
+  String get changePin;
+
+  /// No description provided for @unlockWithFingerprint.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock with fingerprint'**
+  String get unlockWithFingerprint;
+
+  /// No description provided for @lockEnterPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter your PIN'**
+  String get lockEnterPin;
+
+  /// No description provided for @lockWrongPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong PIN. Try again.'**
+  String get lockWrongPin;
+
+  /// No description provided for @lockCreatePin.
+  ///
+  /// In en, this message translates to:
+  /// **'Create a 4-digit PIN'**
+  String get lockCreatePin;
+
+  /// No description provided for @lockRepeatPin.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter it once more'**
+  String get lockRepeatPin;
+
+  /// No description provided for @lockPinMismatch.
+  ///
+  /// In en, this message translates to:
+  /// **'The PINs didn\'t match. Start again.'**
+  String get lockPinMismatch;
+
+  /// No description provided for @lockForgetWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'A forgotten PIN can\'t be reset, so pick one you\'ll remember.'**
+  String get lockForgetWarning;
+
+  /// No description provided for @lockBiometricReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Unlock Journi'**
+  String get lockBiometricReason;
+
+  /// No description provided for @useFingerprint.
+  ///
+  /// In en, this message translates to:
+  /// **'Use fingerprint'**
+  String get useFingerprint;
+
+  /// No description provided for @searchTooltip.
+  ///
+  /// In en, this message translates to:
+  /// **'Search entries'**
+  String get searchTooltip;
+
+  /// No description provided for @searchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search your entries'**
+  String get searchHint;
+
+  /// No description provided for @searchStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Type a word to find the days you wrote about it.'**
+  String get searchStart;
+
+  /// No description provided for @searchNothingYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing to search yet. Write your first entry and it will show up here.'**
+  String get searchNothingYet;
+
+  /// No description provided for @searchNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No entries mention “{query}”.'**
+  String searchNoResults(String query);
+
+  /// No description provided for @reminderOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Want a nudge tomorrow?'**
+  String get reminderOfferTitle;
+
+  /// No description provided for @reminderOfferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Journi reminds you only on days you haven\'t written yet.'**
+  String get reminderOfferBody;
+
+  /// No description provided for @reminderOfferAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Remind me'**
+  String get reminderOfferAccept;
+
+  /// No description provided for @reminderOfferSet.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminder set for {time}.'**
+  String reminderOfferSet(String time);
+
+  /// No description provided for @offerDecline.
+  ///
+  /// In en, this message translates to:
+  /// **'Not now'**
+  String get offerDecline;
+
+  /// No description provided for @offerInSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'You\'ll find this in Settings anytime.'**
+  String get offerInSettings;
+
+  /// No description provided for @lockOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep it private'**
+  String get lockOfferTitle;
+
+  /// No description provided for @lockOfferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a PIN so only you can open your diary.'**
+  String get lockOfferBody;
+
+  /// No description provided for @lockOfferAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Set a PIN'**
+  String get lockOfferAccept;
+
+  /// No description provided for @lockOfferDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Journi will ask for your PIN when you open it.'**
+  String get lockOfferDone;
+
+  /// No description provided for @fingerprintOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your fingerprint too?'**
+  String get fingerprintOfferTitle;
+
+  /// No description provided for @fingerprintOfferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Open Journi with a touch instead of typing the PIN.'**
+  String get fingerprintOfferBody;
+
+  /// No description provided for @backupOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep a copy'**
+  String get backupOfferTitle;
+
+  /// No description provided for @backupOfferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Journi has no account or sync, so keep a backup you can import again.'**
+  String get backupOfferBody;
+
+  /// No description provided for @backupOfferAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Save a copy'**
+  String get backupOfferAccept;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -505,27 +899,30 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'es', 'fr', 'uk'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'es', 'fr', 'uk'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;
 }
 
 AppLocalizations lookupAppLocalizations(Locale locale) {
-
-
   // Lookup logic when only language code is specified.
   switch (locale.languageCode) {
-    case 'en': return AppLocalizationsEn();
-    case 'es': return AppLocalizationsEs();
-    case 'fr': return AppLocalizationsFr();
-    case 'uk': return AppLocalizationsUk();
+    case 'en':
+      return AppLocalizationsEn();
+    case 'es':
+      return AppLocalizationsEs();
+    case 'fr':
+      return AppLocalizationsFr();
+    case 'uk':
+      return AppLocalizationsUk();
   }
 
   throw FlutterError(
     'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
     'an issue with the localizations generation tool. Please file an issue '
     'on GitHub with a reproducible sample app and the gen-l10n configuration '
-    'that was used.'
+    'that was used.',
   );
 }

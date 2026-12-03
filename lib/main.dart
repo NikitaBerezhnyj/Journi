@@ -9,10 +9,13 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:journi/providers/app_lifecycle_provider.dart';
 import 'package:journi/providers/shared_prefs_provider.dart';
 import 'package:journi/services/notification_service.dart';
-import 'package:journi/widgets/core/initial_screen.dart';
+import 'package:journi/screens/home_screen.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import './providers/locale_provider.dart';
+import './providers/lock_provider.dart';
+import './screens/lock_screen.dart';
 import './providers/theme_provider.dart';
+import './theme/app_theme.dart';
 import 'firebase_options.dart';
 import 'l10n/app_localizations.dart';
 
@@ -52,25 +55,14 @@ class JourniApp extends ConsumerWidget {
     final localeAsync = ref.watch(localeProvider);
     final themeAsync = ref.watch(themeProvider);
 
+    final locked = ref.watch(lockProvider.select((s) => s.locked));
     final locale = localeAsync.valueOrNull;
     final themeMode = themeAsync.valueOrNull ?? ThemeMode.system;
 
     return MaterialApp(
       title: 'Journi',
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF5C6BC0),
-          brightness: Brightness.light,
-        ),
-        useMaterial3: true,
-      ),
-      darkTheme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF5C6BC0),
-          brightness: Brightness.dark,
-        ),
-        useMaterial3: true,
-      ),
+      theme: appTheme(Brightness.light),
+      darkTheme: appTheme(Brightness.dark),
       themeMode: themeMode,
       locale: locale,
       supportedLocales: const [
@@ -85,7 +77,40 @@ class JourniApp extends ConsumerWidget {
         GlobalWidgetsLocalizations.delegate,
         GlobalCupertinoLocalizations.delegate,
       ],
-      home: const InitialScreen(),
+      // The app stays mounted under the lock, so an open entry keeps its text;
+      // Offstage also hides it from screen readers.
+      navigatorObservers: [_topRoute],
+      builder: (context, child) => Stack(
+        children: [
+          Offstage(offstage: locked, child: child),
+          if (locked) LockScreen(coveredRoute: _topRoute.route),
+        ],
+      ),
+      home: const HomeScreen(),
     );
+  }
+}
+
+final _topRoute = _TopRouteObserver();
+
+class _TopRouteObserver extends NavigatorObserver {
+  ModalRoute<Object?>? route;
+
+  void _set(Route<dynamic>? r) => route = r is ModalRoute<Object?> ? r : null;
+
+  @override
+  void didPush(Route<dynamic> r, Route<dynamic>? previous) => _set(r);
+
+  @override
+  void didPop(Route<dynamic> r, Route<dynamic>? previous) => _set(previous);
+
+  @override
+  void didRemove(Route<dynamic> r, Route<dynamic>? previous) {
+    if (r == route) _set(previous);
+  }
+
+  @override
+  void didReplace({Route<dynamic>? newRoute, Route<dynamic>? oldRoute}) {
+    if (oldRoute == route) _set(newRoute);
   }
 }

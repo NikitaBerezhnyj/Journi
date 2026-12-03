@@ -4,9 +4,12 @@ import 'package:journi/screens/settings_screen.dart';
 import 'package:journi/services/analytics_service.dart';
 import 'package:journi/widgets/core/app_header.dart';
 import 'package:journi/widgets/diary/streak_view.dart';
+import '../l10n/app_localizations.dart';
 import '../providers/diary_provider.dart';
+import '../widgets/core/load_error.dart';
 import '../providers/freeze_provider.dart';
 import '../providers/time_service_provider.dart';
+import '../theme/layout.dart';
 import '../types/streak_day.dart';
 import '../types/streak_state.dart';
 import '../widgets/diary/calendar_view.dart';
@@ -14,7 +17,13 @@ import '../widgets/diary/calendar_view_skeleton.dart';
 import '../widgets/diary/freeze_info_bottom_sheet.dart';
 import '../widgets/diary/streak_view_skeleton.dart';
 import 'diary_entry_screen.dart';
-import 'freeze_intro_screen.dart';
+import 'search_screen.dart';
+import '../providers/offer_provider.dart';
+import '../widgets/diary/offer_card.dart';
+
+// Material's expanded window class starts at 840dp.
+const _twoPaneWidth = 840.0;
+const _sidePaneWidth = 400.0;
 
 class HomeScreen extends ConsumerStatefulWidget {
   const HomeScreen({super.key});
@@ -117,30 +126,24 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final theme = Theme.of(context);
+    final t = AppLocalizations.of(context)!;
     final today = ref.watch(currentDateProvider);
     final streakAsync = ref.watch(streakStateProvider);
     final calendarAsync = ref.watch(calendarDaysProvider);
 
     final bothReady = streakAsync.hasValue && calendarAsync.hasValue;
     final hasError = streakAsync.hasError || calendarAsync.hasError;
+    final lastDays = streakAsync.valueOrNull?.last7Days ?? const [];
+    final todayWritten = lastDays.isNotEmpty && lastDays.last.hasDiary;
+    final offer = ref.watch(offerProvider).valueOrNull;
+    final width = MediaQuery.sizeOf(context).width;
+    final twoPane = width >= _twoPaneWidth;
+    final gutter = twoPane ? 0.0 : centeringGutter(width);
 
-    return Scaffold(
-      appBar: AppHeader(
-        showSettingsButton: true,
-        onSettings: () => Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => const SettingsScreen()),
-        ),
-      ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            if (hasError)
-              Text('Error: ${streakAsync.error ?? calendarAsync.error}')
-            else if (!bothReady) ...[
-              const StreakViewSkeleton(),
-            ] else
+    final header = !bothReady
+        ? null
+        : Column(
+            children: [
               StreakView(
                 streakState: streakAsync.value!,
                 today: today,
@@ -148,42 +151,96 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     _showFreezeBottomSheet(context, streakAsync.value!),
                 onDayTap: _openDiary,
               ),
-            Expanded(
-              child: !bothReady
-                  ? const CalendarViewSkeleton()
-                  : CalendarView(
-                      days: calendarAsync.value!,
-                      today: today,
-                      onDayTap: _openDiary,
-                    ),
-            ),
-          ],
+              AnimatedSwitcher(
+                duration: MediaQuery.disableAnimationsOf(context)
+                    ? Duration.zero
+                    : const Duration(milliseconds: 280),
+                child: offer == null
+                    ? const SizedBox(width: double.infinity)
+                    : Padding(
+                        key: ValueKey(offer),
+                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                        child: OfferCard(offer: offer),
+                      ),
+              ),
+            ],
+          );
+    final calendar = !bothReady
+        ? null
+        : CalendarView(
+            days: calendarAsync.value!,
+            today: today,
+            onDayTap: _openDiary,
+            header: twoPane ? const SizedBox.shrink() : header!,
+          );
+    final writeButton = SafeArea(
+      minimum: EdgeInsets.fromLTRB(16 + gutter, 8, 16 + gutter, 16),
+      child: FilledButton.icon(
+        onPressed: bothReady ? () => _openDiary(DateTime.now()) : null,
+        icon: const Icon(Icons.edit_rounded),
+        label: Text(todayWritten ? t.continueToday : t.writeToday),
+        style: FilledButton.styleFrom(
+          minimumSize: const Size.fromHeight(56),
+          textStyle: Theme.of(context).textTheme.titleMedium,
         ),
       ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: () async {
-          await _openDiary(DateTime.now());
+    );
 
-          if (!context.mounted) return;
-
-          final shouldShow = await FreezeIntroScreen.shouldShow();
-
-          if (!context.mounted) return;
-
-          if (shouldShow) {
-            await Navigator.push(
-              context,
-              MaterialPageRoute(builder: (_) => const FreezeIntroScreen()),
-            );
-          }
-        },
-        backgroundColor: theme.colorScheme.primary,
-        foregroundColor: theme.colorScheme.onPrimary,
-        elevation: 3,
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-        child: const Icon(Icons.edit_outlined),
+    return Scaffold(
+      appBar: AppHeader(
+        showSettingsButton: true,
+        action: IconButton(
+          icon: const Icon(Icons.search_rounded),
+          tooltip: t.searchTooltip,
+          onPressed: () => Navigator.push(
+            context,
+            MaterialPageRoute(builder: (_) => const SearchScreen()),
+          ),
+        ),
+        onSettings: () => Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const SettingsScreen()),
+        ),
       ),
-      floatingActionButtonLocation: FloatingActionButtonLocation.endFloat,
+      body: hasError
+          ? LoadError(
+              message: t.loadDiaryError,
+              onRetry: () => ref.invalidate(allEntriesProvider),
+            )
+          // Wide windows put today (streak, chart, the write action) beside
+          // the history instead of above it.
+          : twoPane
+          ? Row(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                SizedBox(
+                  width: _sidePaneWidth,
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: ListView(
+                          padding: EdgeInsets.zero,
+                          children: [header ?? const StreakViewSkeleton()],
+                        ),
+                      ),
+                      writeButton,
+                    ],
+                  ),
+                ),
+                Expanded(child: calendar ?? const CalendarViewSkeleton()),
+              ],
+            )
+          : calendar ??
+                Padding(
+                  padding: EdgeInsets.symmetric(horizontal: gutter),
+                  child: const Column(
+                    children: [
+                      StreakViewSkeleton(),
+                      Expanded(child: CalendarViewSkeleton()),
+                    ],
+                  ),
+                ),
+      bottomNavigationBar: hasError || twoPane ? null : writeButton,
     );
   }
 }

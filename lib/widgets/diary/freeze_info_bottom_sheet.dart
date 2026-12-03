@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
+import 'day_marks.dart';
 
 class FreezeInfoBottomSheet extends StatelessWidget {
   final int freezesAvailable;
@@ -22,6 +23,7 @@ class FreezeInfoBottomSheet extends StatelessWidget {
   }) {
     showModalBottomSheet(
       context: context,
+      showDragHandle: true,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
       ),
@@ -40,32 +42,22 @@ class FreezeInfoBottomSheet extends StatelessWidget {
     final t = AppLocalizations.of(context)!;
     final daysLeft = daysToRestore - daysWrittenAfterFreeze;
 
-    return Padding(
-      padding: const EdgeInsets.fromLTRB(24, 20, 24, 40),
+    return SingleChildScrollView(
+      padding: const EdgeInsets.fromLTRB(24, 0, 24, 40),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Center(
-            child: Container(
-              width: 40,
-              height: 4,
-              decoration: BoxDecoration(
-                color: cs.onSurface.withValues(alpha: 0.2),
-                borderRadius: BorderRadius.circular(2),
-              ),
-            ),
-          ),
-          const SizedBox(height: 20),
-
           Row(
             children: [
-              Icon(Icons.ac_unit_rounded, color: cs.primary, size: 24),
+              Icon(Icons.ac_unit_rounded, color: iceInk(context), size: 28),
               const SizedBox(width: 10),
-              Text(
-                t.freezeTitle,
-                style: theme.textTheme.titleLarge?.copyWith(
-                  fontWeight: FontWeight.w700,
+              Flexible(
+                child: Text(
+                  t.freezeTitle,
+                  style: theme.textTheme.titleLarge?.copyWith(
+                    fontWeight: FontWeight.w700,
+                  ),
                 ),
               ),
             ],
@@ -110,6 +102,7 @@ class FreezeInfoBottomSheet extends StatelessWidget {
           const SizedBox(height: 10),
           _InfoItem(
             icon: Icons.warning_amber_rounded,
+            color: cs.error,
             text: t.freezeBreakWarning,
             cs: cs,
             theme: theme,
@@ -136,34 +129,40 @@ class _StatusRow extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Text(
-          label,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            color: cs.onSurface.withValues(alpha: 0.6),
+    return SizedBox(
+      width: double.infinity,
+      child: Wrap(
+        alignment: WrapAlignment.spaceBetween,
+        spacing: 16,
+        children: [
+          Text(
+            label,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              color: cs.onSurfaceVariant,
+            ),
           ),
-        ),
-        Text(
-          value,
-          style: theme.textTheme.bodyMedium?.copyWith(
-            fontWeight: FontWeight.w600,
+          Text(
+            value,
+            style: theme.textTheme.bodyMedium?.copyWith(
+              fontWeight: FontWeight.w600,
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }
 
 class _InfoItem extends StatelessWidget {
   final IconData icon;
+  final Color? color;
   final String text;
   final ColorScheme cs;
   final ThemeData theme;
 
   const _InfoItem({
     required this.icon,
+    this.color,
     required this.text,
     required this.cs,
     required this.theme,
@@ -174,13 +173,13 @@ class _InfoItem extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Icon(icon, size: 18, color: cs.primary),
+        Icon(icon, size: 18, color: color ?? cs.primary),
         const SizedBox(width: 10),
         Expanded(
           child: Text(
             text,
             style: theme.textTheme.bodyMedium?.copyWith(
-              color: cs.onSurface.withValues(alpha: 0.8),
+              color: cs.onSurfaceVariant,
             ),
           ),
         ),

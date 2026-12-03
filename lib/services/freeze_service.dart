@@ -34,7 +34,7 @@ class FreezeService {
   }) async {
     final db = await DatabaseService.instance.database;
     final usedDates = await getFreezeUsedDates();
-    int available = getFreezesAvailable();
+    final available = getFreezesAvailable();
 
     DateTime? lastWrittenDay;
     for (int i = 1; i <= 365; i++) {
@@ -49,30 +49,21 @@ class FreezeService {
 
     final gapDays = today.difference(lastWrittenDay).inDays - 1;
 
-    if (gapDays <= 0) return false;
+    final unfrozen = [
+      for (int i = 1; i <= gapDays; i++)
+        dateKey(lastWrittenDay.add(Duration(days: i))),
+    ].where((key) => !usedDates.contains(key)).toList();
+    if (unfrozen.isEmpty || unfrozen.length > available) return false;
 
-    if (gapDays > available) return false;
-
-    int applied = 0;
-    for (int i = 1; i <= gapDays; i++) {
-      final day = lastWrittenDay.add(Duration(days: i));
-      final key = dateKey(day);
-      if (usedDates.contains(key)) continue;
-
+    for (final key in unfrozen) {
       await db.insert('freeze_days', {
         'date': key,
       }, conflictAlgorithm: ConflictAlgorithm.ignore);
-      available--;
-      applied++;
     }
 
-    if (applied > 0) {
-      _prefs.setInt(_keyFreezesAvailable, available);
-      _prefs.setInt(_keyDaysWrittenAfterFreeze, 0);
-      return true;
-    }
-
-    return false;
+    _prefs.setInt(_keyFreezesAvailable, available - unfrozen.length);
+    _prefs.setInt(_keyDaysWrittenAfterFreeze, 0);
+    return true;
   }
 
   Future<void> recordWritingDay() async {

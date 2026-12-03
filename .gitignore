@@ -48,5 +48,3 @@ app.*.map.json
 /upload-keystore.jks
 /android/key.properties
 /keystore-base64.txt
-
-.devnotes

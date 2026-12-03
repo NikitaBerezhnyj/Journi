@@ -12,7 +12,7 @@ class StreakState {
     required this.freezesAvailable,
     required this.daysWrittenAfterFreeze,
     required this.daysToRestoreFreeze,
-    required this.last7Days
+    required this.last7Days,
   });
 
   int get daysUntilRestore =>

@@ -6,6 +6,6 @@ class StreakDay {
   StreakDay({
     required this.date,
     required this.hasDiary,
-    this.isFrozen = false
+    this.isFrozen = false,
   });
 }

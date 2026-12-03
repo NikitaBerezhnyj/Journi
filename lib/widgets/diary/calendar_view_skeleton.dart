@@ -33,10 +33,8 @@ class _MonthSkeleton extends StatelessWidget {
                   return Expanded(
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 2),
-                      child: SkeletonBox(
-                        width: double.infinity,
-                        height: 36,
-                        radius: 8,
+                      child: Center(
+                        child: SkeletonBox(width: 40, height: 40, radius: 20),
                       ),
                     ),
                   );
