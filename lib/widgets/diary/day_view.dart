@@ -42,13 +42,13 @@ class DayView extends StatelessWidget {
       label: _semanticLabel(t),
       onTap: onTap,
       excludeSemantics: true,
-      child: GestureDetector(
-        onTap: onTap,
-        behavior: HitTestBehavior.opaque,
-        child: mode == DayViewMode.streak
-            ? _buildStreakDay(context, t)
-            : _buildCalendarDay(context),
-      ),
+      child: mode == DayViewMode.streak
+          ? GestureDetector(
+              onTap: onTap,
+              behavior: HitTestBehavior.opaque,
+              child: _buildStreakDay(context, t, onTap),
+            )
+          : _InkOver(onTap: onTap, child: _buildCalendarDay(context)),
     );
   }
 
@@ -58,7 +58,11 @@ class DayView extends StatelessWidget {
     if (hasDiary) t.dayWritten else if (isFrozen) t.dayFrozen else t.dayEmpty,
   ].join(', ');
 
-  Widget _buildStreakDay(BuildContext context, AppLocalizations t) {
+  Widget _buildStreakDay(
+    BuildContext context,
+    AppLocalizations t,
+    VoidCallback? onTap,
+  ) {
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
 
@@ -79,7 +83,10 @@ class DayView extends StatelessWidget {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        SizedBox.square(dimension: 44, child: Center(child: mark)),
+        _InkOver(
+          onTap: onTap,
+          child: SizedBox.square(dimension: 44, child: Center(child: mark)),
+        ),
         const SizedBox(height: 6),
         FittedBox(
           fit: BoxFit.scaleDown,
@@ -155,6 +162,29 @@ class DayView extends StatelessWidget {
       ),
     );
   }
+}
+
+// Ink on the Card below would hide under the run band and the filled discs,
+// so the ripple gets its own transparent Material above the mark.
+class _InkOver extends StatelessWidget {
+  final VoidCallback? onTap;
+  final Widget child;
+
+  const _InkOver({required this.onTap, required this.child});
+
+  @override
+  Widget build(BuildContext context) => Stack(
+    alignment: Alignment.center,
+    children: [
+      child,
+      Positioned.fill(
+        child: Material(
+          type: MaterialType.transparency,
+          child: InkWell(onTap: onTap, customBorder: const CircleBorder()),
+        ),
+      ),
+    ],
+  );
 }
 
 // Today's check pops onto the chart when it first appears.
