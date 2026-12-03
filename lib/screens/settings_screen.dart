@@ -361,11 +361,11 @@ class _MiniScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final appTheme = buildAppTheme(brightness);
-    final cs = appTheme.colorScheme;
+    final theme = appTheme(brightness);
+    final cs = theme.colorScheme;
 
     return ColoredBox(
-      color: appTheme.scaffoldBackgroundColor,
+      color: theme.scaffoldBackgroundColor,
       child: Padding(
         padding: const EdgeInsets.all(8),
         child: Column(
@@ -386,7 +386,7 @@ class _MiniScreen extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.all(6),
                 decoration: BoxDecoration(
-                  color: appTheme.cardTheme.color,
+                  color: theme.cardTheme.color,
                   borderRadius: BorderRadius.circular(8),
                 ),
                 child: Wrap(

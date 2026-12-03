@@ -1,6 +1,13 @@
 import 'package:flutter/material.dart';
 
-ThemeData buildAppTheme(Brightness brightness) {
+final _themes = <Brightness, ThemeData>{};
+
+/// Cached: deriving the scheme from the seed takes milliseconds, and the
+/// theme is asked for on every app rebuild and by each settings thumbnail.
+ThemeData appTheme(Brightness brightness) =>
+    _themes.putIfAbsent(brightness, () => _buildAppTheme(brightness));
+
+ThemeData _buildAppTheme(Brightness brightness) {
   final cs = ColorScheme.fromSeed(
     seedColor: const Color(0xFF5C6BC0),
     brightness: brightness,

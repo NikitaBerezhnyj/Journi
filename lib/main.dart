@@ -61,8 +61,8 @@ class JourniApp extends ConsumerWidget {
 
     return MaterialApp(
       title: 'Journi',
-      theme: buildAppTheme(Brightness.light),
-      darkTheme: buildAppTheme(Brightness.dark),
+      theme: appTheme(Brightness.light),
+      darkTheme: appTheme(Brightness.dark),
       themeMode: themeMode,
       locale: locale,
       supportedLocales: const [
