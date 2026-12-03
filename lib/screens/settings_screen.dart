@@ -44,7 +44,12 @@ class SettingsScreen extends ConsumerWidget {
     return Scaffold(
       appBar: AppHeader(title: t.settingsTitle, showBackButton: true),
       body: ListView(
-        padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+        padding: EdgeInsets.fromLTRB(
+          16,
+          8,
+          16,
+          24 + MediaQuery.paddingOf(context).bottom,
+        ),
         children: [
           section(t.remindersLabel),
           const _RemindersCard(),

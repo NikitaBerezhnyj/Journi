@@ -74,7 +74,12 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           final hits = searchEntries(all, query);
           if (hits.isEmpty) return _Message(t.searchNoResults(query.trim()));
           return ListView.separated(
-            padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
+            padding: EdgeInsets.fromLTRB(
+              16,
+              8,
+              16,
+              24 + MediaQuery.paddingOf(context).bottom,
+            ),
             itemCount: hits.length,
             separatorBuilder: (_, _) => const SizedBox(height: 8),
             itemBuilder: (context, i) =>
