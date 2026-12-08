@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journi/l10n/app_localizations.dart';
+import 'package:journi/main.dart';
 import 'package:journi/screens/lock_screen.dart';
 import 'package:journi/screens/pin_setup_screen.dart';
 import 'package:journi/widgets/lock/pin_pad.dart';
@@ -23,6 +24,7 @@ void main() {
         overrides: [sharedPrefsProvider.overrideWithValue(prefs)],
         child: MaterialApp(
           navigatorKey: navigator,
+          theme: koloTheme(seed: JourniApp.seed, brightness: Brightness.light),
           localizationsDelegates: AppLocalizations.localizationsDelegates,
           supportedLocales: AppLocalizations.supportedLocales,
           builder: (context, child) => ValueListenableBuilder(
@@ -66,6 +68,7 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
+        theme: koloTheme(seed: JourniApp.seed, brightness: Brightness.light),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: Scaffold(
@@ -98,6 +101,7 @@ void main() {
   ) async {
     await tester.pumpWidget(
       MaterialApp(
+        theme: koloTheme(seed: JourniApp.seed, brightness: Brightness.light),
         localizationsDelegates: AppLocalizations.localizationsDelegates,
         supportedLocales: AppLocalizations.supportedLocales,
         home: const PinSetupScreen(),

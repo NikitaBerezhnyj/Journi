@@ -35,6 +35,7 @@ class JourniApp extends ConsumerWidget {
   const JourniApp({super.key});
 
   static const seed = Color(0xFF5C6BC0);
+  static const icon = Icons.auto_stories_rounded;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {

@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kolo_app/kolo_app.dart';
 import '../l10n/app_localizations.dart';
+import '../main.dart';
 import '../providers/lock_provider.dart';
 import '../widgets/lock/pin_pad.dart';
 
@@ -58,15 +60,7 @@ class _LockScreenState extends ConsumerState<LockScreen> {
             padding: const EdgeInsets.all(24),
             child: Column(
               children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
-                  child: Image.asset(
-                    'assets/icon.png',
-                    width: 64,
-                    height: 64,
-                    excludeFromSemantics: true,
-                  ),
-                ),
+                const KoloMark(JourniApp.icon, filled: true),
                 const SizedBox(height: 32),
                 PinPad(
                   title: t.lockEnterPin,

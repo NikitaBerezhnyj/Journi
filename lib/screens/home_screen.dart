@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:journi/screens/settings_screen.dart';
 import 'package:journi/services/analytics_service.dart';
-import 'package:journi/widgets/core/app_header.dart';
+import 'package:journi/main.dart';
+import 'package:kolo_app/kolo_app.dart';
 import 'package:journi/widgets/diary/streak_view.dart';
 import '../l10n/app_localizations.dart';
 import '../providers/diary_provider.dart';
@@ -187,20 +188,27 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     );
 
     return Scaffold(
-      appBar: AppHeader(
-        showSettingsButton: true,
-        action: IconButton(
-          icon: const Icon(Icons.search_rounded),
-          tooltip: t.searchTooltip,
-          onPressed: () => Navigator.push(
-            context,
-            MaterialPageRoute(builder: (_) => const SearchScreen()),
+      appBar: KoloAppBar(
+        title: 'Journi',
+        mark: const KoloMark(JourniApp.icon, size: 32, filled: true),
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.search_rounded),
+            tooltip: t.searchTooltip,
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const SearchScreen()),
+            ),
           ),
-        ),
-        onSettings: () => Navigator.push(
-          context,
-          MaterialPageRoute(builder: (_) => const SettingsScreen()),
-        ),
+          IconButton(
+            icon: const Icon(Icons.settings_rounded),
+            tooltip: KoloLocalizations.of(context).settingsTitle,
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (_) => const SettingsScreen()),
+            ),
+          ),
+        ],
       ),
       body: hasError
           ? LoadError(

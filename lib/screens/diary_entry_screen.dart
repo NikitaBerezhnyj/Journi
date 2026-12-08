@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:kolo_app/kolo_app.dart';
 import '../l10n/app_localizations.dart';
 import '../models/diary_entry.dart';
 import '../providers/diary_provider.dart';
@@ -10,7 +11,6 @@ import '../services/analytics_service.dart';
 import '../theme/layout.dart';
 import '../utils/date_utils.dart';
 import '../utils/diary_prompt_generator.dart';
-import '../widgets/core/app_header.dart';
 import '../widgets/core/load_error.dart';
 
 enum _SaveStatus { idle, saving, saved, failed }
@@ -205,10 +205,9 @@ class _DiaryEntryScreenState extends ConsumerState<DiaryEntryScreen> {
         }
       },
       child: Scaffold(
-        appBar: AppHeader(
-          showBackButton: true,
+        appBar: KoloAppBar(
           title: formatFullDate(widget.date, t),
-          action: _buildSaveStatus(cs, theme, t),
+          actions: [Center(child: _buildSaveStatus(cs, theme, t))],
         ),
         body: SafeArea(
           child: loadFailed

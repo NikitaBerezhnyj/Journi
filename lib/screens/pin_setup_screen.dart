@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:kolo_app/kolo_app.dart';
 import '../l10n/app_localizations.dart';
-import '../widgets/core/app_header.dart';
 import '../widgets/lock/pin_pad.dart';
 
 /// Asks for a new PIN twice and pops with it once both entries match.
@@ -20,7 +20,7 @@ class _PinSetupScreenState extends State<PinSetupScreen> {
     final t = AppLocalizations.of(context)!;
 
     return Scaffold(
-      appBar: AppHeader(title: t.appLock, showBackButton: true),
+      appBar: KoloAppBar(title: t.appLock),
       body: Center(
         child: SingleChildScrollView(
           padding: const EdgeInsets.all(24),
