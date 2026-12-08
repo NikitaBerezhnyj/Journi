@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import '../../l10n/app_localizations.dart';
+import 'package:kolo_app/kolo_app.dart';
 
 class AppHeader extends StatelessWidget implements PreferredSizeWidget {
   final String? title;
@@ -47,7 +47,7 @@ class AppHeader extends StatelessWidget implements PreferredSizeWidget {
         if (showSettingsButton)
           IconButton(
             icon: const Icon(Icons.settings_rounded),
-            tooltip: AppLocalizations.of(context)!.settingsTitle,
+            tooltip: KoloLocalizations.of(context).settingsTitle,
             onPressed: onSettings,
           ),
         if (!showSettingsButton && action != null)

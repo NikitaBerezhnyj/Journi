@@ -6,12 +6,6 @@
             "count": {}
         }
     },
-    "settingsTitle": "Configuración",
-    "languageLabel": "Idioma",
-    "themeLabel": "Apariencia",
-    "systemThemeLabel": "Sistema",
-    "lightThemeLabel": "Claro",
-    "darkThemeLabel": "Oscuro",
     "monday": "Lunes",
     "mondayShort": "Lun",
     "tuesday": "Martes",

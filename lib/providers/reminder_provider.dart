@@ -1,7 +1,7 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/notification_service.dart';
-import 'shared_prefs_provider.dart';
 
 typedef ReminderSettings = ({bool enabled, TimeOfDay time});
 

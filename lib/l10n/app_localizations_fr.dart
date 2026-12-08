@@ -20,24 +20,6 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get settingsTitle => 'Paramètres';
-
-  @override
-  String get languageLabel => 'Langue';
-
-  @override
-  String get themeLabel => 'Apparence';
-
-  @override
-  String get systemThemeLabel => 'Système';
-
-  @override
-  String get lightThemeLabel => 'Clair';
-
-  @override
-  String get darkThemeLabel => 'Sombre';
-
-  @override
   String get monday => 'Lundi';
 
   @override

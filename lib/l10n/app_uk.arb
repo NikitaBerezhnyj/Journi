@@ -6,12 +6,6 @@
             "count": {}
         }
     },
-    "settingsTitle": "Налаштування",
-    "languageLabel": "Мова",
-    "themeLabel": "Оформлення",
-    "systemThemeLabel": "Системна",
-    "lightThemeLabel": "Світла",
-    "darkThemeLabel": "Темна",
     "monday": "Понеділок",
     "mondayShort": "Пн",
     "tuesday": "Вівторок",

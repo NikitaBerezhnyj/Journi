@@ -1,9 +1,9 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/notification_service.dart';
 import 'diary_provider.dart';
 import 'lock_provider.dart';
 import 'reminder_provider.dart';
-import 'shared_prefs_provider.dart';
 import 'time_service_provider.dart';
 
 /// Features that live in Settings, offered once on home when they matter.

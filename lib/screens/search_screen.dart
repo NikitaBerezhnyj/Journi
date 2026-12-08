@@ -58,7 +58,10 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           style: theme.textTheme.titleMedium,
           decoration: InputDecoration(
             hintText: t.searchHint,
+            filled: false,
             border: InputBorder.none,
+            enabledBorder: InputBorder.none,
+            focusedBorder: InputBorder.none,
           ),
           onChanged: (_) => setState(() {}),
         ),

@@ -248,7 +248,10 @@ class _DiaryEntryScreenState extends ConsumerState<DiaryEntryScreen> {
                                     hintStyle: TextStyle(
                                       color: cs.onSurfaceVariant,
                                     ),
+                                    filled: false,
                                     border: InputBorder.none,
+                                    enabledBorder: InputBorder.none,
+                                    focusedBorder: InputBorder.none,
                                     contentPadding: const EdgeInsets.fromLTRB(
                                       0,
                                       0,

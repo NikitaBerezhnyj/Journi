@@ -22,24 +22,6 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get settingsTitle => 'Налаштування';
-
-  @override
-  String get languageLabel => 'Мова';
-
-  @override
-  String get themeLabel => 'Оформлення';
-
-  @override
-  String get systemThemeLabel => 'Системна';
-
-  @override
-  String get lightThemeLabel => 'Світла';
-
-  @override
-  String get darkThemeLabel => 'Темна';
-
-  @override
   String get monday => 'Понеділок';
 
   @override

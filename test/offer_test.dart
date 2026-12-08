@@ -1,3 +1,4 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -5,7 +6,6 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:journi/providers/diary_provider.dart';
 import 'package:journi/providers/offer_provider.dart';
 import 'package:journi/providers/reminder_provider.dart';
-import 'package:journi/providers/shared_prefs_provider.dart';
 import 'package:journi/providers/time_service_provider.dart';
 import 'package:journi/types/streak_day.dart';
 import 'package:shared_preferences/shared_preferences.dart';

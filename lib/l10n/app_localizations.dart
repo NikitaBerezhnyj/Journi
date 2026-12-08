@@ -108,42 +108,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{day streak} other{day streak}}'**
   String days_in_row(num count);
 
-  /// No description provided for @settingsTitle.
-  ///
-  /// In en, this message translates to:
-  /// **'Settings'**
-  String get settingsTitle;
-
-  /// No description provided for @languageLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Language'**
-  String get languageLabel;
-
-  /// No description provided for @themeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Appearance'**
-  String get themeLabel;
-
-  /// No description provided for @systemThemeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'System'**
-  String get systemThemeLabel;
-
-  /// No description provided for @lightThemeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Light'**
-  String get lightThemeLabel;
-
-  /// No description provided for @darkThemeLabel.
-  ///
-  /// In en, this message translates to:
-  /// **'Dark'**
-  String get darkThemeLabel;
-
   /// No description provided for @monday.
   ///
   /// In en, this message translates to:

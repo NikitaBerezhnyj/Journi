@@ -117,18 +117,11 @@ class NotificationService {
     );
   }
 
-  static Future<void> rescheduleLocale({
-    required DateTime lastSavedAt,
-    required int freezesAvailable,
-    required SharedPreferences prefs,
-  }) async {
+  /// Rewrites pending reminders in the newly chosen language.
+  static Future<void> rescheduleLocale(SharedPreferences prefs) async {
     final pending = await _plugin.pendingNotificationRequests();
     if (pending.isEmpty) return;
-    await rescheduleAfterEntry(
-      savedAt: lastSavedAt,
-      freezesAvailable: freezesAvailable,
-      prefs: prefs,
-    );
+    await applySettings(prefs);
   }
 
   static Future<void> _scheduleAll({

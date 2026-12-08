@@ -71,8 +71,12 @@ class _StreakViewState extends State<StreakView>
     super.dispose();
   }
 
-  Widget _count(ThemeData theme, int count) =>
-      Text('$count', style: theme.textTheme.displayLarge);
+  Widget _count(ThemeData theme, int count) => Text(
+    '$count',
+    style: theme.textTheme.displayLarge?.copyWith(
+      color: theme.colorScheme.primary,
+    ),
+  );
 
   Widget _rollingCount(ThemeData theme, int count) => ClipRect(
     child: AnimatedBuilder(

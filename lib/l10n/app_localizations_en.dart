@@ -20,24 +20,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get settingsTitle => 'Settings';
-
-  @override
-  String get languageLabel => 'Language';
-
-  @override
-  String get themeLabel => 'Appearance';
-
-  @override
-  String get systemThemeLabel => 'System';
-
-  @override
-  String get lightThemeLabel => 'Light';
-
-  @override
-  String get darkThemeLabel => 'Dark';
-
-  @override
   String get monday => 'Monday';
 
   @override

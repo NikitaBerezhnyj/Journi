@@ -1,7 +1,7 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../services/app_lock.dart';
-import 'shared_prefs_provider.dart';
 
 typedef LockState = ({bool enabled, bool biometric, bool locked});
 
