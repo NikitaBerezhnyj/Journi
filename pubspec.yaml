@@ -51,6 +51,11 @@ dependencies:
   local_auth: ^3.0.2
   crypto: ^3.0.8
   file_picker: ^13.5.0
+  kolo_app:
+    git:
+      url: https://github.com/NikitaBerezhnyj/kolo-core.git
+      path: packages/kolo_app
+      ref: v0.1.0
 
 dev_dependencies:
   flutter_test:
