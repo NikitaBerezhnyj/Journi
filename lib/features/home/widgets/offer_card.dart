@@ -1,3 +1,4 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:journi/l10n/app_localizations.dart';
@@ -130,9 +131,7 @@ class _OfferCardState extends ConsumerState<OfferCard> {
       child: Padding(
         padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
         child: AnimatedSize(
-          duration: MediaQuery.disableAnimationsOf(context)
-              ? Duration.zero
-              : const Duration(milliseconds: 220),
+          duration: koloDuration(context, const Duration(milliseconds: 220)),
           curve: Curves.easeOutCubic,
           alignment: Alignment.topCenter,
           child: Column(

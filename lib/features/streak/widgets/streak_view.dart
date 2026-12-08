@@ -147,9 +147,7 @@ class _StreakViewState extends State<StreakView>
           ),
           const SizedBox(height: 4),
           AnimatedSwitcher(
-            duration: MediaQuery.disableAnimationsOf(context)
-                ? Duration.zero
-                : const Duration(milliseconds: 200),
+            duration: koloDuration(context, const Duration(milliseconds: 200)),
             child: Text(
               _status(t, shown),
               key: ValueKey(_status(t, shown)),

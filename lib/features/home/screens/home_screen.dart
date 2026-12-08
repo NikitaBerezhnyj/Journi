@@ -151,9 +151,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                 onDayTap: _openDiary,
               ),
               AnimatedSwitcher(
-                duration: MediaQuery.disableAnimationsOf(context)
-                    ? Duration.zero
-                    : const Duration(milliseconds: 280),
+                duration: koloDuration(
+                  context,
+                  const Duration(milliseconds: 280),
+                ),
                 child: offer == null
                     ? const SizedBox(width: double.infinity)
                     : Padding(

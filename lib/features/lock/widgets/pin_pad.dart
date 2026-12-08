@@ -1,3 +1,4 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
@@ -110,9 +111,10 @@ class _PinPadState extends State<PinPad> {
             children: [
               for (var i = 0; i < pinLength; i++)
                 AnimatedContainer(
-                  duration: MediaQuery.disableAnimationsOf(context)
-                      ? Duration.zero
-                      : const Duration(milliseconds: 120),
+                  duration: koloDuration(
+                    context,
+                    const Duration(milliseconds: 120),
+                  ),
                   margin: const EdgeInsets.symmetric(horizontal: 10),
                   width: 16,
                   height: 16,
