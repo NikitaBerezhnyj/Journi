@@ -6,7 +6,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:journi/core/time/app_lifecycle_provider.dart';
 import 'package:journi/features/lock/providers/lock_provider.dart';
-import 'package:journi/screens/home_screen.dart';
+import 'package:journi/features/home/screens/home_screen.dart';
 import 'package:journi/features/lock/screens/lock_screen.dart';
 import 'package:journi/features/reminders/data/notification_service.dart';
 import 'package:journi/features/streak/widgets/ice_colors.dart';

@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:journi/screens/settings_screen.dart';
+import 'package:journi/features/settings/screens/settings_screen.dart';
 import 'package:journi/core/analytics/analytics_service.dart';
 import 'package:journi/main.dart';
 import 'package:kolo_app/kolo_app.dart';
@@ -17,8 +17,8 @@ import 'package:journi/features/streak/widgets/freeze_info_bottom_sheet.dart';
 import 'package:journi/features/streak/widgets/streak_view_skeleton.dart';
 import 'package:journi/features/diary/screens/diary_entry_screen.dart';
 import 'package:journi/features/diary/screens/search_screen.dart';
-import 'package:journi/providers/offer_provider.dart';
-import 'package:journi/widgets/diary/offer_card.dart';
+import 'package:journi/features/home/providers/offer_provider.dart';
+import 'package:journi/features/home/widgets/offer_card.dart';
 
 // Material's expanded window class starts at 840dp.
 const _twoPaneWidth = 840.0;
