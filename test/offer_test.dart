@@ -88,7 +88,7 @@ void main() {
       final container = ProviderContainer(
         overrides: [
           sharedPrefsProvider.overrideWithValue(prefs),
-          currentDateProvider.overrideWith((_) => today),
+          currentDateProvider.overrideWithBuild((_, _) => today),
           calendarDaysProvider.overrideWithValue(
             AsyncData({
               '2026-12-01': StreakDay(

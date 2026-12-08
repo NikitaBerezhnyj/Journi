@@ -30,7 +30,7 @@ void main() {
     container = ProviderContainer(
       overrides: [
         sharedPrefsProvider.overrideWithValue(prefs),
-        currentDateProvider.overrideWith((_) => today),
+        currentDateProvider.overrideWithBuild((_, _) => today),
       ],
     );
     addTearDown(container.dispose);

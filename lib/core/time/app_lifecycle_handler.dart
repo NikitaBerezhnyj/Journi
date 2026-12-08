@@ -10,18 +10,7 @@ class AppLifecycleHandler extends WidgetsBindingObserver {
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
     if (state == AppLifecycleState.resumed) {
-      _checkDateChange();
-    }
-  }
-
-  void _checkDateChange() {
-    final timeService = ref.read(timeServiceProvider);
-    final today = timeService.getToday();
-
-    final current = ref.read(currentDateProvider);
-
-    if (current != today) {
-      ref.read(currentDateProvider.notifier).state = today;
+      ref.read(currentDateProvider.notifier).refresh();
     }
   }
 }

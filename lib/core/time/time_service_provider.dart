@@ -1,10 +1,15 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:flutter_riverpod/legacy.dart';
 import 'package:journi/core/time/time_service.dart';
 
 final timeServiceProvider = Provider((ref) => TimeService());
 
-final currentDateProvider = StateProvider<DateTime>((ref) {
-  final timeService = ref.read(timeServiceProvider);
-  return timeService.getToday();
-});
+class CurrentDate extends Notifier<DateTime> {
+  @override
+  DateTime build() => ref.read(timeServiceProvider).getToday();
+
+  void refresh() => state = ref.read(timeServiceProvider).getToday();
+}
+
+final currentDateProvider = NotifierProvider<CurrentDate, DateTime>(
+  CurrentDate.new,
+);
