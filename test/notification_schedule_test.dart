@@ -4,7 +4,6 @@ import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journi/features/reminders/data/notification_service.dart';
-import 'package:journi/features/reminders/data/notification_strings.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
@@ -165,9 +164,6 @@ void main() {
     final evening = calls.firstWhere(
       (c) => c.arguments?['payload'] == 'reminder_evening',
     );
-    expect(
-      evening.arguments['title'],
-      NotificationStrings.get('reminderEveningTitle', 'es'),
-    );
+    expect(evening.arguments['title'], 'El día ya termina');
   });
 }
