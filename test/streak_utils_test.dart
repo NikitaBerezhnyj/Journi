@@ -1,7 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journi/features/streak/domain/streak_day.dart';
 import 'package:journi/features/streak/domain/streak_state.dart';
-import 'package:journi/core/utils/date_utils.dart';
+import 'package:journi/core/utils/format.dart';
 import 'package:journi/features/streak/domain/streak_utils.dart';
 
 final today = DateTime(2026, 12, 3);

@@ -1,7 +1,7 @@
 import 'package:sqflite/sqflite.dart';
 import 'package:journi/features/diary/domain/diary_entry.dart';
 import 'package:journi/features/backup/data/backup_format.dart';
-import 'package:journi/core/utils/date_utils.dart';
+import 'package:journi/core/utils/format.dart';
 
 class DiaryRepository {
   DiaryRepository(this._db);

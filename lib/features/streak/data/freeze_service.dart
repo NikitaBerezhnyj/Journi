@@ -1,6 +1,6 @@
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:journi/core/utils/date_utils.dart';
+import 'package:journi/core/utils/format.dart';
 
 class FreezeService {
   FreezeService(this._prefs, this._database);

@@ -2,7 +2,7 @@ import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:journi/l10n/app_localizations.dart';
 import 'package:journi/features/streak/domain/streak_day.dart';
-import 'package:journi/core/utils/date_utils.dart';
+import 'package:journi/core/utils/format.dart';
 import 'package:journi/features/streak/widgets/day_view.dart';
 
 class MonthView extends StatelessWidget {

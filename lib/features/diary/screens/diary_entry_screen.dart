@@ -8,7 +8,7 @@ import 'package:journi/features/diary/domain/diary_entry.dart';
 import 'package:journi/features/diary/providers/diary_provider.dart';
 import 'package:journi/features/lock/providers/lock_provider.dart';
 import 'package:journi/core/analytics/analytics_service.dart';
-import 'package:journi/core/utils/date_utils.dart';
+import 'package:journi/core/utils/format.dart';
 import 'package:journi/features/diary/domain/diary_prompt_generator.dart';
 
 enum _SaveStatus { idle, saving, saved, failed }
