@@ -1,7 +1,5 @@
 import 'package:journi/features/diary/providers/diary_repository_provider.dart';
-import 'dart:convert';
 
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kolo_app/kolo_app.dart';
@@ -163,12 +161,11 @@ class _DiaryCard extends ConsumerWidget {
     void say(String text) =>
         messenger.showSnackBar(SnackBar(content: Text(text)));
     try {
-      final picked = await FilePicker.pickFile();
-      if (picked == null) return;
-      final bytes = await picked.readAsBytes();
+      final data = await journiBackup.pick();
+      if (data == null) return;
       final added = await ref
           .read(diaryRepositoryProvider)
-          .importBackup(parseBackup(utf8.decode(bytes)));
+          .importBackup(readBackup(data));
       ref.invalidate(allEntriesProvider);
       ref.invalidate(freezeProvider);
       say(t.importDone(added));

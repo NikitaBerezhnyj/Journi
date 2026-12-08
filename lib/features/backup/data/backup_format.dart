@@ -1,20 +1,19 @@
-import 'dart:convert';
-
 import 'package:journi/features/diary/domain/diary_entry.dart';
 import 'package:journi/core/utils/format.dart';
+import 'package:kolo_backup/kolo_backup.dart';
 
-const _format = 'journi-backup';
-const _version = 1;
+const journiBackup = KoloBackup(format: 'journi-backup', version: 1);
 
 typedef Backup = ({List<DiaryEntry> entries, Set<String> frozenDays});
 
-/// The whole diary as JSON that Journi can import back: every entry and the
-/// days a freeze covered, so a restored streak keeps its frozen days.
-String diaryAsBackup(List<DiaryEntry> entries, Set<String> frozenDays) {
+/// The whole diary as Journi can import it back: every entry and the days a
+/// freeze covered, so a restored streak keeps its frozen days.
+Map<String, Object?> backupData(
+  List<DiaryEntry> entries,
+  Set<String> frozenDays,
+) {
   final sorted = [...entries]..sort((a, b) => a.date.compareTo(b.date));
-  return const JsonEncoder.withIndent('  ').convert({
-    'format': _format,
-    'version': _version,
+  return {
     'entries': [
       for (final e in sorted)
         {
@@ -24,31 +23,23 @@ String diaryAsBackup(List<DiaryEntry> entries, Set<String> frozenDays) {
         },
     ],
     'frozenDays': frozenDays.toList()..sort(),
-  });
+  };
 }
 
-/// Throws [FormatException] for anything but a backup this version can read.
-Backup parseBackup(String source) {
+/// Throws [FormatException] when the data is not laid out like [backupData].
+Backup readBackup(Map<String, dynamic> data) {
   try {
-    final json = jsonDecode(source) as Map<String, dynamic>;
-    if (json['format'] != _format || (json['version'] as int) > _version) {
-      throw const FormatException('Not a Journi backup');
-    }
     return (
       entries: [
-        for (final e in json['entries'] as List)
+        for (final e in data['entries'] as List)
           DiaryEntry(
             date: DateTime.parse(e['date'] as String),
             text: e['text'] as String,
             updatedAt: DateTime.parse(e['updatedAt'] as String),
           ),
       ],
-      frozenDays: {
-        for (final d in json['frozenDays'] as List? ?? const []) d as String,
-      },
+      frozenDays: {for (final d in data['frozenDays'] as List) d as String},
     );
-  } on FormatException {
-    rethrow;
   } catch (_) {
     throw const FormatException('Not a Journi backup');
   }

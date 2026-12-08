@@ -1,20 +1,11 @@
 import 'dart:convert';
 
 import 'package:intl/intl.dart';
-import 'package:share_plus/share_plus.dart';
+import 'package:kolo_share/kolo_share.dart';
 import 'package:journi/features/diary/domain/diary_entry.dart';
 import 'package:journi/features/backup/data/backup_format.dart';
 
-enum ExportFormat {
-  backup('json', 'application/json'),
-  markdown('md', 'text/markdown'),
-  text('txt', 'text/plain');
-
-  const ExportFormat(this.extension, this.mimeType);
-
-  final String extension;
-  final String mimeType;
-}
+enum ExportFormat { backup, markdown, text }
 
 List<DiaryEntry> _oldestFirst(List<DiaryEntry> entries) =>
     [...entries]..sort((a, b) => a.date.compareTo(b.date));
@@ -42,24 +33,27 @@ Future<void> shareDiary(
   required List<DiaryEntry> entries,
   required Set<String> frozenDays,
   required String locale,
-}) async {
-  final content = switch (format) {
-    ExportFormat.backup => diaryAsBackup(entries, frozenDays),
-    ExportFormat.markdown => diaryAsMarkdown(entries, locale),
-    ExportFormat.text => diaryAsText(entries, locale),
-  };
-  final stamp = DateFormat('yyyy-MM-dd').format(DateTime.now());
-  final name = 'journi-$stamp.${format.extension}';
-  await SharePlus.instance.share(
-    ShareParams(
-      files: [
-        XFile.fromData(
-          utf8.encode(content),
-          mimeType: format.mimeType,
-          name: name,
-        ),
-      ],
-      fileNameOverrides: [name],
+}) {
+  Future<void> asFile(String content, String extension, String mimeType) {
+    final stamp = DateFormat('yyyy-MM-dd').format(DateTime.now());
+    return koloShareFile(
+      name: 'journi-$stamp.$extension',
+      bytes: utf8.encode(content),
+      mimeType: mimeType,
+    );
+  }
+
+  return switch (format) {
+    ExportFormat.backup => journiBackup.share(backupData(entries, frozenDays)),
+    ExportFormat.markdown => asFile(
+      diaryAsMarkdown(entries, locale),
+      'md',
+      'text/markdown',
     ),
-  );
+    ExportFormat.text => asFile(
+      diaryAsText(entries, locale),
+      'txt',
+      'text/plain',
+    ),
+  };
 }

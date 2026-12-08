@@ -126,21 +126,25 @@ void main() {
 
     test('importing a backup merges days and restores frozen days', () async {
       await write(daysAgo(1), 'Written here.');
-      final backup = parseBackup(
-        diaryAsBackup(
-          [
-            DiaryEntry(
-              date: daysAgo(3),
-              text: 'Only in the file.',
-              updatedAt: today,
+      final backup = readBackup(
+        journiBackup.decode(
+          journiBackup.encode(
+            backupData(
+              [
+                DiaryEntry(
+                  date: daysAgo(3),
+                  text: 'Only in the file.',
+                  updatedAt: today,
+                ),
+                DiaryEntry(
+                  date: daysAgo(1),
+                  text: 'Written there.',
+                  updatedAt: today,
+                ),
+              ],
+              {dateKey(daysAgo(2))},
             ),
-            DiaryEntry(
-              date: daysAgo(1),
-              text: 'Written there.',
-              updatedAt: today,
-            ),
-          ],
-          {dateKey(daysAgo(2))},
+          ),
         ),
       );
 

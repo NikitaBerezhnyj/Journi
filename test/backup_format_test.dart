@@ -5,7 +5,7 @@ import 'package:journi/features/backup/data/backup_format.dart';
 void main() {
   test('a backup reads back the entries and frozen days it was made from', () {
     final updated = DateTime(2026, 12, 1, 21, 30);
-    final json = diaryAsBackup(
+    final data = backupData(
       [
         DiaryEntry(
           id: 7,
@@ -17,7 +17,7 @@ void main() {
       {'2026-11-30'},
     );
 
-    final backup = parseBackup(json);
+    final backup = readBackup(journiBackup.decode(journiBackup.encode(data)));
 
     expect(backup.entries, hasLength(1));
     expect(backup.entries.single.date, DateTime(2026, 12, 1));
@@ -26,14 +26,17 @@ void main() {
     expect(backup.frozenDays, {'2026-11-30'});
   });
 
-  test('anything that is not a Journi backup is refused', () {
-    for (final input in [
-      'Tuesday, December 1, 2026\n\nFirst day.',
-      '{"entries": []}',
-      '{"format": "journi-backup", "version": 2, "entries": []}',
-      '{"format": "journi-backup", "version": 1, "entries": [{"date": 3}]}',
+  test('data of another shape is refused', () {
+    for (final data in <Map<String, dynamic>>[
+      {},
+      {
+        'entries': [
+          {'date': 3},
+        ],
+        'frozenDays': <String>[],
+      },
     ]) {
-      expect(() => parseBackup(input), throwsFormatException, reason: input);
+      expect(() => readBackup(data), throwsFormatException, reason: '$data');
     }
   });
 
