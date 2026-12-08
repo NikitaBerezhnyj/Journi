@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:kolo_app/kolo_app.dart';
 import 'package:journi/l10n/app_localizations.dart';
-import 'package:journi/widgets/lock/pin_pad.dart';
+import 'package:journi/features/lock/widgets/pin_pad.dart';
 
 /// Asks for a new PIN twice and pops with it once both entries match.
 class PinSetupScreen extends StatefulWidget {

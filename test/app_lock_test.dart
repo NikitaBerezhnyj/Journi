@@ -2,8 +2,8 @@ import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:journi/providers/lock_provider.dart';
-import 'package:journi/services/app_lock.dart';
+import 'package:journi/features/lock/providers/lock_provider.dart';
+import 'package:journi/features/lock/data/app_lock.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {

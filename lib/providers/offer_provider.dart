@@ -2,7 +2,7 @@ import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:journi/services/notification_service.dart';
 import 'package:journi/features/diary/providers/diary_provider.dart';
-import 'package:journi/providers/lock_provider.dart';
+import 'package:journi/features/lock/providers/lock_provider.dart';
 import 'package:journi/providers/reminder_provider.dart';
 import 'package:journi/core/time/time_service_provider.dart';
 

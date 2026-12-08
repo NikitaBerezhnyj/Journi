@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:journi/l10n/app_localizations.dart';
-import 'package:journi/providers/lock_provider.dart';
+import 'package:journi/features/lock/providers/lock_provider.dart';
 import 'package:journi/providers/offer_provider.dart';
 import 'package:journi/providers/reminder_provider.dart';
-import 'package:journi/screens/pin_setup_screen.dart';
+import 'package:journi/features/lock/screens/pin_setup_screen.dart';
 import 'package:journi/features/diary/data/diary_service.dart';
 import 'package:journi/services/export_service.dart';
 import 'package:journi/features/streak/data/freeze_service.dart';

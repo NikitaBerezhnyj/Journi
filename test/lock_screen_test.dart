@@ -4,9 +4,9 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journi/l10n/app_localizations.dart';
 import 'package:journi/main.dart';
-import 'package:journi/screens/lock_screen.dart';
-import 'package:journi/screens/pin_setup_screen.dart';
-import 'package:journi/widgets/lock/pin_pad.dart';
+import 'package:journi/features/lock/screens/lock_screen.dart';
+import 'package:journi/features/lock/screens/pin_setup_screen.dart';
+import 'package:journi/features/lock/widgets/pin_pad.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
