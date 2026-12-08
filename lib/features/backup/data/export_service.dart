@@ -1,7 +1,7 @@
 import 'dart:convert';
 
 import 'package:intl/intl.dart';
-import 'package:kolo_share/kolo_share.dart';
+import 'package:kolo_backup/kolo_backup.dart';
 import 'package:journi/features/diary/domain/diary_entry.dart';
 import 'package:journi/features/backup/data/backup_format.dart';
 
