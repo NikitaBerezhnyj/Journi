@@ -1,3 +1,4 @@
+import 'package:journi/core/db/app_database.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journi/features/streak/data/freeze_service.dart';
 import 'package:journi/core/utils/date_utils.dart';
@@ -18,7 +19,10 @@ void main() {
   late FreezeService service;
   setUp(() async {
     SharedPreferences.setMockInitialValues({});
-    service = FreezeService(await SharedPreferences.getInstance());
+    service = FreezeService(
+      await SharedPreferences.getInstance(),
+      openAppDatabase(),
+    );
   });
 
   Future<bool> apply(List<int> writtenAgo) => service.applyFreezeIfNeeded(

@@ -1,15 +1,12 @@
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:journi/features/diary/domain/diary_entry.dart';
 import 'package:journi/features/backup/data/backup_format.dart';
 import 'package:journi/core/utils/date_utils.dart';
-import 'package:journi/core/db/database_service.dart';
 
-class DiaryService {
-  static final DiaryService instance = DiaryService._();
-  DiaryService._();
+class DiaryRepository {
+  DiaryRepository(this._db);
 
-  Future<Database> get _db => DatabaseService.instance.database;
+  final Future<Database> _db;
 
   Future<DiaryEntry?> getEntryByDate(DateTime date) async {
     final db = await _db;
@@ -76,7 +73,3 @@ class DiaryService {
     await db.delete('diary_entries', where: 'id = ?', whereArgs: [id]);
   }
 }
-
-final diaryServiceProvider = Provider<DiaryService>((ref) {
-  return DiaryService.instance;
-});

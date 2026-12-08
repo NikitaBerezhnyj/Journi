@@ -1,14 +1,12 @@
-import 'package:kolo_app/kolo_app.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
-import 'package:journi/core/db/database_service.dart';
 import 'package:journi/core/utils/date_utils.dart';
 
 class FreezeService {
-  FreezeService(this._prefs);
+  FreezeService(this._prefs, this._database);
 
   final SharedPreferences _prefs;
+  final Future<Database> _database;
 
   static const int maxFreezes = 2;
   static const int daysToRestore = 3;
@@ -23,7 +21,7 @@ class FreezeService {
       _prefs.getInt(_keyDaysWrittenAfterFreeze) ?? 0;
 
   Future<Set<String>> getFreezeUsedDates() async {
-    final db = await DatabaseService.instance.database;
+    final db = await _database;
     final rows = await db.query('freeze_days');
     return rows.map((r) => r['date'] as String).toSet();
   }
@@ -32,7 +30,7 @@ class FreezeService {
     required DateTime today,
     required Map<String, bool> diaryMap,
   }) async {
-    final db = await DatabaseService.instance.database;
+    final db = await _database;
     final usedDates = await getFreezeUsedDates();
     final available = getFreezesAvailable();
 
@@ -92,7 +90,3 @@ class FreezeService {
     _prefs.setInt(_keyDaysWrittenAfterFreeze, 0);
   }
 }
-
-final freezeServiceProvider = Provider<FreezeService>((ref) {
-  return FreezeService(ref.read(sharedPrefsProvider));
-});

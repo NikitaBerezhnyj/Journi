@@ -7,7 +7,6 @@ import 'package:journi/features/diary/providers/diary_provider.dart';
 import 'package:journi/features/streak/providers/freeze_provider.dart';
 import 'package:journi/core/time/time_service_provider.dart';
 import 'package:journi/features/backup/data/backup_format.dart';
-import 'package:journi/features/diary/data/diary_service.dart';
 import 'package:journi/core/utils/date_utils.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -45,15 +44,15 @@ void main() {
 
   Future<void> seed(Map<int, String> textByDaysAgo) async {
     for (final MapEntry(key: n, value: text) in textByDaysAgo.entries) {
-      await DiaryService.instance.upsertEntry(
+      await diaryRepository().upsertEntry(
         DiaryEntry(date: daysAgo(n), text: text, updatedAt: today),
       );
     }
   }
 
-  group('DiaryService', () {
+  group('DiaryRepository', () {
     test('stores, finds, lists newest first and deletes entries', () async {
-      final service = DiaryService.instance;
+      final service = diaryRepository();
       final first = await service.upsertEntry(
         DiaryEntry(date: daysAgo(1), text: 'Rain all day', updatedAt: today),
       );
@@ -74,7 +73,7 @@ void main() {
     });
 
     test('one entry per day: saving the same date again replaces it', () async {
-      final service = DiaryService.instance;
+      final service = diaryRepository();
       final saved = await service.upsertEntry(
         DiaryEntry(date: today, text: 'Draft', updatedAt: today),
       );
@@ -93,7 +92,7 @@ void main() {
       await write(today, 'First page');
 
       expect(
-        (await DiaryService.instance.getEntryByDate(today))!.text,
+        (await diaryRepository().getEntryByDate(today))!.text,
         'First page',
       );
       expect(prefs.getInt('last_entry_saved_at'), isNotNull);
@@ -103,7 +102,7 @@ void main() {
       await write(today, 'First page');
       await write(today, 'First page, edited');
 
-      final all = await DiaryService.instance.getAllEntries();
+      final all = await diaryRepository().getAllEntries();
       expect(all.single.text, 'First page, edited');
     });
 
@@ -111,7 +110,7 @@ void main() {
       await write(today, 'Oops');
       await write(today, '   ');
 
-      expect(await DiaryService.instance.getAllEntries(), isEmpty);
+      expect(await diaryRepository().getAllEntries(), isEmpty);
       expect(container.read(diaryEntryNotifierProvider(today)).value, isNull);
     });
 
@@ -145,11 +144,11 @@ void main() {
         ),
       );
 
-      expect(await DiaryService.instance.importBackup(backup), 2);
-      expect(await DiaryService.instance.importBackup(backup), 0);
+      expect(await diaryRepository().importBackup(backup), 2);
+      expect(await diaryRepository().importBackup(backup), 0);
 
       final texts = {
-        for (final e in await DiaryService.instance.getAllEntries())
+        for (final e in await diaryRepository().getAllEntries())
           dateKey(e.date): e.text,
       };
       expect(texts, {

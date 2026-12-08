@@ -1,3 +1,4 @@
+import 'package:journi/features/diary/providers/diary_repository_provider.dart';
 import 'dart:convert';
 
 import 'package:file_picker/file_picker.dart';
@@ -10,9 +11,8 @@ import 'package:journi/features/streak/providers/freeze_provider.dart';
 import 'package:journi/features/lock/providers/lock_provider.dart';
 import 'package:journi/features/reminders/providers/reminder_provider.dart';
 import 'package:journi/features/backup/data/backup_format.dart';
-import 'package:journi/features/diary/data/diary_service.dart';
 import 'package:journi/features/backup/data/export_service.dart';
-import 'package:journi/features/streak/data/freeze_service.dart';
+import 'package:journi/features/streak/providers/freeze_service_provider.dart';
 import 'package:journi/features/lock/screens/pin_setup_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
@@ -141,7 +141,7 @@ class _DiaryCard extends ConsumerWidget {
     void say(String text) =>
         messenger.showSnackBar(SnackBar(content: Text(text)));
     try {
-      final entries = await ref.read(diaryServiceProvider).getAllEntries();
+      final entries = await ref.read(diaryRepositoryProvider).getAllEntries();
       if (entries.isEmpty) return say(t.exportEmpty);
       if (!context.mounted) return;
       final format = await _ExportFormatSheet.show(context);
@@ -167,7 +167,7 @@ class _DiaryCard extends ConsumerWidget {
       if (picked == null) return;
       final bytes = await picked.readAsBytes();
       final added = await ref
-          .read(diaryServiceProvider)
+          .read(diaryRepositoryProvider)
           .importBackup(parseBackup(utf8.decode(bytes)));
       ref.invalidate(allEntriesProvider);
       ref.invalidate(freezeProvider);

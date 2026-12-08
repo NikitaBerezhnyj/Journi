@@ -1,8 +1,8 @@
+import 'package:journi/features/diary/providers/diary_repository_provider.dart';
 import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:journi/features/streak/providers/freeze_provider.dart';
 import 'package:journi/core/time/time_service_provider.dart';
-import 'package:journi/features/diary/data/diary_service.dart';
 import 'package:journi/features/streak/domain/streak_utils.dart';
 import 'package:journi/features/diary/domain/diary_entry.dart';
 import 'package:journi/features/reminders/data/notification_service.dart';
@@ -10,7 +10,7 @@ import 'package:journi/features/streak/domain/streak_day.dart';
 import 'package:journi/features/streak/domain/streak_state.dart';
 
 final allEntriesProvider = FutureProvider<List<DiaryEntry>>((ref) {
-  return ref.read(diaryServiceProvider).getAllEntries();
+  return ref.read(diaryRepositoryProvider).getAllEntries();
 });
 
 final streakDaysMapProvider = Provider<AsyncValue<Map<String, StreakDay>>>((
@@ -78,7 +78,7 @@ class DiaryEntryNotifier extends AsyncNotifier<DiaryEntry?> {
 
   @override
   Future<DiaryEntry?> build() async {
-    return ref.read(diaryServiceProvider).getEntryByDate(date);
+    return ref.read(diaryRepositoryProvider).getEntryByDate(date);
   }
 
   Future<void> save(String text) async {
@@ -87,7 +87,7 @@ class DiaryEntryNotifier extends AsyncNotifier<DiaryEntry?> {
 
     if (trimmed.isEmpty) {
       if (current?.id != null) {
-        await ref.read(diaryServiceProvider).deleteEntry(current!.id!);
+        await ref.read(diaryRepositoryProvider).deleteEntry(current!.id!);
       }
       state = const AsyncData(null);
       return;
@@ -103,7 +103,7 @@ class DiaryEntryNotifier extends AsyncNotifier<DiaryEntry?> {
       updatedAt: now,
     );
 
-    final saved = await ref.read(diaryServiceProvider).upsertEntry(entry);
+    final saved = await ref.read(diaryRepositoryProvider).upsertEntry(entry);
     state = AsyncData(saved);
 
     if (isNew) {

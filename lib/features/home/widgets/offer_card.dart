@@ -1,3 +1,4 @@
+import 'package:journi/features/diary/providers/diary_repository_provider.dart';
 import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,9 +7,8 @@ import 'package:journi/features/lock/providers/lock_provider.dart';
 import 'package:journi/features/home/providers/offer_provider.dart';
 import 'package:journi/features/reminders/providers/reminder_provider.dart';
 import 'package:journi/features/lock/screens/pin_setup_screen.dart';
-import 'package:journi/features/diary/data/diary_service.dart';
 import 'package:journi/features/backup/data/export_service.dart';
-import 'package:journi/features/streak/data/freeze_service.dart';
+import 'package:journi/features/streak/providers/freeze_service_provider.dart';
 
 /// One [Offer] under home's chart. Doing it or declining it answers it for
 /// good; leaving it alone keeps it there.
@@ -80,7 +80,7 @@ class _OfferCardState extends ConsumerState<OfferCard> {
     try {
       await shareDiary(
         ExportFormat.backup,
-        entries: await ref.read(diaryServiceProvider).getAllEntries(),
+        entries: await ref.read(diaryRepositoryProvider).getAllEntries(),
         frozenDays: await ref.read(freezeServiceProvider).getFreezeUsedDates(),
         locale: t.localeName,
       );
