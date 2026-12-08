@@ -1,13 +1,13 @@
 import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:journi/providers/freeze_provider.dart';
+import 'package:journi/features/streak/providers/freeze_provider.dart';
 import 'package:journi/core/time/time_service_provider.dart';
 import 'package:journi/features/diary/data/diary_service.dart';
-import 'package:journi/utils/streak_utils.dart';
+import 'package:journi/features/streak/domain/streak_utils.dart';
 import 'package:journi/features/diary/domain/diary_entry.dart';
 import 'package:journi/services/notification_service.dart';
-import 'package:journi/types/streak_day.dart';
-import 'package:journi/types/streak_state.dart';
+import 'package:journi/features/streak/domain/streak_day.dart';
+import 'package:journi/features/streak/domain/streak_state.dart';
 
 final allEntriesProvider = FutureProvider<List<DiaryEntry>>((ref) {
   return ref.read(diaryServiceProvider).getAllEntries();

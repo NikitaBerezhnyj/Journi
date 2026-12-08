@@ -7,7 +7,7 @@ import 'package:journi/features/diary/providers/diary_provider.dart';
 import 'package:journi/providers/offer_provider.dart';
 import 'package:journi/providers/reminder_provider.dart';
 import 'package:journi/core/time/time_service_provider.dart';
-import 'package:journi/types/streak_day.dart';
+import 'package:journi/features/streak/domain/streak_day.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 const _channel = MethodChannel('dexterous.com/flutter/local_notifications');

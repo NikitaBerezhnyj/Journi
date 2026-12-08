@@ -9,7 +9,7 @@ import 'package:journi/providers/lock_provider.dart';
 import 'package:journi/screens/home_screen.dart';
 import 'package:journi/screens/lock_screen.dart';
 import 'package:journi/services/notification_service.dart';
-import 'package:journi/theme/ice_colors.dart';
+import 'package:journi/features/streak/widgets/ice_colors.dart';
 import 'package:kolo_app/kolo_app.dart';
 
 import 'package:journi/firebase_options.dart';

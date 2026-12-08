@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:journi/types/streak_day.dart';
-import 'package:journi/utils/week_plan.dart';
+import 'package:journi/features/streak/domain/streak_day.dart';
+import 'package:journi/features/streak/domain/week_plan.dart';
 
 // A Thursday.
 final today = DateTime(2026, 12, 3);

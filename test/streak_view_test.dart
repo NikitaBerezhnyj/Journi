@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journi/l10n/app_localizations.dart';
 import 'package:journi/main.dart';
-import 'package:journi/theme/ice_colors.dart';
+import 'package:journi/features/streak/widgets/ice_colors.dart';
 import 'package:kolo_app/kolo_app.dart';
-import 'package:journi/types/streak_day.dart';
-import 'package:journi/types/streak_state.dart';
-import 'package:journi/widgets/diary/day_view.dart';
-import 'package:journi/widgets/diary/streak_view.dart';
+import 'package:journi/features/streak/domain/streak_day.dart';
+import 'package:journi/features/streak/domain/streak_state.dart';
+import 'package:journi/features/streak/widgets/day_view.dart';
+import 'package:journi/features/streak/widgets/streak_view.dart';
 
 void main() {
   final today = DateTime(2026, 12, 3);

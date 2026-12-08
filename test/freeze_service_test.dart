@@ -1,5 +1,5 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:journi/services/freeze_service.dart';
+import 'package:journi/features/streak/data/freeze_service.dart';
 import 'package:journi/core/utils/date_utils.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

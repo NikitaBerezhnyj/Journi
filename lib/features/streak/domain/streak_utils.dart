@@ -1,6 +1,6 @@
-import 'package:journi/types/streak_day.dart';
-import 'package:journi/types/streak_state.dart';
-import 'package:journi/services/freeze_service.dart';
+import 'package:journi/features/streak/domain/streak_day.dart';
+import 'package:journi/features/streak/domain/streak_state.dart';
+import 'package:journi/features/streak/data/freeze_service.dart';
 import 'package:journi/core/utils/date_utils.dart';
 
 StreakState computeStreakState({

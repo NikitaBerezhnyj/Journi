@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:journi/l10n/app_localizations.dart';
-import 'package:journi/types/streak_day.dart';
+import 'package:journi/features/streak/domain/streak_day.dart';
 import 'package:journi/core/utils/date_utils.dart';
-import 'package:journi/widgets/diary/day_view.dart';
+import 'package:journi/features/streak/widgets/day_view.dart';
 
 class MonthView extends StatelessWidget {
   final DateTime month;

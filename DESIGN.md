@@ -8,7 +8,7 @@ Seed `#5C6BC0` (`JourniApp.seed`).
 
 ## Domain colors
 
-- **Freeze:** `IceColors` (`lib/theme/ice_colors.dart`). A frozen day is the same pale disc in both themes; ice drawn on the surface has its own light and dark ink.
+- **Freeze:** `IceColors` (`lib/features/streak/widgets/ice_colors.dart`). A frozen day is the same pale disc in both themes; ice drawn on the surface has its own light and dark ink.
 
 ## Own components
 

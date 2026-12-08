@@ -1,8 +1,8 @@
 import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 
-import 'package:journi/types/streak_day.dart';
-import 'package:journi/widgets/diary/month_view.dart';
+import 'package:journi/features/streak/domain/streak_day.dart';
+import 'package:journi/features/streak/widgets/month_view.dart';
 
 class CalendarView extends StatelessWidget {
   final Map<String, StreakDay> days;

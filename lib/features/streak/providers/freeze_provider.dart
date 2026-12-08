@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:journi/core/analytics/analytics_service.dart';
-import 'package:journi/services/freeze_service.dart';
+import 'package:journi/features/streak/data/freeze_service.dart';
 
 class FreezeState {
   final int freezesAvailable;

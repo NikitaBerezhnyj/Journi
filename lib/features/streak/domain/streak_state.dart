@@ -1,4 +1,4 @@
-import 'package:journi/types/streak_day.dart';
+import 'package:journi/features/streak/domain/streak_day.dart';
 
 class StreakState {
   final int streakCount;
