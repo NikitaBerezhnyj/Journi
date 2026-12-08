@@ -187,7 +187,7 @@ class _DiaryEntryScreenState extends ConsumerState<DiaryEntryScreen> {
     final cs = theme.colorScheme;
 
     final entryAsync = ref.watch(diaryEntryNotifierProvider(widget.date));
-    final side = 16 + koloGutter(MediaQuery.sizeOf(context).width);
+    final side = koloSidePadding(MediaQuery.sizeOf(context).width);
     final loadFailed =
         !_initialized && entryAsync.hasError && !entryAsync.isLoading;
 

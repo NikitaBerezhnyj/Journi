@@ -22,6 +22,9 @@ class SearchScreen extends ConsumerStatefulWidget {
   ConsumerState<SearchScreen> createState() => _SearchScreenState();
 }
 
+Widget _hint(String text) =>
+    KoloEmptyState(icon: Icons.search_rounded, title: text);
+
 class _SearchScreenState extends ConsumerState<SearchScreen> {
   final _controller = TextEditingController();
 
@@ -48,9 +51,8 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
     final query = _controller.text;
 
     return Scaffold(
-      appBar: AppBar(
-        titleSpacing: 0,
-        title: TextField(
+      appBar: KoloAppBar(
+        content: TextField(
           controller: _controller,
           autofocus: true,
           textInputAction: TextInputAction.search,
@@ -73,18 +75,17 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
             ),
         ],
       ),
-      body: entries.when(
-        loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) => KoloErrorState(
-          message: t.loadDiaryError,
-          onRetry: () => ref.invalidate(allEntriesProvider),
-        ),
+      body: KoloAsyncView(
+        value: entries,
+        loading: const KoloListSkeleton(),
+        errorMessage: t.loadDiaryError,
+        onRetry: () => ref.invalidate(allEntriesProvider),
         data: (all) {
-          if (all.isEmpty) return _Message(t.searchNothingYet);
-          if (query.trim().isEmpty) return _Message(t.searchStart);
+          if (all.isEmpty) return _hint(t.searchNothingYet);
+          if (query.trim().isEmpty) return _hint(t.searchStart);
           final hits = searchEntries(all, query);
-          final side = 16 + koloGutter(MediaQuery.sizeOf(context).width);
-          if (hits.isEmpty) return _Message(t.searchNoResults(query.trim()));
+          final side = koloSidePadding(MediaQuery.sizeOf(context).width);
+          if (hits.isEmpty) return _hint(t.searchNoResults(query.trim()));
           return ListView.separated(
             padding: EdgeInsets.fromLTRB(
               side,
@@ -153,36 +154,6 @@ class _HitTile extends StatelessWidget {
               ),
             ],
           ),
-        ),
-      ),
-    );
-  }
-}
-
-class _Message extends StatelessWidget {
-  final String text;
-
-  const _Message(this.text);
-
-  @override
-  Widget build(BuildContext context) {
-    final theme = Theme.of(context);
-    return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(KoloSpace.xl),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const ExcludeSemantics(child: KoloMark(Icons.search_rounded)),
-            const SizedBox(height: KoloSpace.lg),
-            Text(
-              text,
-              textAlign: TextAlign.center,
-              style: theme.textTheme.bodyLarge?.copyWith(
-                color: theme.colorScheme.onSurfaceVariant,
-              ),
-            ),
-          ],
         ),
       ),
     );
