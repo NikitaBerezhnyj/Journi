@@ -1,5 +1,6 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
+import 'package:kolo_app/kolo_app.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
@@ -106,7 +107,7 @@ class NotificationService {
 
     if (!enabled) return;
 
-    final locale = prefs.getString('locale') ?? 'uk';
+    final locale = koloLanguageCode(prefs);
 
     await _scheduleAll(
       savedAt: savedAt,
