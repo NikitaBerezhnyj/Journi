@@ -5,7 +5,7 @@ import 'package:journi/core/time/time_service_provider.dart';
 import 'package:journi/features/diary/data/diary_service.dart';
 import 'package:journi/features/streak/domain/streak_utils.dart';
 import 'package:journi/features/diary/domain/diary_entry.dart';
-import 'package:journi/services/notification_service.dart';
+import 'package:journi/features/reminders/data/notification_service.dart';
 import 'package:journi/features/streak/domain/streak_day.dart';
 import 'package:journi/features/streak/domain/streak_state.dart';
 

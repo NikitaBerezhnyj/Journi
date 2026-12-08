@@ -8,7 +8,7 @@ import 'package:journi/l10n/app_localizations.dart';
 import 'package:journi/features/diary/providers/diary_provider.dart';
 import 'package:journi/features/streak/providers/freeze_provider.dart';
 import 'package:journi/features/lock/providers/lock_provider.dart';
-import 'package:journi/providers/reminder_provider.dart';
+import 'package:journi/features/reminders/providers/reminder_provider.dart';
 import 'package:journi/services/backup_format.dart';
 import 'package:journi/features/diary/data/diary_service.dart';
 import 'package:journi/services/export_service.dart';

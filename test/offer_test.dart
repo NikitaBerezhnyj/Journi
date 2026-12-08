@@ -5,7 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journi/features/diary/providers/diary_provider.dart';
 import 'package:journi/providers/offer_provider.dart';
-import 'package:journi/providers/reminder_provider.dart';
+import 'package:journi/features/reminders/providers/reminder_provider.dart';
 import 'package:journi/core/time/time_service_provider.dart';
 import 'package:journi/features/streak/domain/streak_day.dart';
 import 'package:shared_preferences/shared_preferences.dart';

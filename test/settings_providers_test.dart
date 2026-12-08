@@ -2,8 +2,8 @@ import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:journi/constants/notification_strings.dart';
-import 'package:journi/providers/reminder_provider.dart';
+import 'package:journi/features/reminders/data/notification_strings.dart';
+import 'package:journi/features/reminders/providers/reminder_provider.dart';
 import 'package:journi/features/diary/domain/diary_utils.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

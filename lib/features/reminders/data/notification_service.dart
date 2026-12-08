@@ -3,7 +3,7 @@ import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
-import 'package:journi/constants/notification_strings.dart';
+import 'package:journi/features/reminders/data/notification_strings.dart';
 import 'package:journi/core/analytics/analytics_service.dart';
 
 class NotificationService {
