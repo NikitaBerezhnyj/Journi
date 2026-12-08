@@ -280,9 +280,9 @@ class _DiaryCard extends ConsumerWidget {
     void say(String text) =>
         messenger.showSnackBar(SnackBar(content: Text(text)));
     try {
-      final picked = await FilePicker.pickFiles(withData: true);
-      final bytes = picked?.files.single.bytes;
-      if (bytes == null) return;
+      final picked = await FilePicker.pickFile();
+      if (picked == null) return;
+      final bytes = await picked.readAsBytes();
       final added = await ref
           .read(diaryServiceProvider)
           .importBackup(parseBackup(utf8.decode(bytes)));
