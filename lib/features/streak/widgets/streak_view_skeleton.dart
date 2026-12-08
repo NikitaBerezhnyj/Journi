@@ -7,7 +7,12 @@ class StreakViewSkeleton extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+      padding: const EdgeInsets.fromLTRB(
+        KoloSpace.md,
+        KoloSpace.sm,
+        KoloSpace.md,
+        KoloSpace.sm,
+      ),
       child: Column(
         children: [
           const KoloSkeleton(
@@ -30,7 +35,12 @@ class StreakViewSkeleton extends StatelessWidget {
           const SizedBox(height: 20),
           Card(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 16, 8, 16),
+              padding: const EdgeInsets.fromLTRB(
+                KoloSpace.sm,
+                KoloSpace.md,
+                KoloSpace.sm,
+                KoloSpace.md,
+              ),
               child: Column(
                 children: [
                   Row(

@@ -1,3 +1,4 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
@@ -148,7 +149,7 @@ class DayView extends StatelessWidget {
         child: DecoratedBox(
           decoration: BoxDecoration(shape: BoxShape.circle, color: fill),
           child: Padding(
-            padding: const EdgeInsets.all(4),
+            padding: const EdgeInsets.all(KoloSpace.xs),
             child: FittedBox(
               fit: BoxFit.scaleDown,
               child: Text(

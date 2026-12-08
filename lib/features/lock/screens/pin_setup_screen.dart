@@ -23,7 +23,7 @@ class _PinSetupScreenState extends State<PinSetupScreen> {
       appBar: KoloAppBar(title: t.appLock),
       body: Center(
         child: SingleChildScrollView(
-          padding: const EdgeInsets.all(24),
+          padding: const EdgeInsets.all(KoloSpace.lg),
           child: PinPad(
             title: _first == null ? t.lockCreatePin : t.lockRepeatPin,
             message: _mismatch

@@ -57,11 +57,11 @@ class _LockScreenState extends ConsumerState<LockScreen> {
       child: SafeArea(
         child: Center(
           child: SingleChildScrollView(
-            padding: const EdgeInsets.all(24),
+            padding: const EdgeInsets.all(KoloSpace.lg),
             child: Column(
               children: [
                 const KoloMark(JourniApp.icon, filled: true),
-                const SizedBox(height: 32),
+                const SizedBox(height: KoloSpace.xl),
                 PinPad(
                   title: t.lockEnterPin,
                   message: _wrong ? t.lockWrongPin : null,

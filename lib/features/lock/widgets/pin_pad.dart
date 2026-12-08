@@ -92,7 +92,7 @@ class _PinPadState extends State<PinPad> {
           textAlign: TextAlign.center,
           style: theme.textTheme.headlineSmall,
         ),
-        const SizedBox(height: 8),
+        const SizedBox(height: KoloSpace.sm),
         ConstrainedBox(
           constraints: const BoxConstraints(minHeight: 40),
           child: Text(
@@ -103,7 +103,7 @@ class _PinPadState extends State<PinPad> {
             ),
           ),
         ),
-        const SizedBox(height: 16),
+        const SizedBox(height: KoloSpace.md),
         Semantics(
           label: '${_pin.length} / $pinLength',
           child: Row(
@@ -193,7 +193,7 @@ class _Key extends StatelessWidget {
       label: label,
       excludeSemantics: true,
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 4),
+        padding: const EdgeInsets.symmetric(vertical: KoloSpace.xs),
         child: InkWell(
           onTap: onTap,
           customBorder: const CircleBorder(),

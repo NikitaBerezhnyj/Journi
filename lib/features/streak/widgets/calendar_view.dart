@@ -32,7 +32,7 @@ class CalendarView extends StatelessWidget {
       builder: (context, box) {
         final gutter = koloGutter(box.maxWidth);
         return ListView.builder(
-          padding: EdgeInsets.fromLTRB(gutter, 0, gutter, 24),
+          padding: EdgeInsets.fromLTRB(gutter, 0, gutter, KoloSpace.lg),
           itemCount: months.length + 1,
           itemBuilder: (context, index) {
             if (index == 0) return header;

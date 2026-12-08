@@ -162,7 +162,7 @@ class _OfferCardState extends ConsumerState<OfferCard> {
                 alignment: MainAxisAlignment.end,
                 overflowAlignment: OverflowBarAlignment.end,
                 overflowDirection: VerticalDirection.up,
-                spacing: 8,
+                spacing: KoloSpace.sm,
                 children: [
                   TextButton(onPressed: _decline, child: Text(t.offerDecline)),
                   FilledButton.tonal(onPressed: onAccept, child: Text(accept)),

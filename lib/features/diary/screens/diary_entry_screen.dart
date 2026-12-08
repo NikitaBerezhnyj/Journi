@@ -215,7 +215,12 @@ class _DiaryEntryScreenState extends ConsumerState<DiaryEntryScreen> {
                       ref.invalidate(diaryEntryNotifierProvider(widget.date)),
                 )
               : Padding(
-                  padding: EdgeInsets.fromLTRB(side, 8, side, 16),
+                  padding: EdgeInsets.fromLTRB(
+                    side,
+                    KoloSpace.sm,
+                    side,
+                    KoloSpace.md,
+                  ),
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [

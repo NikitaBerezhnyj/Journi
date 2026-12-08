@@ -1,3 +1,4 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 import 'package:journi/l10n/app_localizations.dart';
 import 'package:journi/features/streak/domain/streak_day.dart';
@@ -48,12 +49,17 @@ class MonthView extends StatelessWidget {
     });
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+      padding: const EdgeInsets.fromLTRB(
+        KoloSpace.md,
+        KoloSpace.md,
+        KoloSpace.md,
+        KoloSpace.sm,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.only(bottom: 12, top: 4),
+            padding: const EdgeInsets.only(bottom: 12, top: KoloSpace.xs),
             child: Text(
               formatMonth(month, t),
               style: theme.textTheme.titleMedium?.copyWith(
@@ -80,7 +86,7 @@ class MonthView extends StatelessWidget {
               );
             }).toList(),
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: KoloSpace.sm),
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),

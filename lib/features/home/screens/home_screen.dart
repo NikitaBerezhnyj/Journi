@@ -159,7 +159,12 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ? const SizedBox(width: double.infinity)
                     : Padding(
                         key: ValueKey(offer),
-                        padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+                        padding: const EdgeInsets.fromLTRB(
+                          KoloSpace.md,
+                          0,
+                          KoloSpace.md,
+                          KoloSpace.sm,
+                        ),
                         child: OfferCard(offer: offer),
                       ),
               ),

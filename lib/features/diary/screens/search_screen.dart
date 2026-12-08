@@ -94,7 +94,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
               24 + MediaQuery.paddingOf(context).bottom,
             ),
             itemCount: hits.length,
-            separatorBuilder: (_, _) => const SizedBox(height: 8),
+            separatorBuilder: (_, _) => const SizedBox(height: KoloSpace.sm),
             itemBuilder: (context, i) =>
                 _HitTile(hit: hits[i], onTap: () => _open(hits[i].entry.date)),
           );
@@ -122,7 +122,7 @@ class _HitTile extends StatelessWidget {
       child: InkWell(
         onTap: onTap,
         child: Padding(
-          padding: const EdgeInsets.fromLTRB(20, 14, 20, 16),
+          padding: const EdgeInsets.fromLTRB(20, 14, 20, KoloSpace.md),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [

@@ -1,3 +1,4 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 
 import 'package:journi/l10n/app_localizations.dart';
@@ -39,7 +40,7 @@ class FreezeInfoBottomSheet extends StatelessWidget {
     final daysLeft = daysToRestore - daysWrittenAfterFreeze;
 
     return SingleChildScrollView(
-      padding: const EdgeInsets.fromLTRB(24, 0, 24, 40),
+      padding: const EdgeInsets.fromLTRB(KoloSpace.lg, 0, KoloSpace.lg, 40),
       child: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -53,7 +54,7 @@ class FreezeInfoBottomSheet extends StatelessWidget {
               ),
             ],
           ),
-          const SizedBox(height: 16),
+          const SizedBox(height: KoloSpace.md),
 
           _StatusRow(
             label: t.freezeAvailable,
@@ -61,7 +62,7 @@ class FreezeInfoBottomSheet extends StatelessWidget {
             cs: cs,
             theme: theme,
           ),
-          const SizedBox(height: 8),
+          const SizedBox(height: KoloSpace.sm),
 
           if (freezesAvailable < 2) ...[
             _StatusRow(
@@ -70,10 +71,10 @@ class FreezeInfoBottomSheet extends StatelessWidget {
               cs: cs,
               theme: theme,
             ),
-            const SizedBox(height: 8),
+            const SizedBox(height: KoloSpace.sm),
           ],
 
-          const SizedBox(height: 8),
+          const SizedBox(height: KoloSpace.sm),
           Divider(color: cs.outlineVariant.withValues(alpha: 0.4)),
           const SizedBox(height: 12),
 
@@ -124,7 +125,7 @@ class _StatusRow extends StatelessWidget {
       width: double.infinity,
       child: Wrap(
         alignment: WrapAlignment.spaceBetween,
-        spacing: 16,
+        spacing: KoloSpace.md,
         children: [
           Text(
             label,

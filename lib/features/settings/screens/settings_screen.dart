@@ -223,7 +223,7 @@ class _ExportFormatSheet extends StatelessWidget {
       String title,
       String hint,
     ) => ListTile(
-      contentPadding: const EdgeInsets.symmetric(horizontal: 24),
+      contentPadding: const EdgeInsets.symmetric(horizontal: KoloSpace.lg),
       leading: Icon(icon),
       title: Text(title),
       subtitle: Text(hint),
@@ -232,13 +232,18 @@ class _ExportFormatSheet extends StatelessWidget {
 
     return SafeArea(
       child: SingleChildScrollView(
-        padding: const EdgeInsets.only(bottom: 16),
+        padding: const EdgeInsets.only(bottom: KoloSpace.md),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Padding(
-              padding: const EdgeInsets.fromLTRB(24, 0, 24, 8),
+              padding: const EdgeInsets.fromLTRB(
+                KoloSpace.lg,
+                0,
+                KoloSpace.lg,
+                KoloSpace.sm,
+              ),
               child: Text(
                 t.exportFormatTitle,
                 style: theme.textTheme.titleLarge,

@@ -122,7 +122,12 @@ class _StreakViewState extends State<StreakView>
     );
 
     return Padding(
-      padding: const EdgeInsets.fromLTRB(16, 8, 16, 8),
+      padding: const EdgeInsets.fromLTRB(
+        KoloSpace.md,
+        KoloSpace.sm,
+        KoloSpace.md,
+        KoloSpace.sm,
+      ),
       child: Column(
         children: [
           MergeSemantics(
@@ -134,7 +139,7 @@ class _StreakViewState extends State<StreakView>
                   maxScaleFactor: 1.3,
                   child: _rollingCount(theme, shown.streakCount),
                 ),
-                const SizedBox(height: 4),
+                const SizedBox(height: KoloSpace.xs),
                 Text(
                   t.days_in_row(shown.streakCount),
                   style: theme.textTheme.titleMedium?.copyWith(
@@ -145,7 +150,7 @@ class _StreakViewState extends State<StreakView>
               ],
             ),
           ),
-          const SizedBox(height: 4),
+          const SizedBox(height: KoloSpace.xs),
           AnimatedSwitcher(
             duration: koloDuration(context, const Duration(milliseconds: 200)),
             child: Text(
@@ -160,7 +165,12 @@ class _StreakViewState extends State<StreakView>
           const SizedBox(height: 20),
           Card(
             child: Padding(
-              padding: const EdgeInsets.fromLTRB(8, 16, 8, 4),
+              padding: const EdgeInsets.fromLTRB(
+                KoloSpace.sm,
+                KoloSpace.md,
+                KoloSpace.sm,
+                KoloSpace.xs,
+              ),
               child: Column(
                 children: [
                   _WeekRow(
@@ -169,7 +179,11 @@ class _StreakViewState extends State<StreakView>
                     animateLanding: _todayLanded,
                     onDayTap: widget.onDayTap,
                   ),
-                  const Divider(height: 24, indent: 12, endIndent: 12),
+                  const Divider(
+                    height: KoloSpace.lg,
+                    indent: 12,
+                    endIndent: 12,
+                  ),
                   _FreezeRow(
                     freezesAvailable: state.freezesAvailable,
                     onTap: widget.onFreezeTap,
@@ -269,12 +283,15 @@ class _FreezeRow extends StatelessWidget {
             minHeight: kMinInteractiveDimension,
           ),
           child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            padding: const EdgeInsets.symmetric(
+              horizontal: 12,
+              vertical: KoloSpace.sm,
+            ),
             child: Wrap(
               alignment: WrapAlignment.center,
               crossAxisAlignment: WrapCrossAlignment.center,
-              spacing: 8,
-              runSpacing: 4,
+              spacing: KoloSpace.sm,
+              runSpacing: KoloSpace.xs,
               children: [
                 Row(
                   mainAxisSize: MainAxisSize.min,
