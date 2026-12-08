@@ -22,43 +22,22 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get monday => 'Понеділок';
-
-  @override
   String get mondayShort => 'Пн';
-
-  @override
-  String get tuesday => 'Вівторок';
 
   @override
   String get tuesdayShort => 'Вт';
 
   @override
-  String get wednesday => 'Середа';
-
-  @override
   String get wednesdayShort => 'Ср';
-
-  @override
-  String get thursday => 'Четвер';
 
   @override
   String get thursdayShort => 'Чт';
 
   @override
-  String get friday => 'П’ятниця';
-
-  @override
   String get fridayShort => 'Пт';
 
   @override
-  String get saturday => 'Субота';
-
-  @override
   String get saturdayShort => 'Сб';
-
-  @override
-  String get sunday => 'Неділя';
 
   @override
   String get sundayShort => 'Нд';
@@ -95,8 +74,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get freezeExplanation =>
-      'Якщо пропустиш день, заморозка збереже серію.';
+  String get freezeExplanation => 'Якщо пропустиш день, заморозка збереже серію.';
 
   @override
   String freezeRestoreExplanation(num days) {
@@ -112,8 +90,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get freezeBreakWarning =>
-      'Якщо заморозок не лишилось і ти пропустиш день, серія почнеться з нуля.';
+  String get freezeBreakWarning => 'Якщо заморозок не лишилось і ти пропустиш день, серія почнеться з нуля.';
 
   @override
   String get prompt_1 => 'Як минув твій день?';
@@ -232,8 +209,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get notSaved => 'Не збережено';
 
   @override
-  String get exitSaveError =>
-      'Не вдалося зберегти запис. Натисни «Назад» ще раз, щоб вийти без збереження.';
+  String get exitSaveError => 'Не вдалося зберегти запис. Натисни «Назад» ще раз, щоб вийти без збереження.';
 
   @override
   String get writeToday => 'Написати сьогодні';
@@ -257,15 +233,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get reminderDaily => 'Щоденне нагадування';
 
   @override
-  String get reminderDailyHint =>
-      'Нагадаю в цей час, якщо сьогодні ще немає запису';
+  String get reminderDailyHint => 'Нагадаю в цей час, якщо сьогодні ще немає запису';
 
   @override
   String get reminderTime => 'Час';
 
   @override
-  String get notificationsBlocked =>
-      'Сповіщення для Journi вимкнені. Увімкни їх у налаштуваннях телефона.';
+  String get notificationsBlocked => 'Сповіщення для Journi вимкнені. Увімкни їх у налаштуваннях телефона.';
 
   @override
   String get yourDiaryLabel => 'Твій щоденник';
@@ -289,15 +263,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get exportBackup => 'Резервна копія Journi (.json)';
 
   @override
-  String get exportBackupHint =>
-      'Усі записи й заморожені дні, щоб імпортувати назад';
+  String get exportBackupHint => 'Усі записи й заморожені дні, щоб імпортувати назад';
 
   @override
   String get exportMarkdown => 'Markdown (.md)';
 
   @override
-  String get exportMarkdownHint =>
-      'Для Obsidian та інших застосунків для нотаток';
+  String get exportMarkdownHint => 'Для Obsidian та інших застосунків для нотаток';
 
   @override
   String get exportText => 'Простий текст (.txt)';
@@ -326,8 +298,7 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get importInvalid =>
-      'Це не резервна копія Journi. Обери файл .json, експортований із Journi.';
+  String get importInvalid => 'Це не резервна копія Journi. Обери файл .json, експортований із Journi.';
 
   @override
   String get importFailed => 'Не вдалося імпортувати файл';
@@ -363,8 +334,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get lockPinMismatch => 'PIN-коди не збігаються. Почни спочатку.';
 
   @override
-  String get lockForgetWarning =>
-      'Забутий PIN-код не можна скинути, тож обери такий, який запам’ятаєш.';
+  String get lockForgetWarning => 'Забутий PIN-код не можна скинути, тож обери такий, який запам’ятаєш.';
 
   @override
   String get lockBiometricReason => 'Розблокуй Journi';
@@ -379,12 +349,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get searchHint => 'Шукати в записах';
 
   @override
-  String get searchStart =>
-      'Введи слово, щоб знайти записи, де воно згадується.';
+  String get searchStart => 'Введи слово, щоб знайти записи, де воно згадується.';
 
   @override
-  String get searchNothingYet =>
-      'Поки що нема чого шукати. Напиши перший запис, і він з’явиться тут.';
+  String get searchNothingYet => 'Поки що нема чого шукати. Напиши перший запис, і він з’явиться тут.';
 
   @override
   String searchNoResults(String query) {
@@ -395,8 +363,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get reminderOfferTitle => 'Нагадати завтра?';
 
   @override
-  String get reminderOfferBody =>
-      'Journi нагадує лише в дні, коли запису ще немає.';
+  String get reminderOfferBody => 'Journi нагадує лише в дні, коли запису ще немає.';
 
   @override
   String get reminderOfferAccept => 'Нагадувати';
@@ -416,8 +383,7 @@ class AppLocalizationsUk extends AppLocalizations {
   String get lockOfferTitle => 'Тільки для тебе';
 
   @override
-  String get lockOfferBody =>
-      'Додай PIN-код, і щоденник відкриватиметься лише тобі.';
+  String get lockOfferBody => 'Додай PIN-код, і щоденник відкриватиметься лише тобі.';
 
   @override
   String get lockOfferAccept => 'Задати PIN-код';
@@ -429,15 +395,13 @@ class AppLocalizationsUk extends AppLocalizations {
   String get fingerprintOfferTitle => 'Додати відбиток пальця?';
 
   @override
-  String get fingerprintOfferBody =>
-      'Відкривай Journi дотиком, без введення PIN-коду.';
+  String get fingerprintOfferBody => 'Відкривай Journi дотиком, без введення PIN-коду.';
 
   @override
   String get backupOfferTitle => 'Збережи копію';
 
   @override
-  String get backupOfferBody =>
-      'У Journi немає акаунта чи синхронізації, тож збережи резервну копію, яку можна імпортувати знову.';
+  String get backupOfferBody => 'У Journi немає акаунта чи синхронізації, тож збережи резервну копію, яку можна імпортувати знову.';
 
   @override
   String get backupOfferAccept => 'Зберегти копію';

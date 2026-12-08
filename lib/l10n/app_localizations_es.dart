@@ -20,43 +20,22 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get monday => 'Lunes';
-
-  @override
   String get mondayShort => 'Lun';
-
-  @override
-  String get tuesday => 'Martes';
 
   @override
   String get tuesdayShort => 'Mar';
 
   @override
-  String get wednesday => 'Miércoles';
-
-  @override
   String get wednesdayShort => 'Mié';
-
-  @override
-  String get thursday => 'Jueves';
 
   @override
   String get thursdayShort => 'Jue';
 
   @override
-  String get friday => 'Viernes';
-
-  @override
   String get fridayShort => 'Vie';
 
   @override
-  String get saturday => 'Sábado';
-
-  @override
   String get saturdayShort => 'Sáb';
-
-  @override
-  String get sunday => 'Domingo';
 
   @override
   String get sundayShort => 'Dom';
@@ -91,8 +70,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get freezeExplanation =>
-      'Si te saltas un día, una congelación salva tu racha.';
+  String get freezeExplanation => 'Si te saltas un día, una congelación salva tu racha.';
 
   @override
   String freezeRestoreExplanation(num days) {
@@ -106,8 +84,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get freezeBreakWarning =>
-      'Si te quedas sin congelaciones y fallas un día, tu racha vuelve a cero.';
+  String get freezeBreakWarning => 'Si te quedas sin congelaciones y fallas un día, tu racha vuelve a cero.';
 
   @override
   String get prompt_1 => '¿Cómo te fue hoy?';
@@ -226,8 +203,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get notSaved => 'No guardado';
 
   @override
-  String get exitSaveError =>
-      'No se pudo guardar tu entrada. Pulsa atrás otra vez para salir sin guardar.';
+  String get exitSaveError => 'No se pudo guardar tu entrada. Pulsa atrás otra vez para salir sin guardar.';
 
   @override
   String get writeToday => 'Escribir hoy';
@@ -257,8 +233,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reminderTime => 'Hora';
 
   @override
-  String get notificationsBlocked =>
-      'Las notificaciones de Journi están desactivadas. Actívalas en los ajustes del teléfono.';
+  String get notificationsBlocked => 'Las notificaciones de Journi están desactivadas. Actívalas en los ajustes del teléfono.';
 
   @override
   String get yourDiaryLabel => 'Tu diario';
@@ -282,8 +257,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get exportBackup => 'Copia de Journi (.json)';
 
   @override
-  String get exportBackupHint =>
-      'Todas las entradas y días congelados, para volver a importar';
+  String get exportBackupHint => 'Todas las entradas y días congelados, para volver a importar';
 
   @override
   String get exportMarkdown => 'Markdown (.md)';
@@ -316,8 +290,7 @@ class AppLocalizationsEs extends AppLocalizations {
   }
 
   @override
-  String get importInvalid =>
-      'Ese archivo no es una copia de Journi. Elige un archivo .json exportado desde Journi.';
+  String get importInvalid => 'Ese archivo no es una copia de Journi. Elige un archivo .json exportado desde Journi.';
 
   @override
   String get importFailed => 'No se pudo importar el archivo';
@@ -353,8 +326,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get lockPinMismatch => 'Los PIN no coinciden. Empieza de nuevo.';
 
   @override
-  String get lockForgetWarning =>
-      'Un PIN olvidado no se puede restablecer, así que elige uno que recuerdes.';
+  String get lockForgetWarning => 'Un PIN olvidado no se puede restablecer, así que elige uno que recuerdes.';
 
   @override
   String get lockBiometricReason => 'Desbloquea Journi';
@@ -369,12 +341,10 @@ class AppLocalizationsEs extends AppLocalizations {
   String get searchHint => 'Busca en tus entradas';
 
   @override
-  String get searchStart =>
-      'Escribe una palabra para encontrar los días en que hablaste de ello.';
+  String get searchStart => 'Escribe una palabra para encontrar los días en que hablaste de ello.';
 
   @override
-  String get searchNothingYet =>
-      'Aún no hay nada que buscar. Escribe tu primera entrada y aparecerá aquí.';
+  String get searchNothingYet => 'Aún no hay nada que buscar. Escribe tu primera entrada y aparecerá aquí.';
 
   @override
   String searchNoResults(String query) {
@@ -385,8 +355,7 @@ class AppLocalizationsEs extends AppLocalizations {
   String get reminderOfferTitle => '¿Te avisamos mañana?';
 
   @override
-  String get reminderOfferBody =>
-      'Journi solo te avisa los días en que aún no has escrito.';
+  String get reminderOfferBody => 'Journi solo te avisa los días en que aún no has escrito.';
 
   @override
   String get reminderOfferAccept => 'Avisarme';
@@ -400,15 +369,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get offerDecline => 'Ahora no';
 
   @override
-  String get offerInSettings =>
-      'Lo encontrarás en Configuración cuando quieras.';
+  String get offerInSettings => 'Lo encontrarás en Configuración cuando quieras.';
 
   @override
   String get lockOfferTitle => 'Mantenlo privado';
 
   @override
-  String get lockOfferBody =>
-      'Añade un PIN para que solo tú puedas abrir tu diario.';
+  String get lockOfferBody => 'Añade un PIN para que solo tú puedas abrir tu diario.';
 
   @override
   String get lockOfferAccept => 'Crear un PIN';
@@ -420,15 +387,13 @@ class AppLocalizationsEs extends AppLocalizations {
   String get fingerprintOfferTitle => '¿Usar también tu huella?';
 
   @override
-  String get fingerprintOfferBody =>
-      'Abre Journi con un toque, sin escribir el PIN.';
+  String get fingerprintOfferBody => 'Abre Journi con un toque, sin escribir el PIN.';
 
   @override
   String get backupOfferTitle => 'Guarda una copia';
 
   @override
-  String get backupOfferBody =>
-      'Journi no tiene cuenta ni sincronización, así que guarda una copia que puedas volver a importar.';
+  String get backupOfferBody => 'Journi no tiene cuenta ni sincronización, así que guarda una copia que puedas volver a importar.';
 
   @override
   String get backupOfferAccept => 'Guardar copia';

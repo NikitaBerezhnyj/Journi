@@ -20,43 +20,22 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get monday => 'Lundi';
-
-  @override
   String get mondayShort => 'Lun.';
-
-  @override
-  String get tuesday => 'Mardi';
 
   @override
   String get tuesdayShort => 'Mar.';
 
   @override
-  String get wednesday => 'Mercredi';
-
-  @override
   String get wednesdayShort => 'Mer.';
-
-  @override
-  String get thursday => 'Jeudi';
 
   @override
   String get thursdayShort => 'Jeu.';
 
   @override
-  String get friday => 'Vendredi';
-
-  @override
   String get fridayShort => 'Ven.';
 
   @override
-  String get saturday => 'Samedi';
-
-  @override
   String get saturdayShort => 'Sam.';
-
-  @override
-  String get sunday => 'Dimanche';
 
   @override
   String get sundayShort => 'Dim.';
@@ -91,8 +70,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get freezeExplanation =>
-      'Si vous manquez une journée, une protection préserve votre série.';
+  String get freezeExplanation => 'Si vous manquez une journée, une protection préserve votre série.';
 
   @override
   String freezeRestoreExplanation(num days) {
@@ -106,8 +84,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get freezeBreakWarning =>
-      'Si vous n’avez plus de protections et que vous manquez une journée, votre série est réinitialisée.';
+  String get freezeBreakWarning => 'Si vous n’avez plus de protections et que vous manquez une journée, votre série est réinitialisée.';
 
   @override
   String get prompt_1 => 'Comment s’est passée votre journée ?';
@@ -122,8 +99,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get prompt_4 => 'Quelle petite découverte avez-vous faite ?';
 
   @override
-  String get prompt_5 =>
-      'Qu’est-ce qui vous inspire de la gratitude aujourd’hui ?';
+  String get prompt_5 => 'Qu’est-ce qui vous inspire de la gratitude aujourd’hui ?';
 
   @override
   String get prompt_6 => 'Quel moment mérite d’être gardé en mémoire ?';
@@ -198,8 +174,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get prompt_29 => 'Qu’est-ce qui vous a causé le plus de stress ?';
 
   @override
-  String get prompt_30 =>
-      'Qu’avez-vous fait malgré votre manque de motivation ?';
+  String get prompt_30 => 'Qu’avez-vous fait malgré votre manque de motivation ?';
 
   @override
   String get dayWritten => 'entrée écrite';
@@ -228,8 +203,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get notSaved => 'Non enregistré';
 
   @override
-  String get exitSaveError =>
-      'Impossible d’enregistrer votre entrée. Appuyez à nouveau sur retour pour quitter sans enregistrer.';
+  String get exitSaveError => 'Impossible d’enregistrer votre entrée. Appuyez à nouveau sur retour pour quitter sans enregistrer.';
 
   @override
   String get writeToday => 'Écrire aujourd’hui';
@@ -238,8 +212,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get continueToday => 'Continuer l’entrée du jour';
 
   @override
-  String get statusStart =>
-      'Écrivez aujourd’hui pour lancer une nouvelle série';
+  String get statusStart => 'Écrivez aujourd’hui pour lancer une nouvelle série';
 
   @override
   String get statusKeep => 'Écrivez aujourd’hui pour garder votre série';
@@ -254,15 +227,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reminderDaily => 'Rappel quotidien';
 
   @override
-  String get reminderDailyHint =>
-      'Un rappel à cette heure si vous n’avez pas encore écrit';
+  String get reminderDailyHint => 'Un rappel à cette heure si vous n’avez pas encore écrit';
 
   @override
   String get reminderTime => 'Heure';
 
   @override
-  String get notificationsBlocked =>
-      'Les notifications de Journi sont désactivées. Activez-les dans les réglages du téléphone.';
+  String get notificationsBlocked => 'Les notifications de Journi sont désactivées. Activez-les dans les réglages du téléphone.';
 
   @override
   String get yourDiaryLabel => 'Votre journal';
@@ -286,15 +257,13 @@ class AppLocalizationsFr extends AppLocalizations {
   String get exportBackup => 'Sauvegarde Journi (.json)';
 
   @override
-  String get exportBackupHint =>
-      'Toutes les entrées et jours protégés, à réimporter';
+  String get exportBackupHint => 'Toutes les entrées et jours protégés, à réimporter';
 
   @override
   String get exportMarkdown => 'Markdown (.md)';
 
   @override
-  String get exportMarkdownHint =>
-      'Pour Obsidian et les autres applis de notes';
+  String get exportMarkdownHint => 'Pour Obsidian et les autres applis de notes';
 
   @override
   String get exportText => 'Texte brut (.txt)';
@@ -306,8 +275,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get importDiary => 'Importer une sauvegarde';
 
   @override
-  String get importDiaryHint =>
-      'Ajouter des entrées depuis une sauvegarde Journi';
+  String get importDiaryHint => 'Ajouter des entrées depuis une sauvegarde Journi';
 
   @override
   String importDone(num count) {
@@ -322,8 +290,7 @@ class AppLocalizationsFr extends AppLocalizations {
   }
 
   @override
-  String get importInvalid =>
-      'Ce fichier n’est pas une sauvegarde Journi. Choisissez un fichier .json exporté depuis Journi.';
+  String get importInvalid => 'Ce fichier n’est pas une sauvegarde Journi. Choisissez un fichier .json exporté depuis Journi.';
 
   @override
   String get importFailed => 'Impossible d’importer le fichier';
@@ -359,8 +326,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get lockPinMismatch => 'Les codes ne correspondent pas. Recommencez.';
 
   @override
-  String get lockForgetWarning =>
-      'Un code oublié ne peut pas être réinitialisé, choisissez-en un dont vous vous souviendrez.';
+  String get lockForgetWarning => 'Un code oublié ne peut pas être réinitialisé, choisissez-en un dont vous vous souviendrez.';
 
   @override
   String get lockBiometricReason => 'Déverrouillez Journi';
@@ -375,12 +341,10 @@ class AppLocalizationsFr extends AppLocalizations {
   String get searchHint => 'Rechercher dans vos entrées';
 
   @override
-  String get searchStart =>
-      'Tapez un mot pour retrouver les jours où vous en avez parlé.';
+  String get searchStart => 'Tapez un mot pour retrouver les jours où vous en avez parlé.';
 
   @override
-  String get searchNothingYet =>
-      'Rien à chercher pour l’instant. Écrivez votre première entrée, elle apparaîtra ici.';
+  String get searchNothingYet => 'Rien à chercher pour l’instant. Écrivez votre première entrée, elle apparaîtra ici.';
 
   @override
   String searchNoResults(String query) {
@@ -391,8 +355,7 @@ class AppLocalizationsFr extends AppLocalizations {
   String get reminderOfferTitle => 'Un rappel demain ?';
 
   @override
-  String get reminderOfferBody =>
-      'Journi ne vous le rappelle que les jours où vous n’avez pas encore écrit.';
+  String get reminderOfferBody => 'Journi ne vous le rappelle que les jours où vous n’avez pas encore écrit.';
 
   @override
   String get reminderOfferAccept => 'Me le rappeler';
@@ -412,29 +375,25 @@ class AppLocalizationsFr extends AppLocalizations {
   String get lockOfferTitle => 'Gardez-le privé';
 
   @override
-  String get lockOfferBody =>
-      'Ajoutez un code PIN : personne d’autre ne pourra ouvrir votre journal.';
+  String get lockOfferBody => 'Ajoutez un code PIN : personne d’autre ne pourra ouvrir votre journal.';
 
   @override
   String get lockOfferAccept => 'Créer un code PIN';
 
   @override
-  String get lockOfferDone =>
-      'Journi vous demandera le code PIN à l’ouverture.';
+  String get lockOfferDone => 'Journi vous demandera le code PIN à l’ouverture.';
 
   @override
   String get fingerprintOfferTitle => 'Utiliser aussi l’empreinte ?';
 
   @override
-  String get fingerprintOfferBody =>
-      'Ouvrez Journi d’une simple touche, sans taper le code.';
+  String get fingerprintOfferBody => 'Ouvrez Journi d’une simple touche, sans taper le code.';
 
   @override
   String get backupOfferTitle => 'Gardez une copie';
 
   @override
-  String get backupOfferBody =>
-      'Journi n’a ni compte ni synchronisation : gardez une sauvegarde que vous pourrez réimporter.';
+  String get backupOfferBody => 'Journi n’a ni compte ni synchronisation : gardez une sauvegarde que vous pourrez réimporter.';
 
   @override
   String get backupOfferAccept => 'Enregistrer une copie';
