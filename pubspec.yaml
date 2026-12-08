@@ -36,9 +36,6 @@ dependencies:
   intl: ^0.20.3
   share_plus: ^13.3.1
   flutter_riverpod: ^3.5.0
-  flutter_local_notifications: ^18.0.0
-  timezone: ^0.9.4
-  flutter_timezone: ^3.0.0
   sqflite: 2.4.2
 
   # The following adds the Cupertino Icons font to your application.
@@ -55,6 +52,11 @@ dependencies:
       url: https://github.com/NikitaBerezhnyj/kolo-core.git
       path: packages/kolo_app
       ref: v0.2.1
+  kolo_notifications:
+    git:
+      url: https://github.com/NikitaBerezhnyj/kolo-core.git
+      path: packages/kolo_notifications
+      ref: v0.3.0
 
 dev_dependencies:
   flutter_test:
@@ -68,6 +70,8 @@ dev_dependencies:
   flutter_lints: ^6.0.0
   flutter_launcher_icons: ^0.13.1
   sqflite_common_ffi: ^2.4.7
+  flutter_local_notifications: ^18.0.0
+  timezone: ^0.9.4
 
 flutter_launcher_icons:
   android: true

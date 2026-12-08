@@ -1,16 +1,13 @@
 import 'dart:ui';
 
-import 'package:flutter_local_notifications/flutter_local_notifications.dart';
-import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:kolo_app/kolo_app.dart';
+import 'package:kolo_notifications/kolo_notifications.dart';
 import 'package:shared_preferences/shared_preferences.dart';
-import 'package:timezone/data/latest.dart' as tz_data;
-import 'package:timezone/timezone.dart' as tz;
 import 'package:journi/l10n/app_localizations.dart';
 import 'package:journi/core/analytics/analytics_service.dart';
 
 class NotificationService {
-  static final _plugin = FlutterLocalNotificationsPlugin();
+  static final _notifications = KoloNotifications();
 
   static const _channelId = 'journi_reminders';
   static const _id24h = 1;
@@ -29,49 +26,16 @@ class NotificationService {
   static const _payloadFreezeWarning = 'reminder_freeze_warning';
   static const _payloadStreakLost = 'reminder_streak_lost';
 
-  static Future<void> init() async {
-    tz_data.initializeTimeZones();
+  static Future<void> init() => _notifications.init(
+    onTap: (payload) => AnalyticsService.logNotificationOpened(type: payload),
+  );
 
-    String localTimezone = await FlutterTimezone.getLocalTimezone();
-    if (localTimezone == 'Europe/Kiev') localTimezone = 'Europe/Kyiv';
-    try {
-      tz.setLocalLocation(tz.getLocation(localTimezone));
-    } catch (_) {
-      tz.setLocalLocation(tz.UTC);
-    }
-
-    const android = AndroidInitializationSettings('@drawable/ic_notification');
-    const ios = DarwinInitializationSettings();
-    await _plugin.initialize(
-      const InitializationSettings(android: android, iOS: ios),
-      onDidReceiveNotificationResponse: _onNotificationTapped,
-    );
-
-    final launchDetails = await _plugin.getNotificationAppLaunchDetails();
-    if (launchDetails?.didNotificationLaunchApp ?? false) {
-      final payload = launchDetails?.notificationResponse?.payload;
-      if (payload != null) {
-        AnalyticsService.logNotificationOpened(type: payload);
-      }
-    }
-  }
-
-  static Future<bool> permissionGranted() async =>
-      await _plugin
-          .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin
-          >()
-          ?.areNotificationsEnabled() ??
-      true;
+  static Future<bool> permissionGranted() => _notifications.permissionGranted();
 
   /// Asked only where reminders are turned on, where the reason is clear,
   /// never at launch.
   static Future<bool?> requestPermission() async {
-    final granted = await _plugin
-        .resolvePlatformSpecificImplementation<
-          AndroidFlutterLocalNotificationsPlugin
-        >()
-        ?.requestNotificationsPermission();
+    final granted = await _notifications.requestPermission();
     if (granted != null) {
       AnalyticsService.logNotificationPermission(granted: granted);
     }
@@ -81,7 +45,7 @@ class NotificationService {
   /// Applies the reminder switch and time from Settings to what is scheduled.
   static Future<void> applySettings(SharedPreferences prefs) async {
     if (!(prefs.getBool(enabledKey) ?? true)) {
-      await _plugin.cancelAll();
+      await _notifications.cancelAll();
       return;
     }
     final lastSavedMillis = prefs.getInt('last_entry_saved_at');
@@ -91,13 +55,6 @@ class NotificationService {
       freezesAvailable: prefs.getInt('freeze_available') ?? 2,
       prefs: prefs,
     );
-  }
-
-  static void _onNotificationTapped(NotificationResponse response) {
-    final payload = response.payload;
-    if (payload != null) {
-      AnalyticsService.logNotificationOpened(type: payload);
-    }
   }
 
   static Future<void> rescheduleAfterEntry({
@@ -120,8 +77,7 @@ class NotificationService {
 
   /// Rewrites pending reminders in the newly chosen language.
   static Future<void> rescheduleLocale(SharedPreferences prefs) async {
-    final pending = await _plugin.pendingNotificationRequests();
-    if (pending.isEmpty) return;
+    if (!await _notifications.hasPending()) return;
     await applySettings(prefs);
   }
 
@@ -132,83 +88,53 @@ class NotificationService {
     required int hour,
     required int minute,
   }) async {
-    await _plugin.cancelAll();
-    await _scheduleIfFuture(
+    await _notifications.cancelAll();
+    final channel = KoloChannel(
+      id: _channelId,
+      name: t.reminderChannelName,
+      description: t.reminderChannelDescription,
+    );
+    await _notifications.schedule(
       id: _id24h,
       title: t.reminder24hTitle,
       body: t.reminder24hBody,
-      scheduledDate: savedAt.add(const Duration(hours: 24)),
-      t: t,
+      when: savedAt.add(const Duration(hours: 24)),
+      channel: channel,
       payload: _payload24h,
     );
 
-    await _scheduleIfFuture(
+    await _notifications.schedule(
       id: _idEvening,
       title: t.reminderEveningTitle,
       body: t.reminderEveningBody,
-      scheduledDate: _nextEvening(savedAt, hour, minute),
-      t: t,
+      when: _nextEvening(savedAt, hour, minute),
+      channel: channel,
       payload: _payloadEvening,
     );
 
     if (freezesAvailable > 0) {
       final freezeWarningDay = savedAt.add(Duration(days: freezesAvailable));
-      await _scheduleIfFuture(
+      await _notifications.schedule(
         id: _idFreezeWarning,
         title: t.reminderFreezeWarningTitle,
         body: t.reminderFreezeWarningBody,
-        scheduledDate: _nextEvening(
+        when: _nextEvening(
           freezeWarningDay.subtract(const Duration(days: 1)),
           hour,
           minute,
         ),
-        t: t,
+        channel: channel,
         payload: _payloadFreezeWarning,
       );
     }
 
-    await _scheduleIfFuture(
+    await _notifications.schedule(
       id: _idStreakLost,
       title: t.reminderStreakLostTitle,
       body: t.reminderStreakLostBody,
-      scheduledDate: savedAt.add(Duration(days: freezesAvailable + 2)),
-      t: t,
+      when: savedAt.add(Duration(days: freezesAvailable + 2)),
+      channel: channel,
       payload: _payloadStreakLost,
-    );
-  }
-
-  static Future<void> _scheduleIfFuture({
-    required int id,
-    required String title,
-    required String body,
-    required DateTime scheduledDate,
-    required AppLocalizations t,
-    required String payload,
-  }) async {
-    final now = DateTime.now();
-    if (scheduledDate.isBefore(now)) return;
-    final tzDate = tz.TZDateTime.from(scheduledDate, tz.local);
-    await _plugin.zonedSchedule(
-      id,
-      title,
-      body,
-      tzDate,
-      NotificationDetails(
-        android: AndroidNotificationDetails(
-          _channelId,
-          t.reminderChannelName,
-          channelDescription: t.reminderChannelDescription,
-          importance: Importance.high,
-          priority: Priority.high,
-        ),
-        iOS: const DarwinNotificationDetails(),
-      ),
-      // Exact alarms need a permission Android 14+ no longer grants by
-      // default; a reminder does not need to-the-second timing.
-      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
-      uiLocalNotificationDateInterpretation:
-          UILocalNotificationDateInterpretation.absoluteTime,
-      payload: payload,
     );
   }
 
