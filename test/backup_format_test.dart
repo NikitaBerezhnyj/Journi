@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journi/features/diary/domain/diary_entry.dart';
-import 'package:journi/services/backup_format.dart';
+import 'package:journi/features/backup/data/backup_format.dart';
 
 void main() {
   test('a backup reads back the entries and frozen days it was made from', () {

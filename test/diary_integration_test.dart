@@ -6,7 +6,7 @@ import 'package:journi/features/diary/domain/diary_entry.dart';
 import 'package:journi/features/diary/providers/diary_provider.dart';
 import 'package:journi/features/streak/providers/freeze_provider.dart';
 import 'package:journi/core/time/time_service_provider.dart';
-import 'package:journi/services/backup_format.dart';
+import 'package:journi/features/backup/data/backup_format.dart';
 import 'package:journi/features/diary/data/diary_service.dart';
 import 'package:journi/core/utils/date_utils.dart';
 import 'package:shared_preferences/shared_preferences.dart';

@@ -6,7 +6,7 @@ import 'package:journi/providers/offer_provider.dart';
 import 'package:journi/features/reminders/providers/reminder_provider.dart';
 import 'package:journi/features/lock/screens/pin_setup_screen.dart';
 import 'package:journi/features/diary/data/diary_service.dart';
-import 'package:journi/services/export_service.dart';
+import 'package:journi/features/backup/data/export_service.dart';
 import 'package:journi/features/streak/data/freeze_service.dart';
 
 /// One [Offer] under home's chart. Doing it or declining it answers it for

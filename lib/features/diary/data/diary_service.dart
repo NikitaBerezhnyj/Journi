@@ -1,7 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sqflite/sqflite.dart';
 import 'package:journi/features/diary/domain/diary_entry.dart';
-import 'package:journi/services/backup_format.dart';
+import 'package:journi/features/backup/data/backup_format.dart';
 import 'package:journi/core/utils/date_utils.dart';
 import 'package:journi/core/db/database_service.dart';
 
