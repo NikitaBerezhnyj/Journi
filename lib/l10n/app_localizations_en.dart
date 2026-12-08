@@ -70,7 +70,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get freezeExplanation => 'If you miss a day, a freeze keeps your streak going.';
+  String get freezeExplanation =>
+      'If you miss a day, a freeze keeps your streak going.';
 
   @override
   String freezeRestoreExplanation(num days) {
@@ -84,7 +85,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get freezeBreakWarning => 'If you run out of freezes and miss a day, your streak resets.';
+  String get freezeBreakWarning =>
+      'If you run out of freezes and miss a day, your streak resets.';
 
   @override
   String get prompt_1 => 'How was your day?';
@@ -203,7 +205,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notSaved => 'Not saved';
 
   @override
-  String get exitSaveError => 'Couldn\'t save your entry. Press back again to leave without saving.';
+  String get exitSaveError =>
+      'Couldn\'t save your entry. Press back again to leave without saving.';
 
   @override
   String get writeToday => 'Write today';
@@ -227,13 +230,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reminderDaily => 'Daily reminder';
 
   @override
-  String get reminderDailyHint => 'A nudge at this time if you haven\'t written yet';
+  String get reminderDailyHint =>
+      'A nudge at this time if you haven\'t written yet';
 
   @override
   String get reminderTime => 'Time';
 
   @override
-  String get notificationsBlocked => 'Notifications are off for Journi. Turn them on in your phone\'s settings.';
+  String get notificationsBlocked =>
+      'Notifications are off for Journi. Turn them on in your phone\'s settings.';
 
   @override
   String get yourDiaryLabel => 'Your diary';
@@ -257,7 +262,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportBackup => 'Journi backup (.json)';
 
   @override
-  String get exportBackupHint => 'Every entry and frozen day, ready to import back';
+  String get exportBackupHint =>
+      'Every entry and frozen day, ready to import back';
 
   @override
   String get exportMarkdown => 'Markdown (.md)';
@@ -290,7 +296,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get importInvalid => 'That file isn\'t a Journi backup. Pick a .json file exported from Journi.';
+  String get importInvalid =>
+      'That file isn\'t a Journi backup. Pick a .json file exported from Journi.';
 
   @override
   String get importFailed => 'Couldn\'t import the file';
@@ -326,7 +333,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get lockPinMismatch => 'The PINs didn\'t match. Start again.';
 
   @override
-  String get lockForgetWarning => 'A forgotten PIN can\'t be reset, so pick one you\'ll remember.';
+  String get lockForgetWarning =>
+      'A forgotten PIN can\'t be reset, so pick one you\'ll remember.';
 
   @override
   String get lockBiometricReason => 'Unlock Journi';
@@ -344,7 +352,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get searchStart => 'Type a word to find the days you wrote about it.';
 
   @override
-  String get searchNothingYet => 'Nothing to search yet. Write your first entry and it will show up here.';
+  String get searchNothingYet =>
+      'Nothing to search yet. Write your first entry and it will show up here.';
 
   @override
   String searchNoResults(String query) {
@@ -355,7 +364,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reminderOfferTitle => 'Want a nudge tomorrow?';
 
   @override
-  String get reminderOfferBody => 'Journi reminds you only on days you haven\'t written yet.';
+  String get reminderOfferBody =>
+      'Journi reminds you only on days you haven\'t written yet.';
 
   @override
   String get reminderOfferAccept => 'Remind me';
@@ -387,13 +397,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fingerprintOfferTitle => 'Use your fingerprint too?';
 
   @override
-  String get fingerprintOfferBody => 'Open Journi with a touch instead of typing the PIN.';
+  String get fingerprintOfferBody =>
+      'Open Journi with a touch instead of typing the PIN.';
 
   @override
   String get backupOfferTitle => 'Keep a copy';
 
   @override
-  String get backupOfferBody => 'Journi has no account or sync, so keep a backup you can import again.';
+  String get backupOfferBody =>
+      'Journi has no account or sync, so keep a backup you can import again.';
 
   @override
   String get backupOfferAccept => 'Save a copy';

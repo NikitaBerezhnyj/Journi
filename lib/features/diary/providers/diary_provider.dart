@@ -13,13 +13,6 @@ final allEntriesProvider = FutureProvider<List<DiaryEntry>>((ref) {
   return ref.read(diaryServiceProvider).getAllEntries();
 });
 
-final entryForDateProvider = FutureProvider.family<DiaryEntry?, DateTime>((
-  ref,
-  date,
-) {
-  return ref.read(diaryServiceProvider).getEntryByDate(date);
-});
-
 final streakDaysMapProvider = Provider<AsyncValue<Map<String, StreakDay>>>((
   ref,
 ) {

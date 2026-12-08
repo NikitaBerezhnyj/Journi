@@ -17,14 +17,4 @@ class StreakState {
 
   int get daysUntilRestore =>
       freezesAvailable >= 2 ? 0 : daysToRestoreFreeze - daysWrittenAfterFreeze;
-
-  bool get canRestoreFreeze => daysUntilRestore <= 0 && freezesAvailable < 2;
-
-  static StreakState empty() => StreakState(
-    streakCount: 0,
-    freezesAvailable: 2,
-    daysWrittenAfterFreeze: 0,
-    daysToRestoreFreeze: 3,
-    last7Days: [],
-  );
 }
