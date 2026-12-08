@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journi/l10n/app_localizations.dart';
 import 'package:journi/main.dart';
+import 'package:journi/theme/ice_colors.dart';
 import 'package:kolo_app/kolo_app.dart';
 import 'package:journi/types/streak_day.dart';
 import 'package:journi/types/streak_state.dart';
@@ -31,7 +32,11 @@ void main() {
     bool reduceMotion = false,
   }) => tester.pumpWidget(
     MaterialApp(
-      theme: koloTheme(seed: JourniApp.seed, brightness: Brightness.light),
+      theme: koloTheme(
+        seed: JourniApp.seed,
+        brightness: Brightness.light,
+        extensions: [IceColors.of(Brightness.light)],
+      ),
       localizationsDelegates: AppLocalizations.localizationsDelegates,
       supportedLocales: AppLocalizations.supportedLocales,
       builder: (context, child) => MediaQuery(

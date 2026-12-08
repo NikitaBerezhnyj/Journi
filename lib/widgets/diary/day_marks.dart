@@ -2,13 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-const iceFill = Color(0xFFC9DDF2);
-const iceDeep = Color(0xFF234A72);
-
-Color iceInk(BuildContext context) =>
-    Theme.of(context).brightness == Brightness.light
-    ? const Color(0xFF3F6E9F)
-    : const Color(0xFF9CC3EA);
+import '../../theme/ice_colors.dart';
 
 class DoneMark extends StatelessWidget {
   final double size;
@@ -36,8 +30,12 @@ class FrostMark extends StatelessWidget {
   Widget build(BuildContext context) => Container(
     width: size,
     height: size,
-    decoration: const BoxDecoration(color: iceFill, shape: BoxShape.circle),
-    child: Icon(Icons.ac_unit_rounded, size: size * 0.56, color: iceDeep),
+    decoration: BoxDecoration(color: context.ice.fill, shape: BoxShape.circle),
+    child: Icon(
+      Icons.ac_unit_rounded,
+      size: size * 0.56,
+      color: context.ice.deep,
+    ),
   );
 }
 

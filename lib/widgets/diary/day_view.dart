@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import '../../l10n/app_localizations.dart';
+import '../../theme/ice_colors.dart';
 import '../../utils/date_utils.dart';
 import '../../utils/diary_utils.dart';
 import 'day_marks.dart';
@@ -123,8 +124,8 @@ class DayView extends StatelessWidget {
       fill = cs.primary;
       textColor = cs.onPrimary;
     } else if (isFrozen) {
-      fill = iceFill;
-      textColor = iceDeep;
+      fill = context.ice.fill;
+      textColor = context.ice.deep;
     } else {
       fill = null;
       textColor = _isToday

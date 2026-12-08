@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import '../../l10n/app_localizations.dart';
+import '../../theme/ice_colors.dart';
 import '../../types/streak_day.dart';
 import '../../utils/week_plan.dart';
 import '../../types/streak_state.dart';
 import 'day_view.dart';
-import 'day_marks.dart';
 
 class StreakView extends StatefulWidget {
   final StreakState streakState;
@@ -285,7 +285,7 @@ class _FreezeRow extends StatelessWidget {
                         Icons.ac_unit_rounded,
                         size: 22,
                         color: i < freezesAvailable
-                            ? iceInk(context)
+                            ? context.ice.ink
                             : cs.outlineVariant,
                       ),
                   ],

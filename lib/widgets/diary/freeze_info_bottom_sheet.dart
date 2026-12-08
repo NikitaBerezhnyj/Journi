@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../l10n/app_localizations.dart';
-import 'day_marks.dart';
+import '../../theme/ice_colors.dart';
 
 class FreezeInfoBottomSheet extends StatelessWidget {
   final int freezesAvailable;
@@ -50,7 +50,7 @@ class FreezeInfoBottomSheet extends StatelessWidget {
         children: [
           Row(
             children: [
-              Icon(Icons.ac_unit_rounded, color: iceInk(context), size: 28),
+              Icon(Icons.ac_unit_rounded, color: context.ice.ink, size: 28),
               const SizedBox(width: 10),
               Flexible(
                 child: Text(
