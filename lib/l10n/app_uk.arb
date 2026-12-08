@@ -6,13 +6,6 @@
             "count": {}
         }
     },
-    "mondayShort": "Пн",
-    "tuesdayShort": "Вт",
-    "wednesdayShort": "Ср",
-    "thursdayShort": "Чт",
-    "fridayShort": "Пт",
-    "saturdayShort": "Сб",
-    "sundayShort": "Нд",
     "saving": "Зберігаю...",
     "saved": "Збережено",
     "freezeTitle": "Заморозка серії",

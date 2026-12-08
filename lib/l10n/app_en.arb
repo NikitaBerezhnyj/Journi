@@ -6,13 +6,6 @@
             "count": {}
         }
     },
-    "mondayShort": "Mon",
-    "tuesdayShort": "Tue",
-    "wednesdayShort": "Wed",
-    "thursdayShort": "Thu",
-    "fridayShort": "Fri",
-    "saturdayShort": "Sat",
-    "sundayShort": "Sun",
     "saving": "Saving...",
     "saved": "Saved",
     "freezeTitle": "Streak freeze",

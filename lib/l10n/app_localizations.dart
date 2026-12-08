@@ -108,48 +108,6 @@ abstract class AppLocalizations {
   /// **'{count, plural, one{day streak} other{day streak}}'**
   String days_in_row(num count);
 
-  /// No description provided for @mondayShort.
-  ///
-  /// In en, this message translates to:
-  /// **'Mon'**
-  String get mondayShort;
-
-  /// No description provided for @tuesdayShort.
-  ///
-  /// In en, this message translates to:
-  /// **'Tue'**
-  String get tuesdayShort;
-
-  /// No description provided for @wednesdayShort.
-  ///
-  /// In en, this message translates to:
-  /// **'Wed'**
-  String get wednesdayShort;
-
-  /// No description provided for @thursdayShort.
-  ///
-  /// In en, this message translates to:
-  /// **'Thu'**
-  String get thursdayShort;
-
-  /// No description provided for @fridayShort.
-  ///
-  /// In en, this message translates to:
-  /// **'Fri'**
-  String get fridayShort;
-
-  /// No description provided for @saturdayShort.
-  ///
-  /// In en, this message translates to:
-  /// **'Sat'**
-  String get saturdayShort;
-
-  /// No description provided for @sundayShort.
-  ///
-  /// In en, this message translates to:
-  /// **'Sun'**
-  String get sundayShort;
-
   /// No description provided for @saving.
   ///
   /// In en, this message translates to:

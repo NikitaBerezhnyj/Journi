@@ -22,27 +22,6 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
-  String get mondayShort => 'Пн';
-
-  @override
-  String get tuesdayShort => 'Вт';
-
-  @override
-  String get wednesdayShort => 'Ср';
-
-  @override
-  String get thursdayShort => 'Чт';
-
-  @override
-  String get fridayShort => 'Пт';
-
-  @override
-  String get saturdayShort => 'Сб';
-
-  @override
-  String get sundayShort => 'Нд';
-
-  @override
   String get saving => 'Зберігаю...';
 
   @override

@@ -6,13 +6,6 @@
             "count": {}
         }
     },
-    "mondayShort": "Lun",
-    "tuesdayShort": "Mar",
-    "wednesdayShort": "Mié",
-    "thursdayShort": "Jue",
-    "fridayShort": "Vie",
-    "saturdayShort": "Sáb",
-    "sundayShort": "Dom",
     "saving": "Guardando...",
     "saved": "Guardado",
     "freezeTitle": "Congelación de racha",

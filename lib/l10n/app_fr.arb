@@ -6,13 +6,6 @@
       "count": {}
     }
   },
-  "mondayShort": "Lun.",
-  "tuesdayShort": "Mar.",
-  "wednesdayShort": "Mer.",
-  "thursdayShort": "Jeu.",
-  "fridayShort": "Ven.",
-  "saturdayShort": "Sam.",
-  "sundayShort": "Dim.",
   "saving": "Enregistrement...",
   "saved": "Enregistré",
   "freezeTitle": "Protection de série",
