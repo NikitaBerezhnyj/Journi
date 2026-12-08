@@ -1,4 +1,4 @@
-import '../types/streak_day.dart';
+import 'package:journi/types/streak_day.dart';
 
 /// Picks the seven days the home row shows.
 ///

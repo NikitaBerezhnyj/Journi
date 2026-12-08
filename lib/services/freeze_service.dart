@@ -2,8 +2,8 @@ import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:sqflite/sqflite.dart';
-import '../services/database_service.dart';
-import '../utils/date_utils.dart';
+import 'package:journi/services/database_service.dart';
+import 'package:journi/utils/date_utils.dart';
 
 class FreezeService {
   FreezeService(this._prefs);

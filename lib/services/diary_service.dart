@@ -1,9 +1,9 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:sqflite/sqflite.dart';
-import '../models/diary_entry.dart';
-import 'backup_format.dart';
-import '../utils/date_utils.dart';
-import 'database_service.dart';
+import 'package:journi/models/diary_entry.dart';
+import 'package:journi/services/backup_format.dart';
+import 'package:journi/utils/date_utils.dart';
+import 'package:journi/services/database_service.dart';
 
 class DiaryService {
   static final DiaryService instance = DiaryService._();

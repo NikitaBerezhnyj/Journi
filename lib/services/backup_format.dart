@@ -1,7 +1,7 @@
 import 'dart:convert';
 
-import '../models/diary_entry.dart';
-import '../utils/date_utils.dart';
+import 'package:journi/models/diary_entry.dart';
+import 'package:journi/utils/date_utils.dart';
 
 const _format = 'journi-backup';
 const _version = 1;

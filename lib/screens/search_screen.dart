@@ -2,11 +2,11 @@ import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../l10n/app_localizations.dart';
-import '../providers/diary_provider.dart';
-import '../utils/date_utils.dart';
-import '../utils/entry_search.dart';
-import 'diary_entry_screen.dart';
+import 'package:journi/l10n/app_localizations.dart';
+import 'package:journi/providers/diary_provider.dart';
+import 'package:journi/utils/date_utils.dart';
+import 'package:journi/utils/entry_search.dart';
+import 'package:journi/screens/diary_entry_screen.dart';
 
 // Preparing a large diary takes long enough to stall the page transition,
 // so it runs on another isolate.

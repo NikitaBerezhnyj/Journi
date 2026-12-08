@@ -1,6 +1,6 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/legacy.dart';
-import '../services/time_service.dart';
+import 'package:journi/services/time_service.dart';
 
 final timeServiceProvider = Provider((ref) => TimeService());
 

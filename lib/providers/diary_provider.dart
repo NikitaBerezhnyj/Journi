@@ -4,10 +4,10 @@ import 'package:journi/providers/freeze_provider.dart';
 import 'package:journi/providers/time_service_provider.dart';
 import 'package:journi/services/diary_service.dart';
 import 'package:journi/utils/streak_utils.dart';
-import '../models/diary_entry.dart';
-import '../services/notification_service.dart';
-import '../types/streak_day.dart';
-import '../types/streak_state.dart';
+import 'package:journi/models/diary_entry.dart';
+import 'package:journi/services/notification_service.dart';
+import 'package:journi/types/streak_day.dart';
+import 'package:journi/types/streak_state.dart';
 
 final allEntriesProvider = FutureProvider<List<DiaryEntry>>((ref) {
   return ref.read(diaryServiceProvider).getAllEntries();

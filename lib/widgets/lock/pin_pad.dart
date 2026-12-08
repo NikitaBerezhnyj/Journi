@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/semantics.dart';
 import 'package:flutter/services.dart';
-import '../../l10n/app_localizations.dart';
+import 'package:journi/l10n/app_localizations.dart';
 
 const pinLength = 4;
 

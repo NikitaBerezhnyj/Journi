@@ -3,13 +3,13 @@ import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kolo_app/kolo_app.dart';
-import '../l10n/app_localizations.dart';
-import '../models/diary_entry.dart';
-import '../providers/diary_provider.dart';
-import '../providers/lock_provider.dart';
-import '../services/analytics_service.dart';
-import '../utils/date_utils.dart';
-import '../utils/diary_prompt_generator.dart';
+import 'package:journi/l10n/app_localizations.dart';
+import 'package:journi/models/diary_entry.dart';
+import 'package:journi/providers/diary_provider.dart';
+import 'package:journi/providers/lock_provider.dart';
+import 'package:journi/services/analytics_service.dart';
+import 'package:journi/utils/date_utils.dart';
+import 'package:journi/utils/diary_prompt_generator.dart';
 
 enum _SaveStatus { idle, saving, saved, failed }
 

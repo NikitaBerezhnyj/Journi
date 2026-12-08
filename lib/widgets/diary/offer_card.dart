@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import '../../l10n/app_localizations.dart';
-import '../../providers/lock_provider.dart';
-import '../../providers/offer_provider.dart';
-import '../../providers/reminder_provider.dart';
-import '../../screens/pin_setup_screen.dart';
-import '../../services/diary_service.dart';
-import '../../services/export_service.dart';
-import '../../services/freeze_service.dart';
+import 'package:journi/l10n/app_localizations.dart';
+import 'package:journi/providers/lock_provider.dart';
+import 'package:journi/providers/offer_provider.dart';
+import 'package:journi/providers/reminder_provider.dart';
+import 'package:journi/screens/pin_setup_screen.dart';
+import 'package:journi/services/diary_service.dart';
+import 'package:journi/services/export_service.dart';
+import 'package:journi/services/freeze_service.dart';
 
 /// One [Offer] under home's chart. Doing it or declining it answers it for
 /// good; leaving it alone keeps it there.

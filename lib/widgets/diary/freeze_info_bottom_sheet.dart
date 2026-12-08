@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-import '../../l10n/app_localizations.dart';
-import '../../theme/ice_colors.dart';
+import 'package:journi/l10n/app_localizations.dart';
+import 'package:journi/theme/ice_colors.dart';
 
 class FreezeInfoBottomSheet extends StatelessWidget {
   final int freezesAvailable;

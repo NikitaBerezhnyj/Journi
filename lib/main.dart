@@ -12,8 +12,8 @@ import 'package:journi/services/notification_service.dart';
 import 'package:journi/theme/ice_colors.dart';
 import 'package:kolo_app/kolo_app.dart';
 
-import 'firebase_options.dart';
-import 'l10n/app_localizations.dart';
+import 'package:journi/firebase_options.dart';
+import 'package:journi/l10n/app_localizations.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();

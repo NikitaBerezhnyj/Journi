@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
-import '../../l10n/app_localizations.dart';
-import '../../theme/ice_colors.dart';
-import '../../utils/date_utils.dart';
-import '../../utils/diary_utils.dart';
-import 'day_marks.dart';
+import 'package:journi/l10n/app_localizations.dart';
+import 'package:journi/theme/ice_colors.dart';
+import 'package:journi/utils/date_utils.dart';
+import 'package:journi/utils/diary_utils.dart';
+import 'package:journi/widgets/diary/day_marks.dart';
 
 enum DayViewMode { streak, calendar }
 

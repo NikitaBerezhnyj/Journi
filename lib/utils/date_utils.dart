@@ -1,5 +1,5 @@
 import 'package:intl/intl.dart';
-import '../l10n/app_localizations.dart';
+import 'package:journi/l10n/app_localizations.dart';
 
 String dateKey(DateTime date) => date.toIso8601String().substring(0, 10);
 

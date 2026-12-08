@@ -1,4 +1,4 @@
-import '../l10n/app_localizations.dart';
+import 'package:journi/l10n/app_localizations.dart';
 
 class DiaryPromptGenerator {
   static final List<String Function(AppLocalizations)> _prompts = [

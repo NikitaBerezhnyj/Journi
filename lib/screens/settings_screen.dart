@@ -4,16 +4,16 @@ import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kolo_app/kolo_app.dart';
-import '../l10n/app_localizations.dart';
-import '../providers/diary_provider.dart';
-import '../providers/freeze_provider.dart';
-import '../providers/lock_provider.dart';
-import '../providers/reminder_provider.dart';
-import '../services/backup_format.dart';
-import '../services/diary_service.dart';
-import '../services/export_service.dart';
-import '../services/freeze_service.dart';
-import 'pin_setup_screen.dart';
+import 'package:journi/l10n/app_localizations.dart';
+import 'package:journi/providers/diary_provider.dart';
+import 'package:journi/providers/freeze_provider.dart';
+import 'package:journi/providers/lock_provider.dart';
+import 'package:journi/providers/reminder_provider.dart';
+import 'package:journi/services/backup_format.dart';
+import 'package:journi/services/diary_service.dart';
+import 'package:journi/services/export_service.dart';
+import 'package:journi/services/freeze_service.dart';
+import 'package:journi/screens/pin_setup_screen.dart';
 
 class SettingsScreen extends StatelessWidget {
   const SettingsScreen({super.key});

@@ -2,8 +2,8 @@ import 'dart:convert';
 
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
-import '../models/diary_entry.dart';
-import 'backup_format.dart';
+import 'package:journi/models/diary_entry.dart';
+import 'package:journi/services/backup_format.dart';
 
 enum ExportFormat {
   backup('json', 'application/json'),

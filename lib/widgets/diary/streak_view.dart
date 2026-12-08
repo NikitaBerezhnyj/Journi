@@ -2,12 +2,12 @@ import 'package:kolo_app/kolo_app.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import '../../l10n/app_localizations.dart';
-import '../../theme/ice_colors.dart';
-import '../../types/streak_day.dart';
-import '../../utils/week_plan.dart';
-import '../../types/streak_state.dart';
-import 'day_view.dart';
+import 'package:journi/l10n/app_localizations.dart';
+import 'package:journi/theme/ice_colors.dart';
+import 'package:journi/types/streak_day.dart';
+import 'package:journi/utils/week_plan.dart';
+import 'package:journi/types/streak_state.dart';
+import 'package:journi/widgets/diary/day_view.dart';
 
 class StreakView extends StatefulWidget {
   final StreakState streakState;
