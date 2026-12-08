@@ -40,7 +40,7 @@ final streakStateProvider = Provider<AsyncValue<StreakState>>((ref) {
   final freezeAsync = ref.watch(freezeProvider);
 
   return diaryAsync.whenData((diaryMap) {
-    final freeze = freezeAsync.valueOrNull;
+    final freeze = freezeAsync.value;
     return computeStreakState(
       today: today,
       diaryMap: diaryMap,
@@ -58,7 +58,7 @@ final calendarDaysProvider = Provider<AsyncValue<Map<String, StreakDay>>>((
   final freezeAsync = ref.watch(freezeProvider);
 
   return diaryAsync.whenData((map) {
-    final frozenDates = freezeAsync.valueOrNull?.freezeUsedDates ?? {};
+    final frozenDates = freezeAsync.value?.freezeUsedDates ?? {};
 
     return {
       for (final e in map.entries)
@@ -78,15 +78,18 @@ final calendarDaysProvider = Provider<AsyncValue<Map<String, StreakDay>>>((
   });
 });
 
-class DiaryEntryNotifier extends FamilyAsyncNotifier<DiaryEntry?, DateTime> {
+class DiaryEntryNotifier extends AsyncNotifier<DiaryEntry?> {
+  DiaryEntryNotifier(this.date);
+
+  final DateTime date;
+
   @override
-  Future<DiaryEntry?> build(DateTime date) async {
+  Future<DiaryEntry?> build() async {
     return ref.read(diaryServiceProvider).getEntryByDate(date);
   }
 
   Future<void> save(String text) async {
-    final date = arg;
-    final current = state.valueOrNull;
+    final current = state.value;
     final trimmed = text.trim();
 
     if (trimmed.isEmpty) {
@@ -112,7 +115,7 @@ class DiaryEntryNotifier extends FamilyAsyncNotifier<DiaryEntry?, DateTime> {
 
     if (isNew) {
       ref.read(freezeProvider.notifier).recordWritingDay();
-      final freezeState = ref.read(freezeProvider).valueOrNull;
+      final freezeState = ref.read(freezeProvider).value;
       final freezesAvailable = freezeState?.freezesAvailable ?? 2;
       final prefs = ref.read(sharedPrefsProvider);
       prefs.setInt('last_entry_saved_at', now.millisecondsSinceEpoch);
@@ -126,6 +129,6 @@ class DiaryEntryNotifier extends FamilyAsyncNotifier<DiaryEntry?, DateTime> {
 }
 
 final diaryEntryNotifierProvider =
-    AsyncNotifierProviderFamily<DiaryEntryNotifier, DiaryEntry?, DateTime>(
+    AsyncNotifierProvider.family<DiaryEntryNotifier, DiaryEntry?, DateTime>(
       DiaryEntryNotifier.new,
     );

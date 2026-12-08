@@ -68,8 +68,8 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         previous,
         next,
       ) {
-        final prevCount = previous?.valueOrNull?.streakCount;
-        final nextCount = next.valueOrNull?.streakCount;
+        final prevCount = previous?.value?.streakCount;
+        final nextCount = next.value?.streakCount;
         if (prevCount == null || nextCount == null) return;
         if (prevCount == nextCount) return;
 
@@ -133,9 +133,9 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
 
     final bothReady = streakAsync.hasValue && calendarAsync.hasValue;
     final hasError = streakAsync.hasError || calendarAsync.hasError;
-    final lastDays = streakAsync.valueOrNull?.last7Days ?? const [];
+    final lastDays = streakAsync.value?.last7Days ?? const [];
     final todayWritten = lastDays.isNotEmpty && lastDays.last.hasDiary;
-    final offer = ref.watch(offerProvider).valueOrNull;
+    final offer = ref.watch(offerProvider).value;
     final width = MediaQuery.sizeOf(context).width;
     final twoPane = width >= _twoPaneWidth;
     final gutter = twoPane ? 0.0 : centeringGutter(width);

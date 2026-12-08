@@ -39,7 +39,7 @@ class OfferNotifier extends AsyncNotifier<Offer?> {
   @override
   Future<Offer?> build() async {
     final prefs = ref.read(sharedPrefsProvider);
-    final days = ref.watch(calendarDaysProvider).valueOrNull ?? const {};
+    final days = ref.watch(calendarDaysProvider).value ?? const {};
     final today = ref.watch(currentDateProvider);
     // Read, not watched: setting the PIN from the lock offer must not take the
     // card away before it asks about fingerprint.

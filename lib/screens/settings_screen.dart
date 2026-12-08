@@ -34,8 +34,7 @@ class SettingsScreen extends ConsumerWidget {
     final t = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final cs = theme.colorScheme;
-    final selectedTheme =
-        ref.watch(themeProvider).valueOrNull ?? ThemeMode.system;
+    final selectedTheme = ref.watch(themeProvider).value ?? ThemeMode.system;
     final languageCode = Localizations.localeOf(context).languageCode;
     final side = 16 + centeringGutter(MediaQuery.sizeOf(context).width);
 

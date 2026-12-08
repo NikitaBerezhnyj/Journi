@@ -49,7 +49,7 @@ class FreezeNotifier extends AsyncNotifier<FreezeState> {
   }
 
   Future<void> restoreFreezesIfNeeded() async {
-    final before = state.valueOrNull?.freezesAvailable;
+    final before = state.value?.freezesAvailable;
     await ref.read(freezeServiceProvider).restoreFreezesIfNeeded();
     final newState = await _load();
     state = AsyncData(newState);

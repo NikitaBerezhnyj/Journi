@@ -39,6 +39,9 @@ void main() async {
 
   runApp(
     ProviderScope(
+      // Riverpod 3 retries failed providers by default; the screens offer
+      // their own retry and should show the error at once.
+      retry: (_, _) => null,
       overrides: [sharedPrefsProvider.overrideWithValue(prefs)],
       child: const JourniApp(),
     ),
@@ -56,8 +59,8 @@ class JourniApp extends ConsumerWidget {
     final themeAsync = ref.watch(themeProvider);
 
     final locked = ref.watch(lockProvider.select((s) => s.locked));
-    final locale = localeAsync.valueOrNull;
-    final themeMode = themeAsync.valueOrNull ?? ThemeMode.system;
+    final locale = localeAsync.value;
+    final themeMode = themeAsync.value ?? ThemeMode.system;
 
     return MaterialApp(
       title: 'Journi',
