@@ -119,5 +119,15 @@
     "fingerprintOfferBody": "Abre Journi con un toque, sin escribir el PIN.",
     "backupOfferTitle": "Guarda una copia",
     "backupOfferBody": "Journi no tiene cuenta ni sincronización, así que guarda una copia que puedas volver a importar.",
-    "backupOfferAccept": "Guardar copia"
+    "backupOfferAccept": "Guardar copia",
+    "reminderChannelName": "Recordatorios de Journi",
+    "reminderChannelDescription": "Recordatorios diarios para escribir tus pensamientos en Journi",
+    "reminder24hTitle": "¿Qué pasó hoy?",
+    "reminder24hBody": "Anota un pensamiento antes de que se te olvide",
+    "reminderEveningTitle": "El día ya termina",
+    "reminderEveningBody": "Tómate un momento para dejar una nota",
+    "reminderFreezeWarningTitle": "Protege tu racha",
+    "reminderFreezeWarningBody": "Escribe algo hoy antes de que termine tu congelación",
+    "reminderStreakLostTitle": "Hora de empezar de cero",
+    "reminderStreakLostBody": "Tu racha se reinició, pero hoy es el día ideal para una nueva"
 }

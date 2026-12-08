@@ -1,10 +1,12 @@
+import 'dart:ui';
+
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:kolo_app/kolo_app.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
-import 'package:journi/features/reminders/data/notification_strings.dart';
+import 'package:journi/l10n/app_localizations.dart';
 import 'package:journi/core/analytics/analytics_service.dart';
 
 class NotificationService {
@@ -107,11 +109,9 @@ class NotificationService {
 
     if (!enabled) return;
 
-    final locale = koloLanguageCode(prefs);
-
     await _scheduleAll(
       savedAt: savedAt,
-      locale: locale,
+      t: lookupAppLocalizations(Locale(koloLanguageCode(prefs))),
       freezesAvailable: freezesAvailable,
       hour: prefs.getInt(hourKey) ?? defaultHour,
       minute: prefs.getInt(minuteKey) ?? defaultMinute,
@@ -127,7 +127,7 @@ class NotificationService {
 
   static Future<void> _scheduleAll({
     required DateTime savedAt,
-    required String locale,
+    required AppLocalizations t,
     required int freezesAvailable,
     required int hour,
     required int minute,
@@ -135,19 +135,19 @@ class NotificationService {
     await _plugin.cancelAll();
     await _scheduleIfFuture(
       id: _id24h,
-      title: NotificationStrings.get('reminder24hTitle', locale),
-      body: NotificationStrings.get('reminder24hBody', locale),
+      title: t.reminder24hTitle,
+      body: t.reminder24hBody,
       scheduledDate: savedAt.add(const Duration(hours: 24)),
-      locale: locale,
+      t: t,
       payload: _payload24h,
     );
 
     await _scheduleIfFuture(
       id: _idEvening,
-      title: NotificationStrings.get('reminderEveningTitle', locale),
-      body: NotificationStrings.get('reminderEveningBody', locale),
+      title: t.reminderEveningTitle,
+      body: t.reminderEveningBody,
       scheduledDate: _nextEvening(savedAt, hour, minute),
-      locale: locale,
+      t: t,
       payload: _payloadEvening,
     );
 
@@ -155,24 +155,24 @@ class NotificationService {
       final freezeWarningDay = savedAt.add(Duration(days: freezesAvailable));
       await _scheduleIfFuture(
         id: _idFreezeWarning,
-        title: NotificationStrings.get('reminderFreezeWarningTitle', locale),
-        body: NotificationStrings.get('reminderFreezeWarningBody', locale),
+        title: t.reminderFreezeWarningTitle,
+        body: t.reminderFreezeWarningBody,
         scheduledDate: _nextEvening(
           freezeWarningDay.subtract(const Duration(days: 1)),
           hour,
           minute,
         ),
-        locale: locale,
+        t: t,
         payload: _payloadFreezeWarning,
       );
     }
 
     await _scheduleIfFuture(
       id: _idStreakLost,
-      title: NotificationStrings.get('reminderStreakLostTitle', locale),
-      body: NotificationStrings.get('reminderStreakLostBody', locale),
+      title: t.reminderStreakLostTitle,
+      body: t.reminderStreakLostBody,
       scheduledDate: savedAt.add(Duration(days: freezesAvailable + 2)),
-      locale: locale,
+      t: t,
       payload: _payloadStreakLost,
     );
   }
@@ -182,13 +182,11 @@ class NotificationService {
     required String title,
     required String body,
     required DateTime scheduledDate,
-    required String locale,
+    required AppLocalizations t,
     required String payload,
   }) async {
     final now = DateTime.now();
     if (scheduledDate.isBefore(now)) return;
-    final channelName = NotificationStrings.get('channelName', locale);
-    final channelDesc = NotificationStrings.get('channelDescription', locale);
     final tzDate = tz.TZDateTime.from(scheduledDate, tz.local);
     await _plugin.zonedSchedule(
       id,
@@ -198,8 +196,8 @@ class NotificationService {
       NotificationDetails(
         android: AndroidNotificationDetails(
           _channelId,
-          channelName,
-          channelDescription: channelDesc,
+          t.reminderChannelName,
+          channelDescription: t.reminderChannelDescription,
           importance: Importance.high,
           priority: Priority.high,
         ),

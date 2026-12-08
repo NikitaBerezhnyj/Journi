@@ -119,5 +119,15 @@
     "fingerprintOfferBody": "Відкривай Journi дотиком, без введення PIN-коду.",
     "backupOfferTitle": "Збережи копію",
     "backupOfferBody": "У Journi немає акаунта чи синхронізації, тож збережи резервну копію, яку можна імпортувати знову.",
-    "backupOfferAccept": "Зберегти копію"
+    "backupOfferAccept": "Зберегти копію",
+    "reminderChannelName": "Нагадування від Journi",
+    "reminderChannelDescription": "Щоденні нагадування про записи у твоєму щоденнику Journi",
+    "reminder24hTitle": "Що сьогодні відбулося?",
+    "reminder24hBody": "Запиши хоча б одну думку, поки вона не забулася",
+    "reminderEveningTitle": "День уже добігає кінця",
+    "reminderEveningBody": "Знайди час, щоб залишити запис",
+    "reminderFreezeWarningTitle": "Захисти свою серію",
+    "reminderFreezeWarningBody": "Зроби запис сьогодні, поки діє заморозка",
+    "reminderStreakLostTitle": "Час почати з чистого аркуша",
+    "reminderStreakLostBody": "Серія обнулилася, але сьогодні ідеальний день щоб почати нову"
 }

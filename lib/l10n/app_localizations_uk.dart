@@ -399,4 +399,38 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get backupOfferAccept => 'Зберегти копію';
+
+  @override
+  String get reminderChannelName => 'Нагадування від Journi';
+
+  @override
+  String get reminderChannelDescription =>
+      'Щоденні нагадування про записи у твоєму щоденнику Journi';
+
+  @override
+  String get reminder24hTitle => 'Що сьогодні відбулося?';
+
+  @override
+  String get reminder24hBody =>
+      'Запиши хоча б одну думку, поки вона не забулася';
+
+  @override
+  String get reminderEveningTitle => 'День уже добігає кінця';
+
+  @override
+  String get reminderEveningBody => 'Знайди час, щоб залишити запис';
+
+  @override
+  String get reminderFreezeWarningTitle => 'Захисти свою серію';
+
+  @override
+  String get reminderFreezeWarningBody =>
+      'Зроби запис сьогодні, поки діє заморозка';
+
+  @override
+  String get reminderStreakLostTitle => 'Час почати з чистого аркуша';
+
+  @override
+  String get reminderStreakLostBody =>
+      'Серія обнулилася, але сьогодні ідеальний день щоб почати нову';
 }

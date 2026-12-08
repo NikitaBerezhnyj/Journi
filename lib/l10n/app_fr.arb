@@ -119,5 +119,15 @@
   "fingerprintOfferBody": "Ouvrez Journi d’une simple touche, sans taper le code.",
   "backupOfferTitle": "Gardez une copie",
   "backupOfferBody": "Journi n’a ni compte ni synchronisation : gardez une sauvegarde que vous pourrez réimporter.",
-  "backupOfferAccept": "Enregistrer une copie"
+  "backupOfferAccept": "Enregistrer une copie",
+  "reminderChannelName": "Rappels de Journi",
+  "reminderChannelDescription": "Rappels quotidiens pour écrire vos pensées dans Journi",
+  "reminder24hTitle": "Que s’est-il passé aujourd’hui ?",
+  "reminder24hBody": "Notez une pensée avant de l’oublier",
+  "reminderEveningTitle": "La journée touche à sa fin",
+  "reminderEveningBody": "Prenez un moment pour laisser une note",
+  "reminderFreezeWarningTitle": "Protégez votre série",
+  "reminderFreezeWarningBody": "Écrivez quelque chose aujourd’hui avant que votre protection ne soit utilisée",
+  "reminderStreakLostTitle": "Il est temps de repartir à zéro",
+  "reminderStreakLostBody": "Votre série a été réinitialisée, mais aujourd’hui est le jour idéal pour en commencer une nouvelle"
 }

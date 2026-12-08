@@ -145,5 +145,15 @@
     "fingerprintOfferBody": "Open Journi with a touch instead of typing the PIN.",
     "backupOfferTitle": "Keep a copy",
     "backupOfferBody": "Journi has no account or sync, so keep a backup you can import again.",
-    "backupOfferAccept": "Save a copy"
+    "backupOfferAccept": "Save a copy",
+    "reminderChannelName": "Reminders from Journi",
+    "reminderChannelDescription": "Daily reminders to write down your thoughts in Journi",
+    "reminder24hTitle": "What happened today?",
+    "reminder24hBody": "Write down a thought before it slips your mind",
+    "reminderEveningTitle": "Day is almost over",
+    "reminderEveningBody": "Take a moment to leave a note",
+    "reminderFreezeWarningTitle": "Protect your streak",
+    "reminderFreezeWarningBody": "Write something today before your freeze runs out",
+    "reminderStreakLostTitle": "Time to start fresh",
+    "reminderStreakLostBody": "Your streak reset, but today is the perfect day for a new one"
 }

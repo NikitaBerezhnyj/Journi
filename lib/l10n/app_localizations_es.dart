@@ -390,4 +390,38 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get backupOfferAccept => 'Guardar copia';
+
+  @override
+  String get reminderChannelName => 'Recordatorios de Journi';
+
+  @override
+  String get reminderChannelDescription =>
+      'Recordatorios diarios para escribir tus pensamientos en Journi';
+
+  @override
+  String get reminder24hTitle => '¿Qué pasó hoy?';
+
+  @override
+  String get reminder24hBody =>
+      'Anota un pensamiento antes de que se te olvide';
+
+  @override
+  String get reminderEveningTitle => 'El día ya termina';
+
+  @override
+  String get reminderEveningBody => 'Tómate un momento para dejar una nota';
+
+  @override
+  String get reminderFreezeWarningTitle => 'Protege tu racha';
+
+  @override
+  String get reminderFreezeWarningBody =>
+      'Escribe algo hoy antes de que termine tu congelación';
+
+  @override
+  String get reminderStreakLostTitle => 'Hora de empezar de cero';
+
+  @override
+  String get reminderStreakLostBody =>
+      'Tu racha se reinició, pero hoy es el día ideal para una nueva';
 }

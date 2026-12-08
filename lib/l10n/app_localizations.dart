@@ -761,6 +761,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Save a copy'**
   String get backupOfferAccept;
+
+  /// No description provided for @reminderChannelName.
+  ///
+  /// In en, this message translates to:
+  /// **'Reminders from Journi'**
+  String get reminderChannelName;
+
+  /// No description provided for @reminderChannelDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily reminders to write down your thoughts in Journi'**
+  String get reminderChannelDescription;
+
+  /// No description provided for @reminder24hTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'What happened today?'**
+  String get reminder24hTitle;
+
+  /// No description provided for @reminder24hBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Write down a thought before it slips your mind'**
+  String get reminder24hBody;
+
+  /// No description provided for @reminderEveningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Day is almost over'**
+  String get reminderEveningTitle;
+
+  /// No description provided for @reminderEveningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a moment to leave a note'**
+  String get reminderEveningBody;
+
+  /// No description provided for @reminderFreezeWarningTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Protect your streak'**
+  String get reminderFreezeWarningTitle;
+
+  /// No description provided for @reminderFreezeWarningBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Write something today before your freeze runs out'**
+  String get reminderFreezeWarningBody;
+
+  /// No description provided for @reminderStreakLostTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Time to start fresh'**
+  String get reminderStreakLostTitle;
+
+  /// No description provided for @reminderStreakLostBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your streak reset, but today is the perfect day for a new one'**
+  String get reminderStreakLostBody;
 }
 
 class _AppLocalizationsDelegate
