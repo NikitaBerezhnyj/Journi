@@ -173,17 +173,10 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
             onDayTap: _openDiary,
             header: twoPane ? const SizedBox.shrink() : header!,
           );
-    final writeButton = SafeArea(
-      minimum: EdgeInsets.fromLTRB(16 + gutter, 8, 16 + gutter, 16),
-      child: FilledButton.icon(
-        onPressed: bothReady ? () => _openDiary(DateTime.now()) : null,
-        icon: const Icon(Icons.edit_rounded),
-        label: Text(todayWritten ? t.continueToday : t.writeToday),
-        style: FilledButton.styleFrom(
-          minimumSize: const Size.fromHeight(56),
-          textStyle: Theme.of(context).textTheme.titleMedium,
-        ),
-      ),
+    final writeButton = KoloBottomAction(
+      label: todayWritten ? t.continueToday : t.writeToday,
+      icon: Icons.edit_rounded,
+      onPressed: bothReady ? () => _openDiary(DateTime.now()) : null,
     );
 
     return Scaffold(
@@ -230,7 +223,14 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                           children: [header ?? const StreakViewSkeleton()],
                         ),
                       ),
-                      writeButton,
+                      // The action centres itself in the width it is told,
+                      // which here is the pane, not the window.
+                      MediaQuery(
+                        data: MediaQuery.of(
+                          context,
+                        ).copyWith(size: const Size(_sidePaneWidth, 0)),
+                        child: writeButton,
+                      ),
                     ],
                   ),
                 ),
