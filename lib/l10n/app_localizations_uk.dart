@@ -432,5 +432,5 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get reminderStreakLostBody =>
-      'Серія обнулилася, але сьогодні ідеальний день щоб почати нову';
+      'Серія обнулилася, але сьогодні ідеальний день, щоб почати нову';
 }
