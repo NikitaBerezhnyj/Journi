@@ -11,7 +11,6 @@ import '../services/analytics_service.dart';
 import '../theme/layout.dart';
 import '../utils/date_utils.dart';
 import '../utils/diary_prompt_generator.dart';
-import '../widgets/core/load_error.dart';
 
 enum _SaveStatus { idle, saving, saved, failed }
 
@@ -211,7 +210,7 @@ class _DiaryEntryScreenState extends ConsumerState<DiaryEntryScreen> {
         ),
         body: SafeArea(
           child: loadFailed
-              ? LoadError(
+              ? KoloErrorState(
                   message: t.loadEntryError,
                   onRetry: () =>
                       ref.invalidate(diaryEntryNotifierProvider(widget.date)),

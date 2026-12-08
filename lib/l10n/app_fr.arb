@@ -72,7 +72,6 @@
   "freezeIndicatorLabel": "Protections restantes : {count} sur 2",
   "loadDiaryError": "Impossible de charger votre journal.",
   "loadEntryError": "Impossible d’ouvrir cette entrée.",
-  "retry": "Réessayer",
   "notSaved": "Non enregistré",
   "exitSaveError": "Impossible d’enregistrer votre entrée. Appuyez à nouveau sur retour pour quitter sans enregistrer.",
   "writeToday": "Écrire aujourd’hui",

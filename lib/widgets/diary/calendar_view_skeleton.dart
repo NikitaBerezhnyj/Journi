@@ -1,5 +1,5 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
-import '../core/skeleton_widget.dart';
 
 class CalendarViewSkeleton extends StatelessWidget {
   const CalendarViewSkeleton({super.key});
@@ -21,7 +21,7 @@ class _MonthSkeleton extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SkeletonBox(width: 120, height: 18, radius: 6),
+          KoloSkeleton(width: 120, height: 18, borderRadius: KoloRadius.mark),
           const SizedBox(height: 12),
 
           ...List.generate(
@@ -34,7 +34,11 @@ class _MonthSkeleton extends StatelessWidget {
                     child: Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 2),
                       child: Center(
-                        child: SkeletonBox(width: 40, height: 40, radius: 20),
+                        child: KoloSkeleton(
+                          width: 40,
+                          height: 40,
+                          borderRadius: KoloRadius.container,
+                        ),
                       ),
                     ),
                   );

@@ -474,12 +474,6 @@ abstract class AppLocalizations {
   /// **'Couldn\'t open this entry.'**
   String get loadEntryError;
 
-  /// No description provided for @retry.
-  ///
-  /// In en, this message translates to:
-  /// **'Try again'**
-  String get retry;
-
   /// No description provided for @notSaved.
   ///
   /// In en, this message translates to:

@@ -1,3 +1,4 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -6,7 +7,6 @@ import '../providers/diary_provider.dart';
 import '../theme/layout.dart';
 import '../utils/date_utils.dart';
 import '../utils/entry_search.dart';
-import '../widgets/core/load_error.dart';
 import 'diary_entry_screen.dart';
 
 // Preparing a large diary takes long enough to stall the page transition,
@@ -76,7 +76,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
       ),
       body: entries.when(
         loading: () => const Center(child: CircularProgressIndicator()),
-        error: (_, _) => LoadError(
+        error: (_, _) => KoloErrorState(
           message: t.loadDiaryError,
           onRetry: () => ref.invalidate(allEntriesProvider),
         ),
@@ -174,16 +174,12 @@ class _Message extends StatelessWidget {
     final theme = Theme.of(context);
     return Center(
       child: Padding(
-        padding: const EdgeInsets.all(32),
+        padding: const EdgeInsets.all(KoloSpace.xl),
         child: Column(
           mainAxisSize: MainAxisSize.min,
           children: [
-            Icon(
-              Icons.search_rounded,
-              size: 40,
-              color: theme.colorScheme.outline,
-            ),
-            const SizedBox(height: 12),
+            const ExcludeSemantics(child: KoloMark(Icons.search_rounded)),
+            const SizedBox(height: KoloSpace.lg),
             Text(
               text,
               textAlign: TextAlign.center,

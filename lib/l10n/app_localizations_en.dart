@@ -223,9 +223,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get loadEntryError => 'Couldn\'t open this entry.';
 
   @override
-  String get retry => 'Try again';
-
-  @override
   String get notSaved => 'Not saved';
 
   @override

@@ -79,7 +79,6 @@
     },
     "loadDiaryError": "Couldn't load your diary.",
     "loadEntryError": "Couldn't open this entry.",
-    "retry": "Try again",
     "notSaved": "Not saved",
     "exitSaveError": "Couldn't save your entry. Press back again to leave without saving.",
     "writeToday": "Write today",

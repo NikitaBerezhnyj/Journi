@@ -72,7 +72,6 @@
     "freezeIndicatorLabel": "Congelaciones restantes: {count} de 2",
     "loadDiaryError": "No se pudo cargar tu diario.",
     "loadEntryError": "No se pudo abrir esta entrada.",
-    "retry": "Reintentar",
     "notSaved": "No guardado",
     "exitSaveError": "No se pudo guardar tu entrada. Pulsa atrás otra vez para salir sin guardar.",
     "writeToday": "Escribir hoy",

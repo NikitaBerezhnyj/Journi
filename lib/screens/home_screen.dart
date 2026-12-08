@@ -7,7 +7,6 @@ import 'package:kolo_app/kolo_app.dart';
 import 'package:journi/widgets/diary/streak_view.dart';
 import '../l10n/app_localizations.dart';
 import '../providers/diary_provider.dart';
-import '../widgets/core/load_error.dart';
 import '../providers/freeze_provider.dart';
 import '../providers/time_service_provider.dart';
 import '../theme/layout.dart';
@@ -211,7 +210,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
         ],
       ),
       body: hasError
-          ? LoadError(
+          ? KoloErrorState(
               message: t.loadDiaryError,
               onRetry: () => ref.invalidate(allEntriesProvider),
             )

@@ -229,9 +229,6 @@ class AppLocalizationsUk extends AppLocalizations {
   String get loadEntryError => 'Не вдалося відкрити запис.';
 
   @override
-  String get retry => 'Спробувати ще';
-
-  @override
   String get notSaved => 'Не збережено';
 
   @override
