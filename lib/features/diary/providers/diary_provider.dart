@@ -107,7 +107,7 @@ class DiaryEntryNotifier extends AsyncNotifier<DiaryEntry?> {
     state = AsyncData(saved);
 
     if (isNew) {
-      ref.read(freezeProvider.notifier).recordWritingDay();
+      await ref.read(freezeProvider.notifier).recordWritingDay();
       final freezeState = ref.read(freezeProvider).value;
       final freezesAvailable = freezeState?.freezesAvailable ?? 2;
       final prefs = ref.read(sharedPrefsProvider);
