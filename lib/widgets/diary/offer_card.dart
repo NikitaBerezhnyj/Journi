@@ -5,7 +5,7 @@ import 'package:journi/providers/lock_provider.dart';
 import 'package:journi/providers/offer_provider.dart';
 import 'package:journi/providers/reminder_provider.dart';
 import 'package:journi/screens/pin_setup_screen.dart';
-import 'package:journi/services/diary_service.dart';
+import 'package:journi/features/diary/data/diary_service.dart';
 import 'package:journi/services/export_service.dart';
 import 'package:journi/services/freeze_service.dart';
 

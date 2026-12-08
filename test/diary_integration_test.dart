@@ -2,12 +2,12 @@ import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:journi/models/diary_entry.dart';
-import 'package:journi/providers/diary_provider.dart';
+import 'package:journi/features/diary/domain/diary_entry.dart';
+import 'package:journi/features/diary/providers/diary_provider.dart';
 import 'package:journi/providers/freeze_provider.dart';
 import 'package:journi/core/time/time_service_provider.dart';
 import 'package:journi/services/backup_format.dart';
-import 'package:journi/services/diary_service.dart';
+import 'package:journi/features/diary/data/diary_service.dart';
 import 'package:journi/core/utils/date_utils.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

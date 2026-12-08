@@ -2,7 +2,7 @@ import 'dart:convert';
 
 import 'package:intl/intl.dart';
 import 'package:share_plus/share_plus.dart';
-import 'package:journi/models/diary_entry.dart';
+import 'package:journi/features/diary/domain/diary_entry.dart';
 import 'package:journi/services/backup_format.dart';
 
 enum ExportFormat {

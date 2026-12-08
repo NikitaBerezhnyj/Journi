@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
-import 'package:journi/models/diary_entry.dart';
-import 'package:journi/utils/entry_search.dart';
+import 'package:journi/features/diary/domain/diary_entry.dart';
+import 'package:journi/features/diary/domain/entry_search.dart';
 
 DiaryEntry entry(int day, String text) => DiaryEntry(
   date: DateTime(2026, 12, day),

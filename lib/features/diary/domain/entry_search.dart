@@ -1,4 +1,4 @@
-import 'package:journi/models/diary_entry.dart';
+import 'package:journi/features/diary/domain/diary_entry.dart';
 
 typedef SearchHit = ({DiaryEntry entry, String snippet, int start, int length});
 
