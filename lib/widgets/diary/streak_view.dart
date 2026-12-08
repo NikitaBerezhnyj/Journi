@@ -1,3 +1,4 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'dart:async';
 
 import 'package:flutter/material.dart';
@@ -264,7 +265,7 @@ class _FreezeRow extends StatelessWidget {
       excludeSemantics: true,
       child: InkWell(
         onTap: onTap,
-        borderRadius: BorderRadius.circular(24),
+        borderRadius: KoloRadius.container,
         child: ConstrainedBox(
           constraints: const BoxConstraints(
             minHeight: kMinInteractiveDimension,

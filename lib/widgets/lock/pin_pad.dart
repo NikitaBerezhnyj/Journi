@@ -89,9 +89,7 @@ class _PinPadState extends State<PinPad> {
         Text(
           widget.title,
           textAlign: TextAlign.center,
-          style: theme.textTheme.headlineSmall?.copyWith(
-            fontWeight: FontWeight.w700,
-          ),
+          style: theme.textTheme.headlineSmall,
         ),
         const SizedBox(height: 8),
         ConstrainedBox(
@@ -164,7 +162,7 @@ class _PinPadState extends State<PinPad> {
                         context,
                       ).deleteButtonTooltip,
                       onTap: _erase,
-                      child: const Icon(Icons.backspace_outlined),
+                      child: const Icon(Icons.backspace_rounded),
                     ),
                   ],
                 ),

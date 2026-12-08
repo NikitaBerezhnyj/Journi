@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../l10n/app_localizations.dart';
 import '../providers/diary_provider.dart';
-import '../theme/layout.dart';
 import '../utils/date_utils.dart';
 import '../utils/entry_search.dart';
 import 'diary_entry_screen.dart';
@@ -84,7 +83,7 @@ class _SearchScreenState extends ConsumerState<SearchScreen> {
           if (all.isEmpty) return _Message(t.searchNothingYet);
           if (query.trim().isEmpty) return _Message(t.searchStart);
           final hits = searchEntries(all, query);
-          final side = 16 + centeringGutter(MediaQuery.sizeOf(context).width);
+          final side = 16 + koloGutter(MediaQuery.sizeOf(context).width);
           if (hits.isEmpty) return _Message(t.searchNoResults(query.trim()));
           return ListView.separated(
             padding: EdgeInsets.fromLTRB(
@@ -119,7 +118,6 @@ class _HitTile extends StatelessWidget {
     final end = hit.start + hit.length;
 
     return Card(
-      clipBehavior: Clip.antiAlias,
       child: InkWell(
         onTap: onTap,
         child: Padding(
@@ -129,10 +127,7 @@ class _HitTile extends StatelessWidget {
             children: [
               Text(
                 formatFullDate(hit.entry.date, t),
-                style: theme.textTheme.labelLarge?.copyWith(
-                  color: cs.primary,
-                  fontWeight: FontWeight.w700,
-                ),
+                style: theme.textTheme.titleSmall?.copyWith(color: cs.primary),
               ),
               const SizedBox(height: 6),
               Text.rich(

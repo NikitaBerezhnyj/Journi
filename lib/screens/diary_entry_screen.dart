@@ -8,7 +8,6 @@ import '../models/diary_entry.dart';
 import '../providers/diary_provider.dart';
 import '../providers/lock_provider.dart';
 import '../services/analytics_service.dart';
-import '../theme/layout.dart';
 import '../utils/date_utils.dart';
 import '../utils/diary_prompt_generator.dart';
 
@@ -188,7 +187,7 @@ class _DiaryEntryScreenState extends ConsumerState<DiaryEntryScreen> {
     final cs = theme.colorScheme;
 
     final entryAsync = ref.watch(diaryEntryNotifierProvider(widget.date));
-    final side = 16 + centeringGutter(MediaQuery.sizeOf(context).width);
+    final side = 16 + koloGutter(MediaQuery.sizeOf(context).width);
     final loadFailed =
         !_initialized && entryAsync.hasError && !entryAsync.isLoading;
 

@@ -23,10 +23,6 @@ class FreezeInfoBottomSheet extends StatelessWidget {
   }) {
     showModalBottomSheet(
       context: context,
-      showDragHandle: true,
-      shape: const RoundedRectangleBorder(
-        borderRadius: BorderRadius.vertical(top: Radius.circular(24)),
-      ),
       builder: (_) => FreezeInfoBottomSheet(
         freezesAvailable: freezesAvailable,
         daysWrittenAfterFreeze: daysWrittenAfterFreeze,
@@ -53,12 +49,7 @@ class FreezeInfoBottomSheet extends StatelessWidget {
               Icon(Icons.ac_unit_rounded, color: context.ice.ink, size: 28),
               const SizedBox(width: 10),
               Flexible(
-                child: Text(
-                  t.freezeTitle,
-                  style: theme.textTheme.titleLarge?.copyWith(
-                    fontWeight: FontWeight.w700,
-                  ),
-                ),
+                child: Text(t.freezeTitle, style: theme.textTheme.titleLarge),
               ),
             ],
           ),
@@ -87,7 +78,7 @@ class FreezeInfoBottomSheet extends StatelessWidget {
           const SizedBox(height: 12),
 
           _InfoItem(
-            icon: Icons.shield_outlined,
+            icon: Icons.shield_rounded,
             text: t.freezeExplanation,
             cs: cs,
             theme: theme,

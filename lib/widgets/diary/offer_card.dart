@@ -143,12 +143,7 @@ class _OfferCardState extends ConsumerState<OfferCard> {
                   Icon(icon, size: 22, color: cs.primary),
                   const SizedBox(width: 10),
                   Expanded(
-                    child: Text(
-                      title,
-                      style: theme.textTheme.titleMedium?.copyWith(
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
+                    child: Text(title, style: theme.textTheme.titleMedium),
                   ),
                 ],
               ),

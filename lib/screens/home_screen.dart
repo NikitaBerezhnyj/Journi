@@ -9,7 +9,6 @@ import '../l10n/app_localizations.dart';
 import '../providers/diary_provider.dart';
 import '../providers/freeze_provider.dart';
 import '../providers/time_service_provider.dart';
-import '../theme/layout.dart';
 import '../types/streak_day.dart';
 import '../types/streak_state.dart';
 import '../widgets/diary/calendar_view.dart';
@@ -138,7 +137,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final offer = ref.watch(offerProvider).value;
     final width = MediaQuery.sizeOf(context).width;
     final twoPane = width >= _twoPaneWidth;
-    final gutter = twoPane ? 0.0 : centeringGutter(width);
+    final gutter = twoPane ? 0.0 : koloGutter(width);
 
     final header = !bothReady
         ? null

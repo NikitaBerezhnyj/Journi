@@ -1,6 +1,6 @@
+import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter/material.dart';
 
-import '../../theme/layout.dart';
 import '../../types/streak_day.dart';
 import 'month_view.dart';
 
@@ -30,7 +30,7 @@ class CalendarView extends StatelessWidget {
 
     return LayoutBuilder(
       builder: (context, box) {
-        final gutter = centeringGutter(box.maxWidth);
+        final gutter = koloGutter(box.maxWidth);
         return ListView.builder(
           padding: EdgeInsets.fromLTRB(gutter, 0, gutter, 24),
           itemCount: months.length + 1,
