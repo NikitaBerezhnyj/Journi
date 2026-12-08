@@ -1,7 +1,7 @@
 import 'package:journi/types/streak_day.dart';
 import 'package:journi/types/streak_state.dart';
 import 'package:journi/services/freeze_service.dart';
-import 'package:journi/utils/date_utils.dart';
+import 'package:journi/core/utils/date_utils.dart';
 
 StreakState computeStreakState({
   required DateTime today,

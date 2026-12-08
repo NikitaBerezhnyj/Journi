@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:journi/core/app_lifecycle_handler.dart';
+import 'package:journi/core/time/app_lifecycle_handler.dart';
 
 final appLifecycleProvider = Provider((ref) {
   final handler = AppLifecycleHandler(ref);

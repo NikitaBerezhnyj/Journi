@@ -1,7 +1,7 @@
 import 'package:kolo_app/kolo_app.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:journi/providers/freeze_provider.dart';
-import 'package:journi/providers/time_service_provider.dart';
+import 'package:journi/core/time/time_service_provider.dart';
 import 'package:journi/services/diary_service.dart';
 import 'package:journi/utils/streak_utils.dart';
 import 'package:journi/models/diary_entry.dart';

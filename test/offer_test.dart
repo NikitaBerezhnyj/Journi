@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:journi/providers/diary_provider.dart';
 import 'package:journi/providers/offer_provider.dart';
 import 'package:journi/providers/reminder_provider.dart';
-import 'package:journi/providers/time_service_provider.dart';
+import 'package:journi/core/time/time_service_provider.dart';
 import 'package:journi/types/streak_day.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 

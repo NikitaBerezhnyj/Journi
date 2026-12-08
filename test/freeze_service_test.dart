@@ -1,6 +1,6 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journi/services/freeze_service.dart';
-import 'package:journi/utils/date_utils.dart';
+import 'package:journi/core/utils/date_utils.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'helpers/fake_db.dart';

@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:journi/screens/settings_screen.dart';
-import 'package:journi/services/analytics_service.dart';
+import 'package:journi/core/analytics/analytics_service.dart';
 import 'package:journi/main.dart';
 import 'package:kolo_app/kolo_app.dart';
 import 'package:journi/widgets/diary/streak_view.dart';
 import 'package:journi/l10n/app_localizations.dart';
 import 'package:journi/providers/diary_provider.dart';
 import 'package:journi/providers/freeze_provider.dart';
-import 'package:journi/providers/time_service_provider.dart';
+import 'package:journi/core/time/time_service_provider.dart';
 import 'package:journi/types/streak_day.dart';
 import 'package:journi/types/streak_state.dart';
 import 'package:journi/widgets/diary/calendar_view.dart';

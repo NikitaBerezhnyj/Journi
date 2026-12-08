@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:journi/l10n/app_localizations.dart';
 import 'package:journi/providers/diary_provider.dart';
-import 'package:journi/utils/date_utils.dart';
+import 'package:journi/core/utils/date_utils.dart';
 import 'package:journi/utils/entry_search.dart';
 import 'package:journi/screens/diary_entry_screen.dart';
 

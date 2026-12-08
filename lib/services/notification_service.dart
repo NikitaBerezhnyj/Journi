@@ -4,7 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:timezone/data/latest.dart' as tz_data;
 import 'package:timezone/timezone.dart' as tz;
 import 'package:journi/constants/notification_strings.dart';
-import 'package:journi/services/analytics_service.dart';
+import 'package:journi/core/analytics/analytics_service.dart';
 
 class NotificationService {
   static final _plugin = FlutterLocalNotificationsPlugin();

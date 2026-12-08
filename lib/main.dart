@@ -4,7 +4,7 @@ import 'package:firebase_core/firebase_core.dart';
 import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
-import 'package:journi/providers/app_lifecycle_provider.dart';
+import 'package:journi/core/time/app_lifecycle_provider.dart';
 import 'package:journi/providers/lock_provider.dart';
 import 'package:journi/screens/home_screen.dart';
 import 'package:journi/screens/lock_screen.dart';

@@ -1,7 +1,7 @@
 import 'dart:io';
 
 import 'package:flutter_test/flutter_test.dart';
-import 'package:journi/services/database_service.dart';
+import 'package:journi/core/db/database_service.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 /// Runs the app's real schema on a throwaway SQLite file. Each test starts

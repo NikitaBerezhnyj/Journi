@@ -7,8 +7,8 @@ import 'package:journi/l10n/app_localizations.dart';
 import 'package:journi/models/diary_entry.dart';
 import 'package:journi/providers/diary_provider.dart';
 import 'package:journi/providers/lock_provider.dart';
-import 'package:journi/services/analytics_service.dart';
-import 'package:journi/utils/date_utils.dart';
+import 'package:journi/core/analytics/analytics_service.dart';
+import 'package:journi/core/utils/date_utils.dart';
 import 'package:journi/utils/diary_prompt_generator.dart';
 
 enum _SaveStatus { idle, saving, saved, failed }

@@ -4,7 +4,7 @@ import 'package:journi/services/notification_service.dart';
 import 'package:journi/providers/diary_provider.dart';
 import 'package:journi/providers/lock_provider.dart';
 import 'package:journi/providers/reminder_provider.dart';
-import 'package:journi/providers/time_service_provider.dart';
+import 'package:journi/core/time/time_service_provider.dart';
 
 /// Features that live in Settings, offered once on home when they matter.
 enum Offer { reminder, lock, backup }
