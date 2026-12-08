@@ -3,7 +3,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:journi/l10n/app_localizations.dart';
-import 'package:journi/features/streak/widgets/ice_colors.dart';
+import 'package:journi/app/ice_colors.dart';
 import 'package:journi/features/streak/domain/streak_day.dart';
 import 'package:journi/features/streak/domain/week_plan.dart';
 import 'package:journi/features/streak/domain/streak_state.dart';

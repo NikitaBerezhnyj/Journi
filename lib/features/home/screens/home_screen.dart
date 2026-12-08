@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:journi/features/settings/screens/settings_screen.dart';
 import 'package:journi/core/analytics/analytics_service.dart';
-import 'package:journi/main.dart';
+import 'package:journi/app/app.dart';
 import 'package:kolo_app/kolo_app.dart';
 import 'package:journi/features/streak/widgets/streak_view.dart';
 import 'package:journi/l10n/app_localizations.dart';

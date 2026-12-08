@@ -2,7 +2,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 
-import 'package:journi/features/streak/widgets/ice_colors.dart';
+import 'package:journi/app/ice_colors.dart';
 
 class DoneMark extends StatelessWidget {
   final double size;

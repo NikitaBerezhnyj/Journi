@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:intl/intl.dart';
 import 'package:journi/l10n/app_localizations.dart';
-import 'package:journi/features/streak/widgets/ice_colors.dart';
+import 'package:journi/app/ice_colors.dart';
 import 'package:journi/core/utils/date_utils.dart';
 import 'package:journi/features/diary/domain/diary_utils.dart';
 import 'package:journi/features/streak/widgets/day_marks.dart';

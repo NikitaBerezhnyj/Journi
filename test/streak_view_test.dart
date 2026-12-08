@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:journi/l10n/app_localizations.dart';
-import 'package:journi/main.dart';
-import 'package:journi/features/streak/widgets/ice_colors.dart';
+import 'package:journi/app/app.dart';
+import 'package:journi/app/ice_colors.dart';
 import 'package:kolo_app/kolo_app.dart';
 import 'package:journi/features/streak/domain/streak_day.dart';
 import 'package:journi/features/streak/domain/streak_state.dart';

@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kolo_app/kolo_app.dart';
 import 'package:journi/l10n/app_localizations.dart';
-import 'package:journi/main.dart';
+import 'package:journi/app/app.dart';
 import 'package:journi/features/lock/providers/lock_provider.dart';
 import 'package:journi/features/lock/widgets/pin_pad.dart';
 
