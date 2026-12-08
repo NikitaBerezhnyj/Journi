@@ -281,6 +281,16 @@ class AppLocalizationsEs extends AppLocalizations {
   String get importFailed => 'No se pudo importar el archivo';
 
   @override
+  String get importConfirmAction => 'Importar';
+
+  @override
+  String get importConfirmTitle => '¿Importar una copia?';
+
+  @override
+  String get importConfirmContent =>
+      'Las entradas del archivo se añaden a tu diario. No se borra nada: si un día ya tiene texto, el del archivo va después.';
+
+  @override
   String get privacyLabel => 'Privacidad';
 
   @override

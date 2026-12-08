@@ -291,6 +291,16 @@ class AppLocalizationsUk extends AppLocalizations {
   String get importFailed => 'Не вдалося імпортувати файл';
 
   @override
+  String get importConfirmAction => 'Імпортувати';
+
+  @override
+  String get importConfirmTitle => 'Імпортувати копію?';
+
+  @override
+  String get importConfirmContent =>
+      'Записи з файлу додадуться до щоденника. Нічого не видалиться: якщо за день уже є текст, текст із файлу допишеться після нього.';
+
+  @override
   String get privacyLabel => 'Приватність';
 
   @override

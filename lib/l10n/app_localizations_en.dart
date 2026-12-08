@@ -282,6 +282,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get importFailed => 'Couldn\'t import the file';
 
   @override
+  String get importConfirmAction => 'Import';
+
+  @override
+  String get importConfirmTitle => 'Import a backup?';
+
+  @override
+  String get importConfirmContent =>
+      'Entries from the file are added to your diary. Nothing is deleted: if a day already has writing, the file’s text goes after it.';
+
+  @override
   String get privacyLabel => 'Privacy';
 
   @override

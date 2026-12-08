@@ -564,6 +564,24 @@ abstract class AppLocalizations {
   /// **'Couldn\'t import the file'**
   String get importFailed;
 
+  /// No description provided for @importConfirmAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Import'**
+  String get importConfirmAction;
+
+  /// No description provided for @importConfirmTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Import a backup?'**
+  String get importConfirmTitle;
+
+  /// No description provided for @importConfirmContent.
+  ///
+  /// In en, this message translates to:
+  /// **'Entries from the file are added to your diary. Nothing is deleted: if a day already has writing, the file’s text goes after it.'**
+  String get importConfirmContent;
+
   /// No description provided for @privacyLabel.
   ///
   /// In en, this message translates to:

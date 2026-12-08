@@ -160,6 +160,15 @@ class _DiaryCard extends ConsumerWidget {
     final messenger = ScaffoldMessenger.of(context);
     void say(String text) =>
         messenger.showSnackBar(SnackBar(content: Text(text)));
+
+    final confirmed = await showKoloConfirm(
+      context,
+      title: t.importConfirmTitle,
+      message: t.importConfirmContent,
+      confirmLabel: t.importConfirmAction,
+    );
+    if (!confirmed) return;
+
     try {
       final data = await journiBackup.pick();
       if (data == null) return;

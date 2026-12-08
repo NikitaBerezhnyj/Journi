@@ -287,6 +287,16 @@ class AppLocalizationsFr extends AppLocalizations {
   String get importFailed => 'Impossible d’importer le fichier';
 
   @override
+  String get importConfirmAction => 'Importer';
+
+  @override
+  String get importConfirmTitle => 'Importer une sauvegarde ?';
+
+  @override
+  String get importConfirmContent =>
+      'Les entrées du fichier sont ajoutées à votre journal. Rien n’est supprimé : si un jour contient déjà du texte, celui du fichier est ajouté à la suite.';
+
+  @override
   String get privacyLabel => 'Confidentialité';
 
   @override

@@ -94,6 +94,9 @@
     "importDone": "{count, plural, =0{This backup has nothing new} one{Added writing to {count} day} other{Added writing to {count} days}}",
     "importInvalid": "That file isn't a Journi backup. Pick a .json file exported from Journi.",
     "importFailed": "Couldn't import the file",
+    "importConfirmAction": "Import",
+    "importConfirmTitle": "Import a backup?",
+    "importConfirmContent": "Entries from the file are added to your diary. Nothing is deleted: if a day already has writing, the file’s text goes after it.",
     "@importDone": {
         "placeholders": {
             "count": {}
