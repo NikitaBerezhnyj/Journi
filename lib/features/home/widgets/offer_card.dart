@@ -96,9 +96,6 @@ class _OfferCardState extends ConsumerState<OfferCard> {
   @override
   Widget build(BuildContext context) {
     final t = AppLocalizations.of(context)!;
-    final theme = Theme.of(context);
-    final cs = theme.colorScheme;
-
     final (icon, title, body, accept, onAccept) = switch (widget.offer) {
       Offer.restore => (
         Icons.file_open_rounded,
@@ -137,56 +134,15 @@ class _OfferCardState extends ConsumerState<OfferCard> {
       ),
     };
 
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          KoloSpace.lg,
-          KoloSpace.md,
-          KoloSpace.lg,
-          KoloSpace.md,
-        ),
-        child: AnimatedSize(
-          duration: koloDuration(context, const Duration(milliseconds: 220)),
-          curve: Curves.easeOutCubic,
-          alignment: Alignment.topCenter,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Row(
-                children: [
-                  Icon(icon, size: 22, color: cs.primary),
-                  const SizedBox(width: KoloSpace.sm),
-                  Expanded(
-                    child: Text(title, style: theme.textTheme.titleMedium),
-                  ),
-                ],
-              ),
-              const SizedBox(height: KoloSpace.sm),
-              Text(
-                body,
-                style: theme.textTheme.bodyMedium?.copyWith(
-                  color: cs.onSurfaceVariant,
-                ),
-              ),
-              if (widget.offer == Offer.reminder) ...[
-                const SizedBox(height: KoloSpace.md),
-                const _ReminderTimeChip(),
-              ],
-              const SizedBox(height: KoloSpace.md),
-              OverflowBar(
-                alignment: MainAxisAlignment.end,
-                overflowAlignment: OverflowBarAlignment.end,
-                overflowDirection: VerticalDirection.up,
-                spacing: KoloSpace.sm,
-                children: [
-                  TextButton(onPressed: _decline, child: Text(t.offerDecline)),
-                  FilledButton.tonal(onPressed: onAccept, child: Text(accept)),
-                ],
-              ),
-            ],
-          ),
-        ),
-      ),
+    return KoloOfferCard(
+      icon: icon,
+      title: title,
+      body: body,
+      acceptLabel: accept,
+      onAccept: onAccept,
+      declineLabel: t.offerDecline,
+      onDecline: _decline,
+      extra: widget.offer == Offer.reminder ? const _ReminderTimeChip() : null,
     );
   }
 }
