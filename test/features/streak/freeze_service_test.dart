@@ -4,7 +4,7 @@ import 'package:journi/features/streak/data/freeze_service.dart';
 import 'package:journi/core/utils/format.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
-import 'helpers/fake_db.dart';
+import '../../helpers/fake_db.dart';
 
 final today = DateTime(2026, 12, 3);
 DateTime daysAgo(int n) => DateTime(today.year, today.month, today.day - n);
