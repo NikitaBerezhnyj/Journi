@@ -129,7 +129,7 @@ class _OfferCardState extends ConsumerState<OfferCard> {
 
     return Card(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(20, 18, 20, 12),
+        padding: const EdgeInsets.fromLTRB(KoloSpace.lg, KoloSpace.md, KoloSpace.lg, KoloSpace.md),
         child: AnimatedSize(
           duration: koloDuration(context, const Duration(milliseconds: 220)),
           curve: Curves.easeOutCubic,
@@ -140,13 +140,13 @@ class _OfferCardState extends ConsumerState<OfferCard> {
               Row(
                 children: [
                   Icon(icon, size: 22, color: cs.primary),
-                  const SizedBox(width: 10),
+                  const SizedBox(width: KoloSpace.sm),
                   Expanded(
                     child: Text(title, style: theme.textTheme.titleMedium),
                   ),
                 ],
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: KoloSpace.sm),
               Text(
                 body,
                 style: theme.textTheme.bodyMedium?.copyWith(
@@ -154,10 +154,10 @@ class _OfferCardState extends ConsumerState<OfferCard> {
                 ),
               ),
               if (widget.offer == Offer.reminder) ...[
-                const SizedBox(height: 12),
+                const SizedBox(height: KoloSpace.md),
                 const _ReminderTimeChip(),
               ],
-              const SizedBox(height: 12),
+              const SizedBox(height: KoloSpace.md),
               OverflowBar(
                 alignment: MainAxisAlignment.end,
                 overflowAlignment: OverflowBarAlignment.end,

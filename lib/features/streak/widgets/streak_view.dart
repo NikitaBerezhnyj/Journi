@@ -162,7 +162,7 @@ class _StreakViewState extends State<StreakView>
               ),
             ),
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: KoloSpace.lg),
           Card(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(
@@ -284,7 +284,7 @@ class _FreezeRow extends StatelessWidget {
           ),
           child: Padding(
             padding: const EdgeInsets.symmetric(
-              horizontal: 12,
+              horizontal: KoloSpace.md,
               vertical: KoloSpace.sm,
             ),
             child: Wrap(

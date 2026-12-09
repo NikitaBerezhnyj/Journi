@@ -227,7 +227,7 @@ class _DiaryEntryScreenState extends ConsumerState<DiaryEntryScreen> {
                       Expanded(
                         child: Card(
                           child: Padding(
-                            padding: const EdgeInsets.fromLTRB(20, 20, 20, 0),
+                            padding: const EdgeInsets.fromLTRB(KoloSpace.lg, KoloSpace.lg, KoloSpace.lg, 0),
                             child: Stack(
                               children: [
                                 TextField(
@@ -302,7 +302,7 @@ class _DiaryEntryScreenState extends ConsumerState<DiaryEntryScreen> {
                   color: cs.onSurfaceVariant,
                 ),
               ),
-              const SizedBox(width: 6),
+              const SizedBox(width: KoloSpace.sm),
               Flexible(
                 child: Text(
                   t.saving,
@@ -324,7 +324,7 @@ class _DiaryEntryScreenState extends ConsumerState<DiaryEntryScreen> {
                 size: 16,
                 color: cs.primary,
               ),
-              const SizedBox(width: 6),
+              const SizedBox(width: KoloSpace.sm),
               Flexible(
                 child: Text(
                   t.saved,
@@ -342,7 +342,7 @@ class _DiaryEntryScreenState extends ConsumerState<DiaryEntryScreen> {
               mainAxisAlignment: MainAxisAlignment.end,
               children: [
                 Icon(Icons.error_outline_rounded, size: 16, color: cs.error),
-                const SizedBox(width: 6),
+                const SizedBox(width: KoloSpace.sm),
                 Flexible(
                   child: Text(
                     t.notSaved,

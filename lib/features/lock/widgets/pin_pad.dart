@@ -115,7 +115,7 @@ class _PinPadState extends State<PinPad> {
                     context,
                     const Duration(milliseconds: 120),
                   ),
-                  margin: const EdgeInsets.symmetric(horizontal: 10),
+                  margin: const EdgeInsets.symmetric(horizontal: KoloSpace.sm),
                   width: 16,
                   height: 16,
                   decoration: BoxDecoration(
@@ -127,7 +127,7 @@ class _PinPadState extends State<PinPad> {
             ],
           ),
         ),
-        const SizedBox(height: 40),
+        const SizedBox(height: KoloSpace.xl),
         MediaQuery.withClampedTextScaling(
           maxScaleFactor: 1.5,
           // A phone-width pad; on a tablet the keys would drift apart.

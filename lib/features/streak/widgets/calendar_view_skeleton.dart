@@ -27,17 +27,17 @@ class _MonthSkeleton extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           KoloSkeleton(width: 120, height: 18, borderRadius: KoloRadius.mark),
-          const SizedBox(height: 12),
+          const SizedBox(height: KoloSpace.md),
 
           ...List.generate(
             5,
             (_) => Padding(
-              padding: const EdgeInsets.only(bottom: 6),
+              padding: const EdgeInsets.only(bottom: KoloSpace.sm),
               child: Row(
                 children: List.generate(7, (i) => i).map((i) {
                   return Expanded(
                     child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 2),
+                      padding: const EdgeInsets.symmetric(horizontal: KoloSpace.xs),
                       child: Center(
                         child: KoloSkeleton(
                           width: 40,

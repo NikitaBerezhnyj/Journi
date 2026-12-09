@@ -48,7 +48,7 @@ class FreezeInfoBottomSheet extends StatelessWidget {
           Row(
             children: [
               Icon(Icons.ac_unit_rounded, color: context.ice.ink, size: 28),
-              const SizedBox(width: 10),
+              const SizedBox(width: KoloSpace.sm),
               Flexible(
                 child: Text(t.freezeTitle, style: theme.textTheme.titleLarge),
               ),
@@ -76,7 +76,7 @@ class FreezeInfoBottomSheet extends StatelessWidget {
 
           const SizedBox(height: KoloSpace.sm),
           Divider(color: cs.outlineVariant.withValues(alpha: 0.4)),
-          const SizedBox(height: 12),
+          const SizedBox(height: KoloSpace.md),
 
           _InfoItem(
             icon: Icons.shield_rounded,
@@ -84,14 +84,14 @@ class FreezeInfoBottomSheet extends StatelessWidget {
             cs: cs,
             theme: theme,
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: KoloSpace.sm),
           _InfoItem(
             icon: Icons.replay_rounded,
             text: t.freezeRestoreExplanation(daysToRestore),
             cs: cs,
             theme: theme,
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: KoloSpace.sm),
           _InfoItem(
             icon: Icons.warning_amber_rounded,
             color: cs.error,
@@ -99,7 +99,7 @@ class FreezeInfoBottomSheet extends StatelessWidget {
             cs: cs,
             theme: theme,
           ),
-          const SizedBox(height: 48),
+          const SizedBox(height: KoloSpace.xl),
         ],
       ),
     );
@@ -166,7 +166,7 @@ class _InfoItem extends StatelessWidget {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Icon(icon, size: 18, color: color ?? cs.primary),
-        const SizedBox(width: 10),
+        const SizedBox(width: KoloSpace.sm),
         Expanded(
           child: Text(
             text,

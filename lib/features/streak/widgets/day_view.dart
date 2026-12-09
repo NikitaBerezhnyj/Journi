@@ -94,7 +94,7 @@ class DayView extends StatelessWidget {
           onTap: onTap,
           child: SizedBox.square(dimension: 44, child: Center(child: mark)),
         ),
-        const SizedBox(height: 6),
+        const SizedBox(height: KoloSpace.sm),
         FittedBox(
           fit: BoxFit.scaleDown,
           child: Text(

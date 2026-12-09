@@ -20,19 +20,19 @@ class StreakViewSkeleton extends StatelessWidget {
             height: 88,
             borderRadius: KoloRadius.inner,
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: KoloSpace.sm),
           const KoloSkeleton(
             width: 110,
             height: 20,
             borderRadius: KoloRadius.mark,
           ),
-          const SizedBox(height: 10),
+          const SizedBox(height: KoloSpace.sm),
           const KoloSkeleton(
             width: 180,
             height: 16,
             borderRadius: KoloRadius.mark,
           ),
-          const SizedBox(height: 20),
+          const SizedBox(height: KoloSpace.lg),
           Card(
             child: Padding(
               padding: const EdgeInsets.fromLTRB(
@@ -57,7 +57,7 @@ class StreakViewSkeleton extends StatelessWidget {
                       ),
                     ),
                   ),
-                  const SizedBox(height: 22),
+                  const SizedBox(height: KoloSpace.lg),
                   const KoloSkeleton(
                     width: 170,
                     height: 16,

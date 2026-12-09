@@ -130,7 +130,7 @@ class _HitTile extends StatelessWidget {
                 formatFullDate(hit.entry.date, t),
                 style: theme.textTheme.titleSmall?.copyWith(color: cs.primary),
               ),
-              const SizedBox(height: 6),
+              const SizedBox(height: KoloSpace.sm),
               Text.rich(
                 TextSpan(
                   children: [
