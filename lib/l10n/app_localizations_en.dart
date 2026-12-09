@@ -432,4 +432,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get reminderStreakLostBody =>
       'Your streak reset, but today is the perfect day for a new one';
+
+  @override
+  String get restoreOfferTitle => 'Have a backup?';
+
+  @override
+  String get restoreOfferBody =>
+      'Add the entries from a Journi backup file and carry on.';
+
+  @override
+  String get restoreOfferAccept => 'Choose file';
 }

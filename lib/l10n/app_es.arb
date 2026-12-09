@@ -132,5 +132,8 @@
     "reminderFreezeWarningTitle": "Protege tu racha",
     "reminderFreezeWarningBody": "Escribe algo hoy antes de que termine tu congelación",
     "reminderStreakLostTitle": "Hora de empezar de cero",
-    "reminderStreakLostBody": "Tu racha se reinició, pero hoy es el día ideal para una nueva"
+    "reminderStreakLostBody": "Tu racha se reinició, pero hoy es el día ideal para una nueva",
+    "restoreOfferTitle": "¿Tienes una copia?",
+    "restoreOfferBody": "Añade las entradas de una copia de Journi y continúa donde lo dejaste.",
+    "restoreOfferAccept": "Elegir archivo"
 }

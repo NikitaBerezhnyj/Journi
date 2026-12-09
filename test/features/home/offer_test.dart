@@ -30,8 +30,12 @@ void main() {
       lockEnabled: locked,
     );
 
-    test('nothing before the first entry', () {
-      expect(next(days: 0), isNull);
+    test('an empty diary is offered a restore first', () {
+      expect(next(days: 0), Offer.restore);
+    });
+
+    test('the restore is gone once there is an entry', () {
+      expect(next(days: 1), isNot(Offer.restore));
     });
 
     test('reminders after the first written day', () {

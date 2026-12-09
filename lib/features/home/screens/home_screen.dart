@@ -12,16 +12,12 @@ import 'package:journi/core/time/time_service_provider.dart';
 import 'package:journi/features/streak/domain/streak_day.dart';
 import 'package:journi/features/streak/domain/streak_state.dart';
 import 'package:journi/features/streak/widgets/calendar_view.dart';
-import 'package:journi/features/streak/widgets/calendar_view_skeleton.dart';
 import 'package:journi/features/streak/widgets/freeze_info_bottom_sheet.dart';
-import 'package:journi/features/streak/widgets/streak_view_skeleton.dart';
 import 'package:journi/features/diary/screens/diary_entry_screen.dart';
 import 'package:journi/features/diary/screens/search_screen.dart';
 import 'package:journi/features/home/providers/offer_provider.dart';
 import 'package:journi/features/home/widgets/offer_card.dart';
 
-// Material's expanded window class starts at 840dp.
-const _twoPaneWidth = 840.0;
 const _sidePaneWidth = 400.0;
 
 class HomeScreen extends ConsumerStatefulWidget {
@@ -136,7 +132,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
     final todayWritten = lastDays.isNotEmpty && lastDays.last.hasDiary;
     final offer = ref.watch(offerProvider).value;
     final width = MediaQuery.sizeOf(context).width;
-    final twoPane = width >= _twoPaneWidth;
+    final twoPane = width >= koloExpandedWidth;
     final gutter = twoPane ? 0.0 : koloGutter(width);
 
     final header = !bothReady
@@ -225,7 +221,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                       Expanded(
                         child: ListView(
                           padding: EdgeInsets.zero,
-                          children: [header ?? const StreakViewSkeleton()],
+                          children: [header ?? const _HeaderSkeleton()],
                         ),
                       ),
                       // The action centres itself in the width it is told,
@@ -239,7 +235,7 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                     ],
                   ),
                 ),
-                Expanded(child: calendar ?? const CalendarViewSkeleton()),
+                Expanded(child: calendar ?? const KoloListSkeleton()),
               ],
             )
           : calendar ??
@@ -247,12 +243,26 @@ class _HomeScreenState extends ConsumerState<HomeScreen> {
                   padding: EdgeInsets.symmetric(horizontal: gutter),
                   child: const Column(
                     children: [
-                      StreakViewSkeleton(),
-                      Expanded(child: CalendarViewSkeleton()),
+                      _HeaderSkeleton(),
+                      Expanded(child: KoloListSkeleton()),
                     ],
                   ),
                 ),
       bottomNavigationBar: hasError || twoPane ? null : writeButton,
     );
   }
+}
+
+class _HeaderSkeleton extends StatelessWidget {
+  const _HeaderSkeleton();
+
+  @override
+  Widget build(BuildContext context) => const Padding(
+    padding: EdgeInsets.fromLTRB(KoloSpace.md, KoloSpace.sm, KoloSpace.md, 0),
+    child: KoloSkeleton(
+      width: double.infinity,
+      height: 260,
+      borderRadius: KoloRadius.container,
+    ),
+  );
 }

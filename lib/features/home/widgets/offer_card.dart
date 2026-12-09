@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:journi/l10n/app_localizations.dart';
 import 'package:journi/features/lock/providers/lock_provider.dart';
+import 'package:journi/features/backup/widgets/import_diary.dart';
 import 'package:journi/features/home/providers/offer_provider.dart';
 import 'package:journi/features/reminders/providers/reminder_provider.dart';
 import 'package:journi/features/lock/screens/pin_setup_screen.dart';
@@ -75,6 +76,8 @@ class _OfferCardState extends ConsumerState<OfferCard> {
     if (mounted) _say(t.lockOfferDone);
   }
 
+  Future<void> _restore() => importDiary(context, ref, confirm: false);
+
   Future<void> _saveCopy() async {
     final t = AppLocalizations.of(context)!;
     try {
@@ -97,6 +100,13 @@ class _OfferCardState extends ConsumerState<OfferCard> {
     final cs = theme.colorScheme;
 
     final (icon, title, body, accept, onAccept) = switch (widget.offer) {
+      Offer.restore => (
+        Icons.file_open_rounded,
+        t.restoreOfferTitle,
+        t.restoreOfferBody,
+        t.restoreOfferAccept,
+        _restore,
+      ),
       Offer.reminder => (
         Icons.notifications_none_rounded,
         t.reminderOfferTitle,
@@ -129,7 +139,12 @@ class _OfferCardState extends ConsumerState<OfferCard> {
 
     return Card(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(KoloSpace.lg, KoloSpace.md, KoloSpace.lg, KoloSpace.md),
+        padding: const EdgeInsets.fromLTRB(
+          KoloSpace.lg,
+          KoloSpace.md,
+          KoloSpace.lg,
+          KoloSpace.md,
+        ),
         child: AnimatedSize(
           duration: koloDuration(context, const Duration(milliseconds: 220)),
           curve: Curves.easeOutCubic,

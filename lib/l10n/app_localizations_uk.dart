@@ -443,4 +443,14 @@ class AppLocalizationsUk extends AppLocalizations {
   @override
   String get reminderStreakLostBody =>
       'Серія обнулилася, але сьогодні ідеальний день, щоб почати нову';
+
+  @override
+  String get restoreOfferTitle => 'Є копія?';
+
+  @override
+  String get restoreOfferBody =>
+      'Додай записи з резервної копії Journi і продовжуй там, де все закінчилось.';
+
+  @override
+  String get restoreOfferAccept => 'Обрати файл';
 }

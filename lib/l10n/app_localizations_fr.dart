@@ -439,4 +439,14 @@ class AppLocalizationsFr extends AppLocalizations {
   @override
   String get reminderStreakLostBody =>
       'Votre série a été réinitialisée, mais aujourd’hui est le jour idéal pour en commencer une nouvelle';
+
+  @override
+  String get restoreOfferTitle => 'Vous avez une sauvegarde ?';
+
+  @override
+  String get restoreOfferBody =>
+      'Ajoutez les entrées d’une sauvegarde Journi et reprenez là où tout s’est arrêté.';
+
+  @override
+  String get restoreOfferAccept => 'Choisir un fichier';
 }

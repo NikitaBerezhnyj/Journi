@@ -839,6 +839,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your streak reset, but today is the perfect day for a new one'**
   String get reminderStreakLostBody;
+
+  /// No description provided for @restoreOfferTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Have a backup?'**
+  String get restoreOfferTitle;
+
+  /// No description provided for @restoreOfferBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Add the entries from a Journi backup file and carry on.'**
+  String get restoreOfferBody;
+
+  /// No description provided for @restoreOfferAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose file'**
+  String get restoreOfferAccept;
 }
 
 class _AppLocalizationsDelegate

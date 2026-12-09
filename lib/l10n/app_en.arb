@@ -158,5 +158,8 @@
     "reminderFreezeWarningTitle": "Protect your streak",
     "reminderFreezeWarningBody": "Write something today before your freeze runs out",
     "reminderStreakLostTitle": "Time to start fresh",
-    "reminderStreakLostBody": "Your streak reset, but today is the perfect day for a new one"
+    "reminderStreakLostBody": "Your streak reset, but today is the perfect day for a new one",
+    "restoreOfferTitle": "Have a backup?",
+    "restoreOfferBody": "Add the entries from a Journi backup file and carry on.",
+    "restoreOfferAccept": "Choose file"
 }

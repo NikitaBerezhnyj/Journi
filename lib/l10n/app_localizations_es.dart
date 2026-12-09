@@ -434,4 +434,14 @@ class AppLocalizationsEs extends AppLocalizations {
   @override
   String get reminderStreakLostBody =>
       'Tu racha se reinició, pero hoy es el día ideal para una nueva';
+
+  @override
+  String get restoreOfferTitle => '¿Tienes una copia?';
+
+  @override
+  String get restoreOfferBody =>
+      'Añade las entradas de una copia de Journi y continúa donde lo dejaste.';
+
+  @override
+  String get restoreOfferAccept => 'Elegir archivo';
 }

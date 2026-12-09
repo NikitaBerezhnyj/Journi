@@ -132,5 +132,8 @@
   "reminderFreezeWarningTitle": "Protégez votre série",
   "reminderFreezeWarningBody": "Écrivez quelque chose aujourd’hui avant que votre protection ne soit utilisée",
   "reminderStreakLostTitle": "Il est temps de repartir à zéro",
-  "reminderStreakLostBody": "Votre série a été réinitialisée, mais aujourd’hui est le jour idéal pour en commencer une nouvelle"
+  "reminderStreakLostBody": "Votre série a été réinitialisée, mais aujourd’hui est le jour idéal pour en commencer une nouvelle",
+  "restoreOfferTitle": "Vous avez une sauvegarde ?",
+  "restoreOfferBody": "Ajoutez les entrées d’une sauvegarde Journi et reprenez là où tout s’est arrêté.",
+  "restoreOfferAccept": "Choisir un fichier"
 }

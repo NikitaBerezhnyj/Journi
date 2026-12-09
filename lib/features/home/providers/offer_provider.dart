@@ -7,9 +7,10 @@ import 'package:journi/features/reminders/providers/reminder_provider.dart';
 import 'package:journi/core/time/time_service_provider.dart';
 
 /// Features that live in Settings, offered once on home when they matter.
-enum Offer { reminder, lock, backup }
+enum Offer { restore, reminder, lock, backup }
 
-/// Each offer waits for its moment: reminders after the first written day,
+/// Each offer waits for its moment: a restore while the diary is empty,
+/// reminders after the first written day,
 /// the lock once there is a little history to protect, a copy after a week
 /// of writing. At most one new offer a day, so home never nags.
 Offer? nextOffer({
@@ -21,6 +22,7 @@ Offer? nextOffer({
 }) {
   if (answeredToday) return null;
   bool due(Offer offer) => switch (offer) {
+    Offer.restore => daysWritten == 0,
     Offer.reminder => daysWritten >= 1 && !notificationsAllowed,
     Offer.lock => daysWritten >= 2 && !lockEnabled,
     Offer.backup => daysWritten >= 7,
@@ -45,8 +47,6 @@ class OfferNotifier extends AsyncNotifier<Offer?> {
     // card away before it asks about fingerprint.
     final lockEnabled = ref.read(lockProvider).enabled;
     final daysWritten = days.values.where((d) => d.hasDiary).length;
-    if (daysWritten == 0) return null;
-
     return nextOffer(
       daysWritten: daysWritten,
       answered: {

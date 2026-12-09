@@ -4,11 +4,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kolo_app/kolo_app.dart';
 import 'package:journi/l10n/app_localizations.dart';
-import 'package:journi/features/diary/providers/diary_provider.dart';
-import 'package:journi/features/streak/providers/freeze_provider.dart';
+import 'package:journi/features/backup/widgets/import_diary.dart';
 import 'package:journi/features/lock/providers/lock_provider.dart';
 import 'package:journi/features/reminders/providers/reminder_provider.dart';
-import 'package:journi/features/backup/data/backup_format.dart';
 import 'package:journi/features/backup/data/export_service.dart';
 import 'package:journi/features/streak/providers/freeze_service_provider.dart';
 import 'package:journi/features/lock/screens/pin_setup_screen.dart';
@@ -155,36 +153,6 @@ class _DiaryCard extends ConsumerWidget {
     }
   }
 
-  Future<void> _import(BuildContext context, WidgetRef ref) async {
-    final t = AppLocalizations.of(context)!;
-    final messenger = ScaffoldMessenger.of(context);
-    void say(String text) =>
-        messenger.showSnackBar(SnackBar(content: Text(text)));
-
-    final confirmed = await showKoloConfirm(
-      context,
-      title: t.importConfirmTitle,
-      message: t.importConfirmContent,
-      confirmLabel: t.importConfirmAction,
-    );
-    if (!confirmed) return;
-
-    try {
-      final data = await journiBackup.pick();
-      if (data == null) return;
-      final added = await ref
-          .read(diaryRepositoryProvider)
-          .importBackup(readBackup(data));
-      ref.invalidate(allEntriesProvider);
-      ref.invalidate(freezeProvider);
-      say(t.importDone(added));
-    } on FormatException {
-      say(t.importInvalid);
-    } catch (_) {
-      say(t.importFailed);
-    }
-  }
-
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final t = AppLocalizations.of(context)!;
@@ -202,7 +170,7 @@ class _DiaryCard extends ConsumerWidget {
           leading: const Icon(Icons.file_open_rounded),
           title: Text(t.importDiary),
           subtitle: Text(t.importDiaryHint),
-          onTap: () => _import(context, ref),
+          onTap: () => importDiary(context, ref),
         ),
       ],
     );
