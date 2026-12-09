@@ -329,7 +329,7 @@ Confident and singular: one filled pill per screen.
 - **Search field:** a borderless, autofocused TextField as the search app bar's title (`titleMedium`, title spacing 0), the hint in Muted Ink; a `close_rounded` clear button appears in the actions once there is a query.
 
 ### Navigation
-- **App bar:** Chart Ground background, no scroll tint. Home shows the 32dp `assets/icon.png` mark (8dp clip) beside "Journi", then a search icon button (`search_rounded`) before the settings icon button; inner screens (Settings, PIN setup) show a back button and title. Search shows the back button and its field.
+- **App bar:** Chart Ground background, no scroll tint. Home shows the 32dp `assets/icon/icon.png` mark (8dp clip) beside "Journi", then a search icon button (`search_rounded`) before the settings icon button; inner screens (Settings, PIN setup) show a back button and title. Search shows the back button and its field.
 - **Lock overlay:** the lock screen is not a route. `MaterialApp.builder` stacks it over the app while locked, with the app `Offstage` underneath so it is neither painted nor read by screen readers. It has no app bar.
 
 ### Day Marks (signature)

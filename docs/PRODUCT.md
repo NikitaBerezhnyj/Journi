@@ -37,14 +37,14 @@ A daily habit loop for journaling, in the spirit of Duolingo's streak loop, appl
 ## Brand Commitments
 
 - Name: Journi.
-- App icon / logo: `assets/icon.png` and the launcher icons stay as they are.
+- App icon / logo: `assets/icon/icon.png` and the launcher icons stay as they are.
 - Brand color: indigo `#5C6BC0` stays the brand color.
 - Streak (flame) and freeze (snowflake) metaphors are open to change.
 - Reference: Duolingo sets the bar for the habit loop and craft, not the visual world.
 
 ## Evidence on Hand
 
-- App icon: `assets/icon.png`.
+- App icon: `assets/icon/icon.png`.
 - Store artwork drafts: `assets/play market/`.
 - 30 localized writing prompts and notification copy in `lib/l10n/` and `lib/constants/notification_strings.dart`.
 - No user counts, reviews, or testimonials; none may be invented.

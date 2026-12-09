@@ -1,7 +1,7 @@
 # Journi
 
 <p align="center">
-  <img src="./assets/icon.png" alt="App logo" width="200"/>
+  <img src="./assets/icon/icon.png" alt="App logo" width="200"/>
 </p>
 
 Journi is a simple mobile journaling app designed to help you build a consistent writing habit.
